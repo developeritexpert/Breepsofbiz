@@ -14,13 +14,13 @@ export function CourseCard({ course }: { course: Course }) {
     <Link
       to="/courses/$slug"
       params={{ slug: course.slug }}
-      className="flex flex-col rounded-[1.5rem] border border-border bg-card p-8 hover:border-primary/50"
+      className="mobile-r10 flex flex-col rounded-[1.5rem] border border-border bg-card p-8 hover:border-primary/50"
     >
       <div className="flex items-center justify-between gap-3">
         <span className={`grid size-12 place-items-center rounded-xl ${toneIcon[course.tone]}`}>
           <course.icon className="size-5" />
         </span>
-        <span className="rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="mobile-r10 rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {course.category}
         </span>
       </div>
@@ -32,7 +32,7 @@ export function CourseCard({ course }: { course: Course }) {
         {course.skills.slice(0, 3).map((skill) => (
           <span
             key={skill}
-            className="rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 text-xs font-medium text-foreground/80"
+            className="mobile-r10 rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 text-xs font-medium text-foreground/80"
           >
             {skill}
           </span>

@@ -18,6 +18,8 @@
 
 @theme inline {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Geist", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -107,6 +109,14 @@
 
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
   }
 
   img {
@@ -120,9 +130,9 @@
   body {
     background-color: var(--background);
     color: var(--color-charcoal);
-    font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.2;
+    line-height: 1.5;
     font-weight: 400;
     letter-spacing: normal;
     overflow-x: clip;
@@ -223,6 +233,52 @@
     h4 { font-size: 20px; }
     h5 { font-size: 17px; }
     h6 { font-size: 16px; }
+    p { font-size: 14px; }
+  }
+}
+
+/* Override Tailwind text-base utility on paragraphs at mobile widths (<= 575px) */
+@media (max-width: 575px) {
+  p:not(.text-3xl):not(.text-4xl):not(.text-5xl) {
+    font-size: 14px;
+  }
+}
+
+/* Consistent 50px vertical padding-block for all sections on mobile (<= 767px) */
+@media (max-width: 767px) {
+  :root {
+    --text-xs: 11px;
+  }
+
+  main section:not(#hero):not(#page-hero) {
+    padding-block: 50px;
+  }
+
+  #hero,
+  #page-hero {
+    padding-bottom: 50px;
+  }
+
+  main section .border-t.pt-14,
+  main section .border-t.pt-12,
+  main section .border-t.pt-10 {
+    padding-top: 32px;
+  }
+
+  footer > .container-x {
+    padding-block: 50px;
+  }
+
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-4xl,
+  .hero-badge,
+  .mobile-r10 {
+    border-radius: 10px;
   }
 }
 
@@ -242,7 +298,6 @@
 }
 
 @media (max-width: 1599px) {
-
   .container,
   .container-x {
     max-width: 1170px;
@@ -297,6 +352,15 @@
   background-color: var(--dark);
   color: var(--white);
   border-color: var(--dark);
+}
+
+@media (max-width: 767px) {
+  .cta,
+  .btn-cta {
+    font-size: 14px;
+    padding: 10px 25px;
+    height: auto;
+  }
 }
 
 /* Clean White Editorial Surfaces & Marquee */

@@ -210,7 +210,7 @@ export function ChatWidget() {
         <div
           role="dialog"
           aria-label="Breep AI Assistant"
-          className="flex w-[calc(100vw-2.5rem)] max-w-[360px] flex-col overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-soft"
+          className="mobile-r10 flex w-[calc(100vw-2.5rem)] max-w-[360px] flex-col overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-soft"
         >
           {/* Header */}
           <div className="relative flex items-center justify-between bg-navy px-5 py-4 text-white">
@@ -328,7 +328,7 @@ export function ChatWidget() {
               placeholder="Ask anything..."
               aria-label="Chat message"
               disabled={typing}
-              className="max-h-24 flex-1 resize-none rounded-[1.25rem] border border-border bg-[#F7F9FB] px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none disabled:opacity-60"
+              className="mobile-r10 max-h-24 flex-1 resize-none rounded-[1.25rem] border border-border bg-[#F7F9FB] px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none disabled:opacity-60"
             />
             <button
               type="submit"

@@ -38,7 +38,7 @@ export function ProjectCard({
               <span className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
                 {num} · {project.category}
               </span>
-              <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+              <span className="mobile-r10 shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                 Concept
               </span>
             </div>
@@ -53,7 +53,7 @@ export function ProjectCard({
             {project.tags.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground/80"
+                className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground/80"
               >
                 {t}
               </span>
