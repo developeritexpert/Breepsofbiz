@@ -31,7 +31,13 @@ interface RenderedExchange {
   botText: string;
 }
 
-export function HomeFAQ({ items = faqs }: { items?: { q: string; a: string }[] }) {
+export function HomeFAQ({
+  items = faqs,
+  fullWidth = false,
+}: {
+  items?: { q: string; a: string }[];
+  fullWidth?: boolean;
+}) {
   return (
     <section id="faq" className="bg-white py-24">
       <div className="container-x">
@@ -43,24 +49,25 @@ export function HomeFAQ({ items = faqs }: { items?: { q: string; a: string }[] }
           Can&apos;t find what you&apos;re looking for? Reach out — we&apos;re happy to help.
         </p>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr]">
-          <FAQ items={items} />
-          <AssistantPreviewCard />
-        </div>
-      </div>
-    </section>
-  );
-}
+        {fullWidth ? (
+          <div className="mt-10">
+            <FAQ items={items} />
+          </div>
+        ) : (
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr]">
+            <FAQ items={items} />
 
-function TypingDots() {
-  return (
-    <span className="inline-flex items-center gap-1 py-0.5" aria-label="Assistant is typing">
-      <span className="size-1.5 animate-bounce rounded-full bg-primary/70 [animation-delay:-0.25s]" />
-      <span className="size-1.5 animate-bounce rounded-full bg-primary/70 [animation-delay:-0.12s]" />
-      <span className="size-1.5 animate-bounce rounded-full bg-primary/70" />
-    </span>
-  );
-}
+            {/* Devex Hub-inspired clean white AI assistant prompt card */}
+            <div className="rounded-xl border border-border bg-white p-6 shadow-soft">
+            <div className="flex items-center gap-3 border-b border-border pb-4">
+              <span className="grid size-9 place-items-center rounded-lg border border-border text-primary">
+                <Bot className="size-4" />
+              </span>
+              <div>
+                <span className="block text-sm font-bold text-navy">Ask Breep Sofbiz Assistant</span>
+                <span className="block text-xs text-muted-foreground">Project timelines, stacks &amp; batch dates</span>
+              </div>
+            </div>
 
 function TypingCursor() {
   return (
@@ -273,21 +280,14 @@ function AssistantPreviewCard() {
                 {item.user}
               </div>
 
-              {item.botState !== "hidden" && (
-                <div className="animate-in fade-in slide-in-from-bottom-1 rounded-lg border border-border bg-white p-3.5 text-muted-foreground duration-200">
-                  {item.botState === "dots" ? (
-                    <TypingDots />
-                  ) : (
-                    <>
-                      {item.botText}
-                      {item.botState === "typing" && <TypingCursor />}
-                    </>
-                  )}
-                </div>
-              )}
+              <div className="mt-5 border-t border-border pt-5">
+                <CtaLink to="/contact" className="w-full justify-between">
+                  Book a Discovery Call
+                </CtaLink>
+              </div>
             </div>
-          ))}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Permanently visible CTA */}
