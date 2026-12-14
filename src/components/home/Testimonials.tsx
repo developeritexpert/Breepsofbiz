@@ -35,7 +35,7 @@ export function Testimonials() {
               <div>
                 <div className="flex items-center justify-between">
                   <Quote className="size-6 text-accent" />
-                  <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                  <span className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
                     Sample 0{i + 1}
                   </span>
                 </div>

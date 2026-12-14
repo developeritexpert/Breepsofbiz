@@ -38,7 +38,7 @@ export function HeroVisual() {
           <span className="size-2 rounded-full bg-primary" />
           Delivery Flowchart
         </span>
-        <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+        <span className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
           Idea → Live
         </span>
       </div>
@@ -211,7 +211,7 @@ export function HeroVisual() {
               </span>
             </div>
           </div>
-          <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] font-semibold text-navy">
+          <span className="mobile-r10 shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] font-semibold text-navy">
             Live
           </span>
         </div>

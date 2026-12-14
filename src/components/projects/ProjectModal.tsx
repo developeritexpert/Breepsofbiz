@@ -22,7 +22,7 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
             </DialogDescription>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((t) => (
-                <span key={t} className="rounded-full border border-border px-3 py-1 text-xs font-medium">
+                <span key={t} className="mobile-r10 rounded-full border border-border px-3 py-1 text-xs font-medium">
                   {t}
                 </span>
               ))}
