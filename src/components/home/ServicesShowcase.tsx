@@ -13,7 +13,7 @@ const toneAccent: Record<string, string> = {
 
 export function ServicesShowcase() {
   return (
-    <section id="services" className="py-20 md:py-24">
+    <section id="services" className="py-12 lg:py-24">
       <div className="container-x">
         {/* Numbered editorial split header */}
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[0.42fr_1fr]">

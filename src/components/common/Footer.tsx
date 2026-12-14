@@ -97,15 +97,15 @@ export function Footer() {
         </div>
 
         <div
-          className="pointer-events-none relative z-10 select-none overflow-hidden text-center font-bold leading-none tracking-[-0.06em] text-white/[0.06] mt-12 mb-6"
-          style={{ fontSize: "clamp(3.25rem, 11vw, 9.5rem)" }}
+          className="pointer-events-none relative z-10 select-none overflow-hidden text-center font-bold leading-none tracking-[-0.06em] text-white/[0.06] mt-10 mb-5 sm:mt-12 sm:mb-6"
+          style={{ fontSize: "clamp(2.15rem, 11vw, 9.5rem)" }}
           aria-hidden="true"
         >
           Breep Sofbiz
         </div>
 
         <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-white/10 pt-6 text-white/55 sm:flex-row">
-          <p className="text-base">© {new Date().getFullYear()} Breep Sofbiz Private Limited. All rights reserved.</p>
+          <p className="text-center text-sm sm:text-left sm:text-base">© {new Date().getFullYear()} Breep Sofbiz Private Limited. All rights reserved.</p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0 })}

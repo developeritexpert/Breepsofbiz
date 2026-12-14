@@ -43,9 +43,9 @@ export function AboutPreview() {
         {/* Clean 2x2 white bordered studio & academy pillars */}
         <div className="grid gap-4 sm:grid-cols-2">
           {studioPillars.map((item) => (
-            <div key={item.num} className="rounded-xl border border-border bg-white p-6">
+            <div key={item.num} className="rounded-xl border border-border bg-white py-4 px-3 ">
               <span className="font-mono text-xs font-semibold text-primary">{item.num}</span>
-              <span className="mt-2 block text-base font-bold text-navy">{item.title}</span>
+              <span className="mt-2 block text-base font-bold text-navy max-[767px]:!text-[18px]">{item.title}</span>
               <p className="mt-2 text-base leading-relaxed text-muted-foreground">{item.detail}</p>
             </div>
           ))}

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bot, MessageCircle, RotateCcw, Send, Sparkles, X } from "lucide-react";
-import { generateBotResponse, type ChatContextState } from "@/lib/chatbot-engine";
+import { Bot, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { requestAssistantReply } from "@/lib/ai-provider";
+import { type ChatContextState } from "@/lib/chatbot-engine";
 import { QUICK_SUGGESTIONS, WELCOME_MESSAGE } from "@/lib/chatbot-knowledge";
 
 export interface UiChatMessage {
@@ -27,13 +28,13 @@ function loadSession(): StoredSession {
     const parsed = JSON.parse(raw) as Partial<StoredSession>;
     const validMessages = Array.isArray(parsed.messages)
       ? parsed.messages.filter(
-          (m): m is UiChatMessage =>
-            Boolean(m) &&
-            typeof m === "object" &&
-            (m.role === "user" || m.role === "assistant") &&
-            typeof m.content === "string" &&
-            m.content.trim().length > 0,
-        )
+        (m): m is UiChatMessage =>
+          Boolean(m) &&
+          typeof m === "object" &&
+          (m.role === "user" || m.role === "assistant") &&
+          typeof m.content === "string" &&
+          m.content.trim().length > 0,
+      )
       : [];
     return {
       messages: validMessages.length > 0 ? validMessages : [INITIAL_MESSAGE],
@@ -118,10 +119,12 @@ export function ChatWidget() {
   const [suggestions, setSuggestions] = useState<string[]>([...QUICK_SUGGESTIONS]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const endRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const timerRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
   const hasUserMessages = messages.some((m) => m.role === "user");
 
@@ -152,37 +155,55 @@ export function ChatWidget() {
 
   // Clean up pending typing timer on unmount.
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
     };
   }, []);
 
-  function submitMessage(rawText: string) {
+  async function submitMessage(rawText: string) {
     const text = rawText.trim();
     if (!text || typing) return;
 
-    setMessages((prev) => [...prev, { role: "user", content: text }]);
+    const nextHistory = [...messages, { role: "user" as const, content: text }];
+    setMessages(nextHistory);
     setInput("");
+    setError(null);
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
     }
     setTyping(true);
 
-    const result = generateBotResponse(text, context);
+    try {
+      const result = await requestAssistantReply({
+        message: text,
+        history: nextHistory,
+        context,
+      });
 
-    timerRef.current = window.setTimeout(() => {
-      setMessages((prev) => [...prev, { role: "assistant", content: result.reply }]);
-      setContext(result.context);
-      setSuggestions(
-        result.suggestions && result.suggestions.length > 0
-          ? result.suggestions
-          : [...QUICK_SUGGESTIONS],
-      );
+      if (!mountedRef.current) return;
+
+      const delay = result.source === "ai-api" ? 80 : 280;
+      timerRef.current = window.setTimeout(() => {
+        if (!mountedRef.current) return;
+        setMessages((prev) => [...prev, { role: "assistant", content: result.reply }]);
+        setContext(result.context);
+        setSuggestions(
+          result.suggestions && result.suggestions.length > 0
+            ? result.suggestions
+            : [...QUICK_SUGGESTIONS],
+        );
+        setTyping(false);
+        timerRef.current = null;
+      }, delay);
+    } catch {
+      if (!mountedRef.current) return;
+      setError("Unable to reach the assistant right now. Please try again.");
       setTyping(false);
-      timerRef.current = null;
-    }, 320);
+    }
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -198,6 +219,7 @@ export function ChatWidget() {
       timerRef.current = null;
     }
     setTyping(false);
+    setError(null);
     setMessages([INITIAL_MESSAGE]);
     setContext({});
     setSuggestions([...QUICK_SUGGESTIONS]);
@@ -304,6 +326,15 @@ export function ChatWidget() {
               </div>
             )}
 
+            {error && (
+              <div
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+              >
+                {error}
+              </div>
+            )}
+
             <div ref={endRef} />
           </div>
 
@@ -342,21 +373,163 @@ export function ChatWidget() {
         </div>
       )}
 
-      {/* Floating launcher button */}
+      {/* Floating circular animated orbital AI launcher */}
+      <style>{`
+        @keyframes aiOrbitSpinA {
+          from { transform: rotate(-28deg); }
+          to { transform: rotate(332deg); }
+        }
+        @keyframes aiOrbitSpinB {
+          from { transform: rotate(34deg); }
+          to { transform: rotate(-326deg); }
+        }
+        @keyframes aiOrbitSpinC {
+          from { transform: rotate(90deg); }
+          to { transform: rotate(450deg); }
+        }
+        @keyframes aiCoreBreathe {
+          0%, 100% { transform: scale(0.92); opacity: 0.85; }
+          50% { transform: scale(1.12); opacity: 1; }
+        }
+        @keyframes aiRingSweep {
+          to { stroke-dashoffset: -64; }
+        }
+        .ai-orbit-a {
+          transform-origin: 16px 16px;
+          animation: aiOrbitSpinA 14s linear infinite;
+        }
+        .ai-orbit-b {
+          transform-origin: 16px 16px;
+          animation: aiOrbitSpinB 19s linear infinite;
+        }
+        .ai-orbit-c {
+          transform-origin: 16px 16px;
+          animation: aiOrbitSpinC 24s linear infinite;
+        }
+        .ai-core-breathe {
+          transform-origin: 16px 16px;
+          animation: aiCoreBreathe 3.2s ease-in-out infinite;
+        }
+        .ai-ring-sweep {
+          animation: aiRingSweep 4.5s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ai-orbit-a,
+          .ai-orbit-b,
+          .ai-orbit-c,
+          .ai-core-breathe,
+          .ai-ring-sweep {
+            animation: none;
+          }
+          .ai-orbit-particle {
+            display: none;
+          }
+        }
+      `}</style>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={open ? "Close chat assistant" : "Open chat assistant"}
-        className="relative flex items-center gap-2.5 rounded-[100px] border border-white/15 bg-navy px-5 py-3 text-sm font-bold text-white shadow-soft hover:bg-primary"
+        aria-label={open ? "Close Chat with AI" : "Chat with AI"}
+        className="group relative grid size-[54px] place-items-center rounded-full border border-[#5BC9DF]/35 bg-[#111820] text-white shadow-[0_12px_30px_-8px_rgba(2,8,20,0.65),0_0_18px_-4px_rgba(91,201,223,0.28)] transition-all duration-200 hover:border-[#5BC9DF]/75 hover:brightness-110 hover:shadow-[0_14px_34px_-8px_rgba(2,8,20,0.75),0_0_24px_-2px_rgba(91,201,223,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5BC9DF] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
       >
-        <span className="relative grid size-7 place-items-center rounded-full bg-brand-gradient text-white">
-          {open ? <X className="size-4" /> : <MessageCircle className="size-4" />}
-          {!open && (
-            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-navy bg-[var(--color-accent-orange)]" />
-          )}
+        {/* Subtle holographic inner aura */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle_at_center,rgba(91,201,223,0.2)_0%,rgba(56,158,194,0.06)_55%,transparent_75%)]"
+        />
+
+        {/* Accessible hover / focus tooltip */}
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg border border-[#5BC9DF]/25 bg-[#111820] px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+        >
+          {open ? "Close AI Assistant" : "Chat with AI"}
         </span>
-        <span className="hidden sm:inline">{open ? "Close" : "Chat with AI"}</span>
+
+        {open ? (
+          <X className="relative z-10 size-5 text-[#5BC9DF] transition-transform duration-200 group-hover:scale-110" />
+        ) : (
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            className="relative z-10 size-8 transition-transform duration-200 group-hover:scale-110"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="ai-holo-grad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#5BC9DF" />
+                <stop offset="100%" stopColor="#389EC2" />
+              </linearGradient>
+              <radialGradient id="ai-core-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="55%" stopColor="#5BC9DF" />
+                <stop offset="100%" stopColor="#389EC2" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Outer subtle light-pulse ring */}
+            <circle
+              cx="16"
+              cy="16"
+              r="12.5"
+              stroke="url(#ai-holo-grad)"
+              strokeOpacity="0.38"
+              strokeWidth="1"
+              strokeDasharray="12 20"
+              className="ai-ring-sweep"
+            />
+
+            {/* Orbital Ring 1 */}
+            <g className="ai-orbit-a">
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="11.5"
+                ry="4.6"
+                stroke="url(#ai-holo-grad)"
+                strokeWidth="1.2"
+                strokeOpacity="0.85"
+              />
+              <circle cx="27.5" cy="16" r="1.45" fill="#5BC9DF" className="ai-orbit-particle" />
+            </g>
+
+            {/* Orbital Ring 2 */}
+            <g className="ai-orbit-b">
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="11.5"
+                ry="4.6"
+                stroke="#389EC2"
+                strokeWidth="1.15"
+                strokeOpacity="0.7"
+              />
+              <circle cx="4.5" cy="16" r="1.5" fill="#F79C23" className="ai-orbit-particle" />
+            </g>
+
+            {/* Orbital Ring 3 */}
+            <g className="ai-orbit-c">
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="10.2"
+                ry="4.1"
+                stroke="#5BC9DF"
+                strokeWidth="1"
+                strokeOpacity="0.5"
+              />
+              <circle cx="26.2" cy="16" r="1.25" fill="#5BC9DF" className="ai-orbit-particle" />
+            </g>
+
+            {/* Breathing luminous central AI core */}
+            <g className="ai-core-breathe">
+              <circle cx="16" cy="16" r="5" fill="url(#ai-core-glow)" opacity="0.65" />
+              <circle cx="16" cy="16" r="2.6" fill="url(#ai-holo-grad)" />
+              <circle cx="16" cy="16" r="1.2" fill="#FFFFFF" />
+            </g>
+          </svg>
+        )}
       </button>
     </div>
   );

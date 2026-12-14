@@ -107,3 +107,20 @@ export const chatbotKnowledge = {
   contact,
   websiteLinks,
 } as const;
+
+/**
+ * Formats the verified website knowledge base as a structured system prompt
+ * for a server-side LLM API (e.g. /api/chat). Never expose secret API keys
+ * in frontend code.
+ */
+export function buildAssistantSystemPrompt(): string {
+  return [
+    `You are the virtual assistant for ${businessInfo.name} (${businessInfo.legalName}).`,
+    `Answer visitor questions concisely and accurately using ONLY the verified website knowledge below.`,
+    `If an answer is not available in the knowledge base, say so politely and direct the visitor to ${contact.email}, ${contact.phones.join(" or ")}, or ${contact.contactPage}.`,
+    `Do not invent services, courses, prices, or policies.`,
+    ``,
+    `WEBSITE KNOWLEDGE BASE (JSON):`,
+    JSON.stringify(chatbotKnowledge),
+  ].join("\n");
+}

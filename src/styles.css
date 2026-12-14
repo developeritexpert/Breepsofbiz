@@ -110,6 +110,8 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   button,
@@ -189,59 +191,166 @@
   }
 
   @media (max-width: 1599px) {
-    h1 { font-size: 68px; }
-    h2 { font-size: 44px; }
-    h3 { font-size: 36px; }
-    h4 { font-size: 28px; }
-    h5 { font-size: 20px; }
-    h6 { font-size: 18px; }
-    p { font-size: 18px; }
+    h1 {
+      font-size: 68px;
+    }
+
+    h2 {
+      font-size: 44px;
+    }
+
+    h3 {
+      font-size: 36px;
+    }
+
+    h4 {
+      font-size: 28px;
+    }
+
+    h5 {
+      font-size: 20px;
+    }
+
+    h6 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 18px;
+    }
   }
 
   @media (max-width: 1199px) {
-    h1 { font-size: 58px; }
-    h2 { font-size: 38px; }
-    h3 { font-size: 32px; }
-    h4 { font-size: 26px; }
-    h5 { font-size: 19px; }
-    h6 { font-size: 17px; }
+    h1 {
+      font-size: 58px;
+    }
+
+    h2 {
+      font-size: 38px;
+    }
+
+    h3 {
+      font-size: 32px;
+    }
+
+    h4 {
+      font-size: 26px;
+    }
+
+    h5 {
+      font-size: 19px;
+    }
+
+    h6 {
+      font-size: 17px;
+    }
   }
 
   @media (max-width: 991px) {
-    h1 { font-size: 48px; }
-    h2 { font-size: 34px; }
-    h3 { font-size: 28px; }
-    h4 { font-size: 24px; }
-    h5 { font-size: 18px; }
-    h6 { font-size: 16px; }
+    h1 {
+      font-size: 48px;
+    }
+
+    h2 {
+      font-size: 34px;
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+
+    h4 {
+      font-size: 24px;
+    }
+
+    h5 {
+      font-size: 18px;
+    }
+
+    h6 {
+      font-size: 16px;
+    }
   }
 
   @media (max-width: 767px) {
-    h1 { font-size: 40px; }
-    h2 { font-size: 30px; }
-    h3 { font-size: 24px; }
-    h4 { font-size: 22px; }
-    h5 { font-size: 18px; }
-    h6 { font-size: 16px; }
-    p { font-size: 16px; }
+    h1 {
+      font-size: 40px;
+    }
+
+    h2 {
+      font-size: 30px;
+    }
+
+    h3 {
+      font-size: 24px;
+    }
+
+    h4 {
+      font-size: 22px;
+    }
+
+    h5 {
+      font-size: 18px;
+    }
+
+    h6 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 16px;
+    }
   }
 
   @media (max-width: 575px) {
-    h1 { font-size: 34px; }
-    h2 { font-size: 26px; }
-    h3 { font-size: 22px; }
-    h4 { font-size: 20px; }
-    h5 { font-size: 17px; }
-    h6 { font-size: 16px; }
-    p { font-size: 14px; }
+    h1 {
+      font-size: 34px;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    h4 {
+      font-size: 20px;
+    }
+
+    h5 {
+      font-size: 17px;
+    }
+
+    h6 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 14px;
+    }
   }
 }
 
 /* Override Tailwind text-base utility on paragraphs at mobile widths (<= 575px) */
 @media (max-width: 575px) {
-  p:not(.text-3xl):not(.text-4xl):not(.text-5xl) {
+  /* p:not(.text-3xl):not(.text-4xl):not(.text-5xl) {
     font-size: 14px;
+  } */
+
+  .cta,
+  .btn-cta,
+  button:not(.faq-question) {
+    font-size: 14px;
+    width: 100%;
+    justify-content: space-between;
   }
+
+  .load-more-btn {
+    width: auto;
+  }
+
 }
 
 /* Consistent 50px vertical padding-block for all sections on mobile (<= 767px) */
@@ -250,9 +359,9 @@
     --text-xs: 11px;
   }
 
-  main section:not(#hero):not(#page-hero) {
+  /* main section:not(#hero):not(#page-hero) {
     padding-block: 50px;
-  }
+  } */
 
   #hero,
   #page-hero {
@@ -265,7 +374,7 @@
     padding-top: 32px;
   }
 
-  footer > .container-x {
+  footer>.container-x {
     padding-block: 50px;
   }
 
@@ -279,6 +388,10 @@
   .hero-badge,
   .mobile-r10 {
     border-radius: 10px;
+  }
+
+  .footer-word {
+    margin: 28px 0 16px;
   }
 }
 
@@ -298,6 +411,7 @@
 }
 
 @media (max-width: 1599px) {
+
   .container,
   .container-x {
     max-width: 1170px;
@@ -309,8 +423,23 @@
 }
 
 @media (max-width: 991px) {
+
+  .container,
+  .container-x {
+    padding-inline: 24px;
+  }
+
   .container-fluid {
-    padding-inline: 15px;
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 575px) {
+
+  .container,
+  .container-x,
+  .container-fluid {
+    padding-inline: 16px;
   }
 }
 
@@ -338,6 +467,8 @@
 
 .cta {
   display: inline-block;
+  max-width: 100%;
+  text-align: center;
   font-size: 16px;
   font-weight: 700;
   padding: 12px 24px;
@@ -355,6 +486,7 @@
 }
 
 @media (max-width: 767px) {
+
   .cta,
   .btn-cta {
     font-size: 14px;
@@ -423,6 +555,8 @@
 
 .marquee {
   display: flex;
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
@@ -448,6 +582,7 @@
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-100%, 0, 0);
   }

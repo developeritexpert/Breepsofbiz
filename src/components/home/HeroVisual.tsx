@@ -1,218 +1,259 @@
 import { Code2, Lightbulb, PenTool, Rocket, Sparkles } from "lucide-react";
 
-const middleBranches = [
+const PILLARS = [
   {
+    title: "Web & Cloud",
+    subtitle: "Apps · Mobile · DevOps",
     icon: Code2,
-    title: "Web Apps",
-    stack: "React · Node",
-    accent: "text-primary bg-primary/10 border-primary/25",
+    iconBg: "bg-[#E6F4F9] text-[#389EC2] border-[#389EC2]/25",
   },
   {
+    title: "AI Systems",
+    subtitle: "Agents · Automation · Data",
     icon: Sparkles,
-    title: "AI Flows",
-    stack: "LLMs · Agents",
-    accent: "text-[var(--color-bright-orange)] bg-accent/15 border-accent/30",
+    iconBg: "bg-[#FEF3E2] text-[#F79C23] border-[#F79C23]/30",
   },
   {
+    title: "Design & Growth",
+    subtitle: "UI/UX · Graphic · SEO",
     icon: PenTool,
-    title: "UI & Growth",
-    stack: "Figma · SEO",
-    accent: "text-primary bg-cyan/15 border-cyan/35",
+    iconBg: "bg-[#E6F4F9] text-[#389EC2] border-[#389EC2]/25",
   },
 ] as const;
 
+const TOP_LEFT_PATH = "M 210 0 L 210 14 L 78 14 Q 68 14 68 24 L 68 44";
+const TOP_RIGHT_PATH = "M 210 0 L 210 14 L 342 14 Q 352 14 352 24 L 352 44";
+const TOP_CENTER_PATH = "M 210 0 L 210 44";
+
+const BOT_LEFT_PATH = "M 68 0 L 68 20 Q 68 30 78 30 L 210 30 L 210 44";
+const BOT_RIGHT_PATH = "M 352 0 L 352 20 Q 352 30 342 30 L 210 30 L 210 44";
+const BOT_CENTER_PATH = "M 210 0 L 210 44";
+
 /**
- * Compact animated flowchart diagram for the right column of HomeHero:
- * illustrates how a client's idea flows through Web, AI, and Design capabilities
- * into a launched product and trained team.
+ * Clean, light-theme Services & Courses flowchart for HomeHero with animated data flow.
  */
 export function HeroVisual() {
   return (
     <div
-      className="mx-auto w-full max-w-[490px] rounded-2xl border border-border bg-white p-5 shadow-soft sm:p-6 lg:ml-auto lg:mr-0"
-      aria-label="Digital product delivery flowchart"
+      className="relative mx-auto w-full max-w-[500px] rounded-2xl border border-slate-200/90 bg-white p-5 text-[#171717] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] sm:p-6 xl:ml-auto xl:mr-0"
+      aria-label="Breep Sofbiz Services and Courses Flowchart"
     >
-      {/* Diagram header */}
-      <div className="flex items-center justify-between border-b border-border pb-3.5">
-        <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-navy">
-          <span className="size-2 rounded-full bg-primary" />
-          Delivery Flowchart
+      <style>{`
+        @keyframes heroFlowDash {
+          to {
+            stroke-dashoffset: -16;
+          }
+        }
+        .hero-flow-dash {
+          animation: heroFlowDash 1.1s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-flow-dash {
+            animation: none;
+          }
+          .hero-flow-motion {
+            display: none;
+          }
+        }
+      `}</style>
+
+      {/* Header row */}
+      <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-3.5">
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717]">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#389EC2] opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#389EC2]" />
+          </span>
+          Services &amp; Courses
         </span>
-        <span className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
-          Idea → Live
+
+        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#667085]">
+          Build · Learn
         </span>
       </div>
 
-      {/* Stage 1: Input node */}
-      <div className="mt-4 flex justify-center">
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-2.5 shadow-xs">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+      {/* Flowchart body */}
+      <div className="mt-5 flex flex-col items-center">
+        {/* 01 · Input */}
+        <div className="relative z-10 flex w-full max-w-[290px] items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.2)]">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#389EC2]/20 bg-[#E6F4F9] text-[#389EC2]">
             <Lightbulb className="size-4" />
           </span>
-          <div>
-            <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+          <div className="min-w-0">
+            <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#389EC2]">
               01 · Input
             </span>
-            <span className="block text-sm font-bold text-navy">Your Idea &amp; Goals</span>
+            <span className="block truncate text-[13.5px] font-bold text-[#171717]">
+              Your Idea or Career Goal
+            </span>
           </div>
         </div>
-      </div>
 
-      {/* Animated branching SVG connectors (1 -> 3) */}
-      <svg
-        viewBox="0 0 420 40"
-        className="mx-auto block h-9 w-full overflow-visible"
-        fill="none"
-        aria-hidden="true"
-      >
-        {/* Base static guide paths */}
-        <path
-          d="M 210 0 V 16 C 210 20 206 20 202 20 H 78 C 72 20 70 22 70 28 V 40"
-          stroke="var(--color-light-gray)"
-          strokeWidth="1.5"
-        />
-        <path d="M 210 0 V 40" stroke="var(--color-light-gray)" strokeWidth="1.5" />
-        <path
-          d="M 210 0 V 16 C 210 20 214 20 218 20 H 342 C 348 20 350 22 350 28 V 40"
-          stroke="var(--color-light-gray)"
-          strokeWidth="1.5"
-        />
+        {/* Top branching SVG connector (desktop/tablet) */}
+        <svg
+          viewBox="0 0 420 44"
+          className="hidden h-11 w-full overflow-visible sm:block"
+          aria-hidden="true"
+        >
+          {/* Left & right blue dashed branches */}
+          <path
+            d={TOP_LEFT_PATH}
+            fill="none"
+            stroke="#5BC9DF"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
+          <path
+            d={TOP_RIGHT_PATH}
+            fill="none"
+            stroke="#5BC9DF"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
+          {/* Center orange dashed stem */}
+          <path
+            d={TOP_CENTER_PATH}
+            fill="none"
+            stroke="#F79C23"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
 
-        {/* Animated dashed flow paths */}
-        <path
-          id="heroFlowLeftDown"
-          d="M 210 0 V 16 C 210 20 206 20 202 20 H 78 C 72 20 70 22 70 28 V 40"
-          stroke="var(--color-primary-blue)"
-          strokeWidth="1.6"
-          className="flow-path"
-        />
-        <path
-          id="heroFlowMidDown"
-          d="M 210 0 V 40"
-          stroke="var(--color-accent-orange)"
-          strokeWidth="1.6"
-          className="flow-path"
-        />
-        <path
-          id="heroFlowRightDown"
-          d="M 210 0 V 16 C 210 20 214 20 218 20 H 342 C 348 20 350 22 350 28 V 40"
-          stroke="var(--color-light-cyan)"
-          strokeWidth="1.6"
-          className="flow-path"
-        />
+          {/* Traveling particles */}
+          <circle r="3" fill="#389EC2" className="hero-flow-motion">
+            <animateMotion dur="2.2s" repeatCount="indefinite" path={TOP_LEFT_PATH} />
+          </circle>
+          <circle r="3" fill="#F79C23" className="hero-flow-motion">
+            <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path={TOP_CENTER_PATH} />
+          </circle>
+          <circle r="3" fill="#389EC2" className="hero-flow-motion">
+            <animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite" path={TOP_RIGHT_PATH} />
+          </circle>
+        </svg>
 
-        {/* Moving pulse dots */}
-        <circle r="3" fill="var(--color-primary-blue)">
-          <animateMotion dur="2.4s" repeatCount="indefinite">
-            <mpath href="#heroFlowLeftDown" />
-          </animateMotion>
-        </circle>
-        <circle r="3" fill="var(--color-accent-orange)">
-          <animateMotion dur="2s" repeatCount="indefinite" begin="-0.7s">
-            <mpath href="#heroFlowMidDown" />
-          </animateMotion>
-        </circle>
-        <circle r="3" fill="var(--color-light-cyan)">
-          <animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.3s">
-            <mpath href="#heroFlowRightDown" />
-          </animateMotion>
-        </circle>
-      </svg>
+        {/* Mobile animated vertical connector */}
+        <svg viewBox="0 0 20 28" className="h-7 w-5 sm:hidden" aria-hidden="true">
+          <path
+            d="M 10 0 L 10 28"
+            fill="none"
+            stroke="#5BC9DF"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
+          <circle r="2.8" fill="#389EC2" className="hero-flow-motion">
+            <animateMotion dur="1.4s" repeatCount="indefinite" path="M 10 0 L 10 28" />
+          </circle>
+        </svg>
 
-      {/* Stage 2: 3 parallel execution branches */}
-      <div className="grid grid-cols-3 gap-2.5">
-        {middleBranches.map(({ icon: Icon, title, stack, accent }) => (
-          <div
-            key={title}
-            className="flex flex-col items-center rounded-xl border border-border bg-white px-2.5 py-3 text-center"
-          >
-            <span className={`grid size-8 place-items-center rounded-lg border ${accent}`}>
-              <Icon className="size-4" />
-            </span>
-            <span className="mt-2 block text-xs font-bold text-navy sm:text-sm">{title}</span>
-            <span className="mt-0.5 block font-mono text-[10px] text-muted-foreground sm:text-[11px]">
-              {stack}
-            </span>
-          </div>
-        ))}
-      </div>
+        {/* 02 · Services & Courses Pillars */}
+        <div className="relative z-10 grid w-full grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3.5 shadow-[0_6px_18px_-14px_rgba(15,23,42,0.18)] transition-colors duration-300 hover:border-[#389EC2]/50 sm:flex-col sm:items-center sm:gap-2 sm:px-2.5 sm:py-4 sm:text-center"
+              >
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full border ${pillar.iconBg}`}
+                >
+                  <Icon className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[13px] font-bold text-[#171717]">
+                    {pillar.title}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-[#667085]">
+                    {pillar.subtitle}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
-      {/* Animated converging SVG connectors (3 -> 1) */}
-      <svg
-        viewBox="0 0 420 40"
-        className="mx-auto block h-9 w-full overflow-visible"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M 70 0 V 12 C 70 18 72 20 78 20 H 202 C 206 20 210 20 210 24 V 40"
-          stroke="var(--color-light-gray)"
-          strokeWidth="1.5"
-        />
-        <path d="M 210 0 V 40" stroke="var(--color-light-gray)" strokeWidth="1.5" />
-        <path
-          d="M 350 0 V 12 C 350 18 348 20 342 20 H 218 C 214 20 210 20 210 24 V 40"
-          stroke="var(--color-light-gray)"
-          strokeWidth="1.5"
-        />
+        {/* Bottom converging SVG connector (desktop/tablet) */}
+        <svg
+          viewBox="0 0 420 44"
+          className="hidden h-11 w-full overflow-visible sm:block"
+          aria-hidden="true"
+        >
+          {/* Left & right blue dashed branches converging */}
+          <path
+            d={BOT_LEFT_PATH}
+            fill="none"
+            stroke="#5BC9DF"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
+          <path
+            d={BOT_RIGHT_PATH}
+            fill="none"
+            stroke="#5BC9DF"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
+          {/* Center orange dashed stem */}
+          <path
+            d={BOT_CENTER_PATH}
+            fill="none"
+            stroke="#F79C23"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
 
-        <path
-          id="heroFlowLeftUp"
-          d="M 70 0 V 12 C 70 18 72 20 78 20 H 202 C 206 20 210 20 210 24 V 40"
-          stroke="var(--color-primary-blue)"
-          strokeWidth="1.6"
-          className="flow-path"
-        />
-        <path
-          id="heroFlowMidUp"
-          d="M 210 0 V 40"
-          stroke="var(--color-accent-orange)"
-          strokeWidth="1.6"
-          className="flow-path"
-        />
-        <path
-          id="heroFlowRightUp"
-          d="M 350 0 V 12 C 350 18 348 20 342 20 H 218 C 214 20 210 20 210 24 V 40"
-          stroke="var(--color-light-cyan)"
-          strokeWidth="1.6"
-          className="flow-path"
-        />
+          {/* Traveling particles */}
+          <circle r="3" fill="#389EC2" className="hero-flow-motion">
+            <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path={BOT_LEFT_PATH} />
+          </circle>
+          <circle r="3" fill="#F79C23" className="hero-flow-motion">
+            <animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path={BOT_CENTER_PATH} />
+          </circle>
+          <circle r="3" fill="#389EC2" className="hero-flow-motion">
+            <animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite" path={BOT_RIGHT_PATH} />
+          </circle>
+        </svg>
 
-        <circle r="3" fill="var(--color-primary-blue)">
-          <animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.4s">
-            <mpath href="#heroFlowLeftUp" />
-          </animateMotion>
-        </circle>
-        <circle r="3" fill="var(--color-accent-orange)">
-          <animateMotion dur="2s" repeatCount="indefinite" begin="-1.1s">
-            <mpath href="#heroFlowMidUp" />
-          </animateMotion>
-        </circle>
-        <circle r="3" fill="var(--color-light-cyan)">
-          <animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.7s">
-            <mpath href="#heroFlowRightUp" />
-          </animateMotion>
-        </circle>
-      </svg>
+        {/* Mobile animated vertical connector */}
+        <svg viewBox="0 0 20 28" className="h-7 w-5 sm:hidden" aria-hidden="true">
+          <path
+            d="M 10 0 L 10 28"
+            fill="none"
+            stroke="#F79C23"
+            strokeWidth="1.5"
+            strokeDasharray="4 4"
+            className="hero-flow-dash"
+          />
+          <circle r="2.8" fill="#F79C23" className="hero-flow-motion">
+            <animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite" path="M 10 0 L 10 28" />
+          </circle>
+        </svg>
 
-      {/* Stage 3: Output node */}
-      <div className="flex justify-center">
-        <div className="flex w-full items-center justify-between gap-3 rounded-xl border border-primary/35 bg-white px-4 py-3">
-          <div className="flex items-center gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-navy text-white">
+        {/* 03 · Outcome */}
+        <div className="relative z-10 flex w-full items-center justify-between gap-3 rounded-2xl border border-[#5BC9DF]/60 bg-white px-4 py-3 shadow-[0_6px_20px_-14px_rgba(56,158,194,0.28)]">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0f172a] text-white">
               <Rocket className="size-4" />
             </span>
-            <div>
-              <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+            <div className="min-w-0">
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#389EC2]">
                 03 · Outcome
               </span>
-              <span className="block text-sm font-bold text-navy">
-                Digital Product &amp; Growth
+              <span className="block truncate text-[13.5px] font-bold text-[#171717]">
+                Live Products &amp; Career Skills
               </span>
             </div>
           </div>
-          <span className="mobile-r10 shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] font-semibold text-navy">
-            Live
+
+          <span className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#171717]">
+            Ready
           </span>
         </div>
       </div>

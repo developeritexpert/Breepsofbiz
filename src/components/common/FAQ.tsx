@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function FAQ({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="mobile-r10 divide-y divide-border rounded-[1.5rem] border border-border bg-card px-6 md:px-8">
+    <div className="mobile-r10 divide-y divide-border rounded-[1.5rem] border border-border bg-card lg:px-6 px-4 md:px-6">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -14,12 +14,12 @@ export function FAQ({ items }: { items: { q: string; a: string }[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : i)}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium hover:text-primary"
+              className="flex w-full faq-question items-center justify-between gap-6 lg:py-6 py-3 text-left lg:text-lg text-[16px] font-medium hover:text-primary"
             >
               <span>{item.q}</span>
               <span
                 className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-full border border-border",
+                  "grid size-6 shrink-0 place-items-center rounded-full border border-border",
                   isOpen && "border-primary bg-primary text-primary-foreground",
                 )}
               >
