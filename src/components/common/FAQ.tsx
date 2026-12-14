@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function FAQ({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="divide-y divide-border rounded-[1.5rem] border border-border bg-card px-6 md:px-8">
+    <div className="mobile-r10 divide-y divide-border rounded-[1.5rem] border border-border bg-card px-6 md:px-8">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (

@@ -81,7 +81,7 @@ export function TechnologySection() {
               {row.map((t, i) => (
                 <span
                   key={t}
-                  className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-navy"
+                  className="mobile-r10 flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-navy"
                 >
                   <span
                     className="size-2 rounded-full"

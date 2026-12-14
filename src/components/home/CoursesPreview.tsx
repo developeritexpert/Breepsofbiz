@@ -47,7 +47,7 @@ export function CoursesPreview() {
         <Marquee speed={42}>
           {courses.map((c) => (
             <div key={c.slug} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+              <span className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                 {c.category}
               </span>
               <span className="text-sm font-semibold text-navy">{c.title}</span>
@@ -87,7 +87,7 @@ export function CoursesPreview() {
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + INITIAL_COUNT)}
-            className="inline-flex items-center gap-2.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white shadow-soft hover:border-[var(--dark)] hover:bg-[var(--dark)]"
+            className="btn-cta inline-flex items-center gap-2.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white shadow-soft hover:border-[var(--dark)] hover:bg-[var(--dark)]"
           >
             Load More Courses
             <span className="grid size-7 place-items-center rounded-full bg-current/10">
