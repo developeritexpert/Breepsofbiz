@@ -2,7 +2,7 @@ import { Building2, MapPin } from "lucide-react";
 import { TypingGradient } from "@/components/common/TypingGradient";
 import { ReinforceWorkflow } from "@/components/about/ReinforceWorkflow";
 import { OurTeam } from "@/components/about/OurTeam";
-
+// new comment added
 const studioFacts = [
   { label: "Legal Entity", value: "Breep Sofbiz Private Limited" },
   { label: "Headquarters", value: "Phase 8B, Sector 74, Mohali, Punjab" },
