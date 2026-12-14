@@ -26,7 +26,7 @@ export function CoursesPreview() {
     <section id="courses" className="container-x bg-white py-20">
       <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[0.42fr_1fr]">
         <div>
-          <span className="text-5xl font-bold leading-none text-primary md:text-6xl">05</span>
+          <span className="text-5xl font-bold leading-none text-primary md:text-6xl">02</span>
           <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             Academy
           </span>

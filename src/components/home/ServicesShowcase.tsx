@@ -37,8 +37,9 @@ export function ServicesShowcase() {
         {services.map((s, i) => (
           <article
             key={s.id}
+            id={s.id}
             style={{ top: `${96 + i * 48}px`, zIndex: i + 1 }}
-            className="rounded-2xl border border-border bg-white shadow-soft min-[992px]:sticky"
+            className="scroll-mt-28 rounded-2xl border border-border bg-white shadow-soft min-[992px]:sticky"
           >
             {/* Compact top strip (visible across stacked edges on desktop) */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5 sm:px-7">
