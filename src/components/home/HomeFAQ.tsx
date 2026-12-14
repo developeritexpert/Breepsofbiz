@@ -3,7 +3,13 @@ import { FAQ } from "@/components/common/FAQ";
 import { CtaLink } from "@/components/common/Button";
 import { faqs } from "@/data/faqs";
 
-export function HomeFAQ({ items = faqs }: { items?: { q: string; a: string }[] }) {
+export function HomeFAQ({
+  items = faqs,
+  fullWidth = false,
+}: {
+  items?: { q: string; a: string }[];
+  fullWidth?: boolean;
+}) {
   return (
     <section id="faq" className="container-x bg-white py-20">
       <div className="border-t border-border pt-14">
@@ -15,11 +21,16 @@ export function HomeFAQ({ items = faqs }: { items?: { q: string; a: string }[] }
           Can&apos;t find what you&apos;re looking for? Reach out — we&apos;re happy to help.
         </p>
 
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr]">
-          <FAQ items={items} />
+        {fullWidth ? (
+          <div className="mt-10">
+            <FAQ items={items} />
+          </div>
+        ) : (
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr]">
+            <FAQ items={items} />
 
-          {/* Devex Hub-inspired clean white AI assistant prompt card */}
-          <div className="rounded-xl border border-border bg-white p-6 shadow-soft">
+            {/* Devex Hub-inspired clean white AI assistant prompt card */}
+            <div className="rounded-xl border border-border bg-white p-6 shadow-soft">
             <div className="flex items-center gap-3 border-b border-border pb-4">
               <span className="grid size-9 place-items-center rounded-lg border border-border text-primary">
                 <Bot className="size-4" />
@@ -42,13 +53,14 @@ export function HomeFAQ({ items = faqs }: { items?: { q: string; a: string }[] }
               </div>
             </div>
 
-            <div className="mt-5 border-t border-border pt-5">
-              <CtaLink to="/contact" className="w-full justify-between">
-                Book a Discovery Call
-              </CtaLink>
+              <div className="mt-5 border-t border-border pt-5">
+                <CtaLink to="/contact" className="w-full justify-between">
+                  Book a Discovery Call
+                </CtaLink>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
