@@ -24,7 +24,7 @@ export function HomeContact() {
   }
 
   return (
-    <section id="contact" className="bg-gradient-to-b from-[#F7F9FB] to-[#EEF4F8] py-24">
+    <section id="contact" className="bg-gradient-to-b from-[#F7F9FB] to-[#EEF4F8] py-12 lg:py-12 lg:py-24">
       <div className="container-x">
         <div className="grid items-start gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           {/* Left column: headline + direct contact info */}

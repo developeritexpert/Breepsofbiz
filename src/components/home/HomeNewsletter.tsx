@@ -50,7 +50,7 @@ export function HomeNewsletter({ onSubscribe }: HomeNewsletterProps) {
   }
 
   return (
-    <section id="newsletter" className="bg-gradient-to-b from-[#F7F9FB] to-[#EEF4F8] py-24">
+    <section id="newsletter" className="bg-gradient-to-b from-[#F7F9FB] to-[#EEF4F8] py-12 lg:py-24">
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-12 text-white shadow-[0_28px_80px_-24px_rgba(2,8,20,0.65)] sm:px-10 md:px-14 md:py-16">
           {/* Subtle ambient blue & orange lighting */}

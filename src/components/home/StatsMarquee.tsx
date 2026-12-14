@@ -44,10 +44,13 @@ export function StatsMarquee() {
       </div> */}
 
         {/* Contained 5-column white KPI counters strip */}
-        <div className="mt-6 grid grid-cols-2 divide-y divide-border rounded-xl border border-border bg-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
-          {stats.map((s) => (
-            <div key={s.label} className="px-6 py-5">
-              <p className="text-3xl font-bold text-navy md:text-4xl">
+        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3 xl:grid-cols-5">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`bg-white px-4 py-4 sm:px-6 sm:py-5 ${i === stats.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+            >
+              <p className="text-2xl font-bold text-navy sm:text-3xl md:text-4xl">
                 <Counter to={s.to} suffix={s.suffix} />
               </p>
               <span className="mt-1 block text-xs font-medium text-muted-foreground">{s.label}</span>

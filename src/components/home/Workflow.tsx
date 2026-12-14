@@ -399,386 +399,386 @@ export function Workflow() {
   const activeStep = steps[activeStageIndex] ?? steps[0];
 
   return (
-    <section id="workflow" className="bg-gradient-to-b from-[#F7F9FB] to-white py-24">
+    <section id="workflow" className="bg-gradient-to-b from-[#F7F9FB] to-white py-12 lg:py-24">
       <div className="container-x">
-      <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
-        <div>
-          <span className="text-5xl font-bold leading-none text-primary md:text-6xl">05</span>
-          <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Delivery Path
-          </span>
-        </div>
-        <div>
-          <h2>A clear path from idea to impact</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-            Every project follows four transparent stages so you always know what is being decided, what is built, and what ships next.
-          </p>
-        </div>
-      </div>
-
-      {/* Multi-Layer System Architecture Canvas */}
-      <div
-        ref={containerRef}
-        className={cn(
-          "relative mt-12 overflow-hidden rounded-[2rem] border border-white/10 bg-[#070d16] p-5 text-white shadow-[0_28px_80px_-24px_rgba(2,8,20,0.75)] transition-all duration-700 sm:p-7 lg:p-8",
-          inView ? "scale-100 opacity-100" : "scale-[0.98] opacity-0",
-        )}
-      >
-        {/* Ambient lighting & fine dotted technical grid */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(50% 60% at 15% 20%, color-mix(in oklab, var(--color-primary-blue) 22%, transparent), transparent 70%), radial-gradient(45% 55% at 88% 75%, color-mix(in oklab, var(--color-accent-orange) 18%, transparent), transparent 70%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            backgroundImage: "radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)",
-            backgroundSize: "20px 20px",
-          }}
-        />
-
-        {/* Top System Telemetry Bar */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={cn(
-                "size-2 rounded-full transition-colors duration-300",
-                completed ? "bg-[var(--color-accent-orange)] shadow-[0_0_10px_#F79C23]" : "animate-pulse bg-[var(--color-light-cyan)]",
-              )}
-            />
-            <span>
-              {completed
-                ? "Architecture Converged · Production Ready"
-                : `System Bus Active · Stage ${activeStep.num}`}
+        <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
+          <div>
+            <span className="text-5xl font-bold leading-none text-primary md:text-6xl">05</span>
+            <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Delivery Path
             </span>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline">4 Layers · 17 Circuits</span>
-            <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 tabular-nums text-white/85">
-              {Math.min(100, Math.round((phase / TOTAL_PHASES) * 100))}%
-            </span>
+          <div>
+            <h2>A clear path from idea to impact</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+              Every project follows four transparent stages so you always know what is being decided, what is built, and what ships next.
+            </p>
           </div>
         </div>
 
-        {/* DESKTOP ARCHITECTURE CANVAS (lg+) */}
-        <div ref={desktopCanvasRef} className="relative z-10 mt-6 hidden h-[520px] w-full lg:block">
-          {/* Layer Labels */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
-            <span>01 · Input Layer</span>
-            <span>02 · Processing &amp; Integration Bus</span>
-            <span>03 · Output Core</span>
-          </div>
-
-          {/* Anchor-Measured SVG Circuit Network (1:1 CSS pixel viewBox) */}
-          {topology && (
-            <svg
-              viewBox={`0 0 ${topology.width} ${topology.height}`}
-              fill="none"
-              className="pointer-events-none absolute inset-0 size-full"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="arch-blue" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" style={{ stopColor: "var(--color-primary-blue)" }} />
-                  <stop offset="100%" style={{ stopColor: "var(--color-light-cyan)" }} />
-                </linearGradient>
-                <linearGradient id="arch-orange" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" style={{ stopColor: "var(--color-light-cyan)" }} />
-                  <stop offset="100%" style={{ stopColor: "var(--color-bright-orange)" }} />
-                </linearGradient>
-              </defs>
-
-              {topology.circuits.map((c) => {
-                const d = toSvgPath(c);
-                const t = Math.max(0, Math.min(1, (phase - c.startPhase) / (c.endPhase - c.startPhase)));
-                const isHighlighted =
-                  completed || (hovered !== null && c.stageOwner === hovered);
-                const strokeUrl =
-                  c.tone === "orange" ? "url(#arch-orange)" : "url(#arch-blue)";
-                const pt = t > 0.02 && t < 0.98 ? cubicPoint(c.p0, c.p1, c.p2, c.p3, t) : null;
-
-                return (
-                  <g key={c.id}>
-                    <path
-                      d={d}
-                      stroke="rgba(255,255,255,0.1)"
-                      strokeWidth="1.25"
-                      strokeDasharray="4 6"
-                    />
-                    <path
-                      d={d}
-                      stroke={strokeUrl}
-                      strokeWidth={isHighlighted ? "2.4" : "1.6"}
-                      strokeOpacity={isHighlighted ? 0.95 : 0.72}
-                      pathLength={1}
-                      strokeDasharray="1"
-                      strokeDashoffset={1 - t}
-                      strokeLinecap="round"
-                    />
-                    {/* Physical anchor port dots docked at exact source & destination boundaries */}
-                    <circle
-                      cx={c.p0[0]}
-                      cy={c.p0[1]}
-                      r="2.5"
-                      fill={t > 0 ? "var(--color-light-cyan)" : "rgba(255,255,255,0.25)"}
-                    />
-                    <circle
-                      cx={c.p3[0]}
-                      cy={c.p3[1]}
-                      r="2.5"
-                      fill={t >= 1 ? (c.tone === "orange" ? "var(--color-bright-orange)" : "var(--color-light-cyan)") : "rgba(255,255,255,0.25)"}
-                    />
-                    {pt && (
-                      <g>
-                        <circle
-                          cx={pt[0]}
-                          cy={pt[1]}
-                          r="7"
-                          fill={c.tone === "orange" ? "var(--color-bright-orange)" : "var(--color-light-cyan)"}
-                          fillOpacity="0.28"
-                        />
-                        <circle cx={pt[0]} cy={pt[1]} r="3" fill="#ffffff" />
-                      </g>
-                    )}
-                  </g>
-                );
-              })}
-
-              {/* Central Integration Bus Relay Nodes centered directly on intersections */}
-              {topology.relays.map((relay) => {
-                const active = phase >= relay.activateAt;
-                return (
-                  <g key={relay.id}>
-                    <circle
-                      cx={relay.x}
-                      cy={relay.y}
-                      r={active ? 16 : 13}
-                      fill="#0b1523"
-                      stroke={active ? "var(--color-light-cyan)" : "rgba(255,255,255,0.2)"}
-                      strokeWidth="1.5"
-                      style={{ transition: "all 400ms ease" }}
-                    />
-                    <circle
-                      cx={relay.x}
-                      cy={relay.y}
-                      r="4"
-                      fill={completed ? "var(--color-bright-orange)" : active ? "var(--color-light-cyan)" : "rgba(255,255,255,0.25)"}
-                    />
-                    <text
-                      x={relay.x}
-                      y={relay.y + 30}
-                      textAnchor="middle"
-                      fill={active ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.3)"}
-                      fontSize="9.5"
-                      fontFamily="monospace"
-                      letterSpacing="1.4"
-                    >
-                      {relay.label}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+        {/* Multi-Layer System Architecture Canvas */}
+        <div
+          ref={containerRef}
+          className={cn(
+            "relative mt-12 overflow-hidden rounded-[2rem] border border-white/10 bg-[#070d16] p-5 text-white shadow-[0_28px_80px_-24px_rgba(2,8,20,0.75)] transition-all duration-700 sm:p-7 lg:p-8",
+            inView ? "scale-100 opacity-100" : "scale-[0.98] opacity-0",
           )}
+        >
+          {/* Ambient lighting & fine dotted technical grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(50% 60% at 15% 20%, color-mix(in oklab, var(--color-primary-blue) 22%, transparent), transparent 70%), radial-gradient(45% 55% at 88% 75%, color-mix(in oklab, var(--color-accent-orange) 18%, transparent), transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-35"
+            style={{
+              backgroundImage: "radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)",
+              backgroundSize: "20px 20px",
+            }}
+          />
 
-          {/* A. Input Layer Nodes */}
-          {INPUT_NODES.map((inp, idx) => {
-            const active = phase >= idx * 0.08;
-            return (
-              <div
-                key={inp.id}
-                ref={(el) => {
-                  inputRefs.current[idx] = el;
-                }}
-                style={{ top: `${inp.topPct}%`, left: "0.5%" }}
+          {/* Top System Telemetry Bar */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
+            <div className="flex items-center gap-2.5">
+              <span
                 className={cn(
-                  "absolute -translate-y-1/2 rounded-xl border px-3 py-2 font-mono text-[11px] backdrop-blur-md transition-all duration-500",
-                  active
-                    ? "border-[var(--color-light-cyan)]/40 bg-white/[0.06] text-white/90"
-                    : "border-white/10 bg-white/[0.02] text-white/40",
+                  "size-2 rounded-full transition-colors duration-300",
+                  completed ? "bg-[var(--color-accent-orange)] shadow-[0_0_10px_#F79C23]" : "animate-pulse bg-[var(--color-light-cyan)]",
+                )}
+              />
+              <span>
+                {completed
+                  ? "Architecture Converged · Production Ready"
+                  : `System Bus Active · Stage ${activeStep.num}`}
+              </span>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="hidden sm:inline">4 Layers · 17 Circuits</span>
+              <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 tabular-nums text-white/85">
+                {Math.min(100, Math.round((phase / TOTAL_PHASES) * 100))}%
+              </span>
+            </div>
+          </div>
+
+          {/* DESKTOP ARCHITECTURE CANVAS (min-width: 1100px so 4 asymmetric modules never overlap on tablet/small desktop) */}
+          <div ref={desktopCanvasRef} className="relative z-10 mt-6 hidden h-[520px] w-full min-[1100px]:block">
+            {/* Layer Labels */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
+              <span>01 · Input Layer</span>
+              <span>02 · Processing &amp; Integration Bus</span>
+              <span>03 · Output Core</span>
+            </div>
+
+            {/* Anchor-Measured SVG Circuit Network (1:1 CSS pixel viewBox) */}
+            {topology && (
+              <svg
+                viewBox={`0 0 ${topology.width} ${topology.height}`}
+                fill="none"
+                className="pointer-events-none absolute inset-0 size-full"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="arch-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style={{ stopColor: "var(--color-primary-blue)" }} />
+                    <stop offset="100%" style={{ stopColor: "var(--color-light-cyan)" }} />
+                  </linearGradient>
+                  <linearGradient id="arch-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style={{ stopColor: "var(--color-light-cyan)" }} />
+                    <stop offset="100%" style={{ stopColor: "var(--color-bright-orange)" }} />
+                  </linearGradient>
+                </defs>
+
+                {topology.circuits.map((c) => {
+                  const d = toSvgPath(c);
+                  const t = Math.max(0, Math.min(1, (phase - c.startPhase) / (c.endPhase - c.startPhase)));
+                  const isHighlighted =
+                    completed || (hovered !== null && c.stageOwner === hovered);
+                  const strokeUrl =
+                    c.tone === "orange" ? "url(#arch-orange)" : "url(#arch-blue)";
+                  const pt = t > 0.02 && t < 0.98 ? cubicPoint(c.p0, c.p1, c.p2, c.p3, t) : null;
+
+                  return (
+                    <g key={c.id}>
+                      <path
+                        d={d}
+                        stroke="rgba(255,255,255,0.1)"
+                        strokeWidth="1.25"
+                        strokeDasharray="4 6"
+                      />
+                      <path
+                        d={d}
+                        stroke={strokeUrl}
+                        strokeWidth={isHighlighted ? "2.4" : "1.6"}
+                        strokeOpacity={isHighlighted ? 0.95 : 0.72}
+                        pathLength={1}
+                        strokeDasharray="1"
+                        strokeDashoffset={1 - t}
+                        strokeLinecap="round"
+                      />
+                      {/* Physical anchor port dots docked at exact source & destination boundaries */}
+                      <circle
+                        cx={c.p0[0]}
+                        cy={c.p0[1]}
+                        r="2.5"
+                        fill={t > 0 ? "var(--color-light-cyan)" : "rgba(255,255,255,0.25)"}
+                      />
+                      <circle
+                        cx={c.p3[0]}
+                        cy={c.p3[1]}
+                        r="2.5"
+                        fill={t >= 1 ? (c.tone === "orange" ? "var(--color-bright-orange)" : "var(--color-light-cyan)") : "rgba(255,255,255,0.25)"}
+                      />
+                      {pt && (
+                        <g>
+                          <circle
+                            cx={pt[0]}
+                            cy={pt[1]}
+                            r="7"
+                            fill={c.tone === "orange" ? "var(--color-bright-orange)" : "var(--color-light-cyan)"}
+                            fillOpacity="0.28"
+                          />
+                          <circle cx={pt[0]} cy={pt[1]} r="3" fill="#ffffff" />
+                        </g>
+                      )}
+                    </g>
+                  );
+                })}
+
+                {/* Central Integration Bus Relay Nodes centered directly on intersections */}
+                {topology.relays.map((relay) => {
+                  const active = phase >= relay.activateAt;
+                  return (
+                    <g key={relay.id}>
+                      <circle
+                        cx={relay.x}
+                        cy={relay.y}
+                        r={active ? 16 : 13}
+                        fill="#0b1523"
+                        stroke={active ? "var(--color-light-cyan)" : "rgba(255,255,255,0.2)"}
+                        strokeWidth="1.5"
+                        style={{ transition: "all 400ms ease" }}
+                      />
+                      <circle
+                        cx={relay.x}
+                        cy={relay.y}
+                        r="4"
+                        fill={completed ? "var(--color-bright-orange)" : active ? "var(--color-light-cyan)" : "rgba(255,255,255,0.25)"}
+                      />
+                      <text
+                        x={relay.x}
+                        y={relay.y + 30}
+                        textAnchor="middle"
+                        fill={active ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.3)"}
+                        fontSize="9.5"
+                        fontFamily="monospace"
+                        letterSpacing="1.4"
+                      >
+                        {relay.label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            )}
+
+            {/* A. Input Layer Nodes */}
+            {INPUT_NODES.map((inp, idx) => {
+              const active = phase >= idx * 0.08;
+              return (
+                <div
+                  key={inp.id}
+                  ref={(el) => {
+                    inputRefs.current[idx] = el;
+                  }}
+                  style={{ top: `${inp.topPct}%`, left: "0.5%" }}
+                  className={cn(
+                    "absolute -translate-y-1/2 rounded-xl border px-3 py-2 font-mono text-[11px] backdrop-blur-md transition-all duration-500",
+                    active
+                      ? "border-[var(--color-light-cyan)]/40 bg-white/[0.06] text-white/90"
+                      : "border-white/10 bg-white/[0.02] text-white/40",
+                  )}
+                >
+                  <span className="mr-1.5 inline-block size-1.5 rounded-full bg-[var(--color-light-cyan)]" />
+                  {inp.label}
+                </div>
+              );
+            })}
+
+            {/* B. Four Primary Workflow Modules */}
+            {steps.map((s, i) => {
+              const pos = MODULE_POSITIONS[i]!;
+              const activated = phase >= i * 0.85 + 0.3;
+              const isCurrent = Math.floor(phase) === i && !completed;
+              const isHovered = hovered === i;
+              const subs = SUB_PROCESSES[s.num] ?? ["Sub-step A", "Sub-step B"];
+
+              return (
+                <WorkflowModule
+                  key={s.num}
+                  moduleRef={(el) => {
+                    stageRefs.current[i] = el;
+                  }}
+                  step={s}
+                  subProcesses={subs}
+                  activated={activated}
+                  isCurrent={isCurrent}
+                  isHovered={isHovered}
+                  completed={completed}
+                  onEnter={() => setHovered(i)}
+                  onLeave={() => setHovered(null)}
+                  className="absolute w-[230px]"
+                  style={{ left: pos.left, top: pos.top }}
+                />
+              );
+            })}
+
+            {/* D. Final Output Layer Core */}
+            <div
+              ref={outputRef}
+              style={{ right: "0.5%", top: "50%" }}
+              className={cn(
+                "absolute w-[142px] -translate-y-1/2 rounded-2xl border p-4 text-center backdrop-blur-md transition-all duration-700",
+                completed
+                  ? "border-[var(--color-accent-orange)]/70 bg-white/[0.09] shadow-[0_0_36px_-8px_rgba(247,156,35,0.55)]"
+                  : "border-white/15 bg-white/[0.04]",
+              )}
+            >
+              <span
+                className={cn(
+                  "mx-auto grid size-10 place-items-center rounded-full border font-mono text-xs font-bold transition-all duration-500",
+                  completed
+                    ? "border-[var(--color-accent-orange)] bg-[var(--color-accent-orange)] text-[#070d16]"
+                    : "border-white/20 bg-white/[0.05] text-white/60",
                 )}
               >
-                <span className="mr-1.5 inline-block size-1.5 rounded-full bg-[var(--color-light-cyan)]" />
-                {inp.label}
-              </div>
-            );
-          })}
-
-          {/* B. Four Primary Workflow Modules */}
-          {steps.map((s, i) => {
-            const pos = MODULE_POSITIONS[i]!;
-            const activated = phase >= i * 0.85 + 0.3;
-            const isCurrent = Math.floor(phase) === i && !completed;
-            const isHovered = hovered === i;
-            const subs = SUB_PROCESSES[s.num] ?? ["Sub-step A", "Sub-step B"];
-
-            return (
-              <WorkflowModule
-                key={s.num}
-                moduleRef={(el) => {
-                  stageRefs.current[i] = el;
-                }}
-                step={s}
-                subProcesses={subs}
-                activated={activated}
-                isCurrent={isCurrent}
-                isHovered={isHovered}
-                completed={completed}
-                onEnter={() => setHovered(i)}
-                onLeave={() => setHovered(null)}
-                className="absolute w-[230px]"
-                style={{ left: pos.left, top: pos.top }}
-              />
-            );
-          })}
-
-          {/* D. Final Output Layer Core */}
-          <div
-            ref={outputRef}
-            style={{ right: "0.5%", top: "50%" }}
-            className={cn(
-              "absolute w-[142px] -translate-y-1/2 rounded-2xl border p-4 text-center backdrop-blur-md transition-all duration-700",
-              completed
-                ? "border-[var(--color-accent-orange)]/70 bg-white/[0.09] shadow-[0_0_36px_-8px_rgba(247,156,35,0.55)]"
-                : "border-white/15 bg-white/[0.04]",
-            )}
-          >
-            <span
-              className={cn(
-                "mx-auto grid size-10 place-items-center rounded-full border font-mono text-xs font-bold transition-all duration-500",
-                completed
-                  ? "border-[var(--color-accent-orange)] bg-[var(--color-accent-orange)] text-[#070d16]"
-                  : "border-white/20 bg-white/[0.05] text-white/60",
-              )}
-            >
-              OUT
-            </span>
-            <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-light-cyan)]">
-              Final Output
-            </p>
-            <p className="mt-1 text-xs font-semibold text-white">
-              {steps[3].deliverable}
-            </p>
-            <p className="mt-1 text-[11px] leading-snug text-white/60">
-              {completed ? "All stages converged" : "Awaiting convergence"}
-            </p>
-          </div>
-        </div>
-
-        {/* MOBILE / TABLET VERTICAL ARCHITECTURE (< lg) */}
-        <div className="relative z-10 mt-6 flex flex-col gap-5 lg:hidden">
-          <div className="flex flex-wrap gap-2">
-            {INPUT_NODES.map((inp) => (
-              <span
-                key={inp.id}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-light-cyan)]/35 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] text-white/85"
-              >
-                <span className="size-1.5 rounded-full bg-[var(--color-light-cyan)]" />
-                {inp.label}
+                OUT
               </span>
-            ))}
-          </div>
-
-          <div className="relative pl-6">
-            <svg
-              viewBox="0 0 8 400"
-              fill="none"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute bottom-0 left-1.5 top-0 h-full w-2"
-              aria-hidden="true"
-            >
-              <line x1="4" y1="0" x2="4" y2="400" stroke="rgba(255,255,255,0.12)" strokeWidth="2" strokeDasharray="4 6" />
-              <line
-                x1="4"
-                y1="0"
-                x2="4"
-                y2="400"
-                stroke="var(--color-light-cyan)"
-                strokeWidth="2"
-                pathLength={1}
-                strokeDasharray="1"
-                strokeDashoffset={1 - Math.min(1, phase / 3.8)}
-              />
-            </svg>
-
-            <div className="flex flex-col gap-4">
-              {steps.map((s, i) => {
-                const activated = phase >= i * 0.85 + 0.2;
-                const isCurrent = Math.floor(phase) === i && !completed;
-                const subs = SUB_PROCESSES[s.num] ?? ["Sub-step A", "Sub-step B"];
-                return (
-                  <div key={s.num} className="relative">
-                    {/* Horizontal branch stub physically connecting vertical bus to mobile module */}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute -left-4 top-1/2 h-0.5 w-4 -translate-y-1/2 transition-colors duration-300",
-                        activated ? "bg-[var(--color-light-cyan)]" : "bg-white/15",
-                      )}
-                    />
-                    <WorkflowModule
-                      step={s}
-                      subProcesses={subs}
-                      activated={activated}
-                      isCurrent={isCurrent}
-                      isHovered={hovered === i}
-                      completed={completed}
-                      onEnter={() => setHovered(i)}
-                      onLeave={() => setHovered(null)}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            className={cn(
-              "flex items-center justify-between rounded-2xl border p-4 transition-all duration-500",
-              completed
-                ? "border-[var(--color-accent-orange)]/70 bg-white/[0.08]"
-                : "border-white/15 bg-white/[0.03]",
-            )}
-          >
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-light-cyan)]">
+              <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-light-cyan)]">
                 Final Output
-              </span>
-              <p className="text-sm font-semibold text-white">{steps[3].deliverable}</p>
+              </p>
+              <p className="mt-1 text-xs font-semibold text-white">
+                {steps[3].deliverable}
+              </p>
+              <p className="mt-1 text-[11px] leading-snug text-white/60">
+                {completed ? "All stages converged" : "Awaiting convergence"}
+              </p>
             </div>
-            <span
+          </div>
+
+          {/* MOBILE / TABLET VERTICAL ARCHITECTURE (< 1100px) */}
+          <div className="relative z-10 mt-6 flex flex-col gap-5 min-[1100px]:hidden">
+            <div className="flex flex-wrap gap-2">
+              {INPUT_NODES.map((inp) => (
+                <span
+                  key={inp.id}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-light-cyan)]/35 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] text-white/85"
+                >
+                  <span className="size-1.5 rounded-full bg-[var(--color-light-cyan)]" />
+                  {inp.label}
+                </span>
+              ))}
+            </div>
+
+            <div className="relative pl-6">
+              <svg
+                viewBox="0 0 8 400"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute bottom-0 left-1.5 top-0 h-full w-2"
+                aria-hidden="true"
+              >
+                <line x1="4" y1="0" x2="4" y2="400" stroke="rgba(255,255,255,0.12)" strokeWidth="2" strokeDasharray="4 6" />
+                <line
+                  x1="4"
+                  y1="0"
+                  x2="4"
+                  y2="400"
+                  stroke="var(--color-light-cyan)"
+                  strokeWidth="2"
+                  pathLength={1}
+                  strokeDasharray="1"
+                  strokeDashoffset={1 - Math.min(1, phase / 3.8)}
+                />
+              </svg>
+
+              <div className="flex flex-col gap-4">
+                {steps.map((s, i) => {
+                  const activated = phase >= i * 0.85 + 0.2;
+                  const isCurrent = Math.floor(phase) === i && !completed;
+                  const subs = SUB_PROCESSES[s.num] ?? ["Sub-step A", "Sub-step B"];
+                  return (
+                    <div key={s.num} className="relative">
+                      {/* Horizontal branch stub physically connecting vertical bus to mobile module */}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute -left-4 top-1/2 h-0.5 w-4 -translate-y-1/2 transition-colors duration-300",
+                          activated ? "bg-[var(--color-light-cyan)]" : "bg-white/15",
+                        )}
+                      />
+                      <WorkflowModule
+                        step={s}
+                        subProcesses={subs}
+                        activated={activated}
+                        isCurrent={isCurrent}
+                        isHovered={hovered === i}
+                        completed={completed}
+                        onEnter={() => setHovered(i)}
+                        onLeave={() => setHovered(null)}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div
               className={cn(
-                "rounded-full px-3 py-1 font-mono text-[11px] font-semibold",
+                "flex items-center justify-between rounded-2xl border p-4 transition-all duration-500",
                 completed
-                  ? "bg-[var(--color-accent-orange)] text-[#070d16]"
-                  : "border border-white/15 text-white/60",
+                  ? "border-[var(--color-accent-orange)]/70 bg-white/[0.08]"
+                  : "border-white/15 bg-white/[0.03]",
               )}
             >
-              {completed ? "CONVERGED" : "PENDING"}
-            </span>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-light-cyan)]">
+                  Final Output
+                </span>
+                <p className="text-sm font-semibold text-white">{steps[3].deliverable}</p>
+              </div>
+              <span
+                className={cn(
+                  "rounded-full px-3 py-1 font-mono text-[11px] font-semibold",
+                  completed
+                    ? "bg-[var(--color-accent-orange)] text-[#070d16]"
+                    : "border border-white/15 text-white/60",
+                )}
+              >
+                {completed ? "CONVERGED" : "PENDING"}
+              </span>
+            </div>
           </div>
-        </div>
 
-        {/* Bottom Live Stage Inspector */}
-        <div className="relative z-10 mt-6 flex flex-col justify-between gap-3 border-t border-white/10 pt-4 text-xs sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono font-bold text-[var(--color-light-cyan)]">
-              STAGE {activeStep.num}
+          {/* Bottom Live Stage Inspector */}
+          <div className="relative z-10 mt-6 flex flex-col justify-between gap-3 border-t border-white/10 pt-4 text-xs sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <span className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono font-bold text-[var(--color-light-cyan)]">
+                STAGE {activeStep.num}
+              </span>
+              <span className="font-semibold text-white">{activeStep.title}</span>
+              <span className="hidden text-white/40 sm:inline">·</span>
+              <span className="text-white/70">{activeStep.outcome}</span>
+            </div>
+            <span className="font-mono text-[11px] text-[var(--color-accent-orange)]">
+              Deliverable → {activeStep.deliverable}
             </span>
-            <span className="font-semibold text-white">{activeStep.title}</span>
-            <span className="hidden text-white/40 sm:inline">·</span>
-            <span className="text-white/70">{activeStep.outcome}</span>
           </div>
-          <span className="font-mono text-[11px] text-[var(--color-accent-orange)]">
-            Deliverable → {activeStep.deliverable}
-          </span>
         </div>
-      </div>
       </div>
     </section>
   );

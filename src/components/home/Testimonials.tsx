@@ -19,7 +19,7 @@ const outcomes = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="bg-[#F7F9FB] py-24">
+    <section id="testimonials" className="bg-[#F7F9FB] py-12 lg:py-24">
       <div className="container-x">
         <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           <span className="h-px w-8 bg-current" /> Testimonials
@@ -29,9 +29,9 @@ export function Testimonials() {
           <p className="text-base text-muted-foreground">Sample placeholders — real testimonials coming soon.</p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
           {samples.map((t, i) => (
-            <figure key={i} className="flex flex-col justify-between rounded-xl border border-border bg-white p-7">
+            <figure key={i} className="flex flex-col justify-between rounded-xl border border-border bg-white lg:p-7 p-4">
               <div>
                 <div className="flex items-center justify-between">
                   <Quote className="size-6 text-accent" />

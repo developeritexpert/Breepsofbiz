@@ -36,8 +36,8 @@ const buildCards = [
 
 export function HomeHero() {
   return (
-    <section id="hero" className="container-x bg-white pb-12 pt-32 md:pt-40">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4 text-xs font-medium text-muted-foreground">
+    <section id="hero" className="container-x bg-white pb-12 pt-24 sm:pt-28 xl:pt-36">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 text-xs font-medium text-muted-foreground sm:gap-4">
         <span className="inline-flex items-center gap-2 uppercase tracking-[0.18em]">
           <span className="size-2 rounded-full bg-[var(--color-bright-orange)]" />
           Digital Agency · AI Studio · Tech Academy
@@ -46,7 +46,7 @@ export function HomeHero() {
       </div>
 
       {/* Two-column banner: copy & CTAs on left, compact animated flowchart on right */}
-      <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+      <div className="mt-8 grid items-center gap-10 xl:mt-10 xl:grid-cols-[1.08fr_0.92fr] xl:gap-12">
         <div>
           <h1>
             Build Your <TypingGradient text="Digital" /> Future.
@@ -72,7 +72,7 @@ export function HomeHero() {
           What do you need to <TypingGradient text="build?" />
         </h3>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 track-build">
           {buildCards.map((card) => (
             <Link
               key={card.title}
@@ -84,8 +84,8 @@ export function HomeHero() {
                 <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                   {card.tag}
                 </span>
-                <p className="mt-2 text-base font-bold text-navy">{card.title}</p>
-                <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-base font-bold text-navy max-[767px]:!text-[18px]">{card.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {card.desc}
                 </p>
               </div>

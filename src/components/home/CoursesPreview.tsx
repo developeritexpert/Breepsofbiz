@@ -23,7 +23,7 @@ export function CoursesPreview() {
   };
 
   return (
-    <section id="courses" className="bg-white py-24">
+    <section id="courses" className="bg-white py-12 lg:py-24">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
           <div>
@@ -57,7 +57,7 @@ export function CoursesPreview() {
         </Marquee>
       </div> */}
 
-        <div className="mt-16 flex flex-wrap gap-2" role="tablist" aria-label="Filter courses by category">
+        <div className="mt-8 lg:mt-16 flex flex-wrap gap-2" role="tablist" aria-label="Filter courses by category">
           {courseCategories.map((cat) => (
             <button
               key={cat}
@@ -77,7 +77,7 @@ export function CoursesPreview() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {visibleCourses.map((c) => (
             <CourseCard key={c.slug} course={c} />
           ))}
@@ -88,7 +88,7 @@ export function CoursesPreview() {
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + INITIAL_COUNT)}
-              className="inline-flex items-center gap-2.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white shadow-soft hover:border-[var(--dark)] hover:bg-[var(--dark)]"
+              className="inline-flex load-more-btn items-center gap-2.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white shadow-soft hover:border-[var(--dark)] hover:bg-[var(--dark)]"
             >
               Load More Courses
               <span className="grid size-7 place-items-center rounded-full bg-current/10">
