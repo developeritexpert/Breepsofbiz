@@ -608,3 +608,40 @@
     stroke-dashoffset: -20;
   }
 }
+
+.stroke-flow {
+  stroke: var(--color-primary-blue);
+  stroke-dasharray: 40 60;
+  animation: stroke-flow-anim 1.9s linear infinite;
+}
+
+@keyframes stroke-flow-anim {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.arrow-stroke {
+  stroke: var(--color-primary-blue);
+  stroke-dasharray: 100;
+  animation: arrow-stroke-anim 1.9s ease-in-out infinite;
+}
+
+@keyframes arrow-stroke-anim {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.45;
+  }
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0.45;
+  }
+}

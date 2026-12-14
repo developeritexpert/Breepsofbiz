@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
 import { PageHero } from "@/components/common/PageHero";
 import { FinalCTA } from "@/components/common/FinalCTA";
-import { ServicesShowcase } from "@/components/home/ServicesShowcase";
-import { Workflow } from "@/components/home/Workflow";
+import { ServicesArchitecture } from "@/components/services/ServicesArchitecture";
+import { DeliveryFlowchart } from "@/components/services/DeliveryFlowchart";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 
 export const Route = createFileRoute("/services")({
@@ -16,7 +16,9 @@ function Page() {
   return (
     <div ref={ref}>
       <PageHero badge="Services" title="Services" text="Interactive AI, design, development and marketing services." />
-      <ServicesShowcase /><Workflow /><HomeFAQ />
+      <ServicesArchitecture />
+      <DeliveryFlowchart />
+      <HomeFAQ />
       <FinalCTA />
     </div>
   );
