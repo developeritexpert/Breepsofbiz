@@ -123,7 +123,7 @@ export function Header() {
         aria-hidden="true"
       />
 
-      {/* Mobile drawer */}
+      {/* Mobile side drawer */}
       <div
         id="mobile-nav-drawer"
         role="dialog"
