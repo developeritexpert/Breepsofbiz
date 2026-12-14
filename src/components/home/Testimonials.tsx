@@ -19,8 +19,8 @@ const outcomes = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="container-x bg-white py-20">
-      <div className="border-t border-border pt-14">
+    <section id="testimonials" className="bg-[#F7F9FB] py-24">
+      <div className="container-x">
         <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           <span className="h-px w-8 bg-current" /> Testimonials
         </span>
@@ -49,22 +49,6 @@ export function Testimonials() {
           ))}
         </div>
 
-        {/* Contained outcomes marquee inside container */}
-        <div className="mt-10 rounded-xl border border-border bg-white px-4 py-3.5">
-          <Marquee reverse speed={36}>
-            {outcomes.map((item, i) => (
-              <div key={item} className="flex shrink-0 items-center gap-3 whitespace-nowrap">
-                <span
-                  className="size-2 rounded-full"
-                  style={{ background: i % 2 ? "var(--color-primary-blue)" : "var(--color-accent-orange)" }}
-                />
-                <span className="text-sm font-semibold uppercase tracking-[0.14em] text-navy">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </Marquee>
-        </div>
       </div>
     </section>
   );

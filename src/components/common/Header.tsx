@@ -27,9 +27,16 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50", scrolled ? "py-3" : "py-5")}>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 w-full transition-all duration-300",
+        scrolled
+          ? "bg-white/90 py-3 backdrop-blur-md shadow-[0_1px_0_0_rgba(15,23,42,0.06)]"
+          : "bg-transparent py-4",
+      )}
+    >
       <div className="container-x">
-        <div className="glass shadow-soft flex items-center justify-between rounded-full px-4 py-2 md:px-6">
+        <div className="flex items-center justify-between">
           <Logo />
           <nav className="hidden items-center min-[992px]:flex" aria-label="Main">
             <Link to="/" className={linkCls} activeProps={activeCls} activeOptions={{ exact: true }}>Home</Link>
