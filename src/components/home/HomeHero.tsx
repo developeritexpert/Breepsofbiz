@@ -17,14 +17,14 @@ const buildCards = [
     title: "AI Automation & Agents",
     desc: "Intelligent assistants, data pipelines and team tools.",
     to: "/services" as const,
-    hash: "ai-automation",
+    hash: "ai-integration",
   },
   {
     tag: "Brand & Product",
     title: "UI/UX & Design Systems",
     desc: "Clean Figma systems, visual identity and interfaces.",
     to: "/services" as const,
-    hash: "creative-design",
+    hash: "web-designing",
   },
   {
     tag: "Career Academy",
@@ -55,8 +55,8 @@ export function HomeHero() {
             We transform ideas into powerful digital experiences through web development, creative design, and intelligent technology — and train teams with real-world skills.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <CtaLink to="/services">Explore Our Services</CtaLink>
-            <CtaLink to="/contact" variant="outline">Let&apos;s Talk</CtaLink>
+            <CtaLink to="/services">Explore Services</CtaLink>
+            <CtaLink to="/courses" variant="outline">Explore Courses</CtaLink>
           </div>
         </div>
 

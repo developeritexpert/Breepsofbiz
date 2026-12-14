@@ -24,7 +24,7 @@ export function StatsMarquee() {
   return (
     <section id="stats" className="container-x bg-white py-8">
       {/* Contained bordered marquee strip */}
-      <div className="rounded-xl border border-border bg-white px-4 py-3.5">
+      {/* <div className="rounded-xl border border-border bg-white px-4 py-3.5">
         <Marquee speed={36}>
           {tickerItems.map((item, i) => (
             <div key={item} className="flex shrink-0 items-center gap-3 whitespace-nowrap">
@@ -40,7 +40,7 @@ export function StatsMarquee() {
             </div>
           ))}
         </Marquee>
-      </div>
+      </div> */}
 
       {/* Contained 5-column white KPI counters strip */}
       <div className="mt-6 grid grid-cols-2 divide-y divide-border rounded-xl border border-border bg-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">

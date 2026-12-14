@@ -1,11 +1,26 @@
 import { CtaLink } from "@/components/common/Button";
-import { Counter } from "@/components/common/Counter";
 
-const metricCards = [
-  { to: 10, suffix: "+", label: "Years Building Products", detail: "Sustained engineering, brand, and training experience." },
-  { to: 35, suffix: "+", label: "Engineers & Designers", detail: "In-house specialists collaborating across disciplines." },
-  { to: 497, suffix: "+", label: "Projects Completed", detail: "Web apps, stores, AI tools, and brand systems shipped." },
-  { to: 24, suffix: "/7", label: "Ongoing Support", detail: "Dedicated maintenance and post-launch optimization." },
+const studioPillars = [
+  {
+    num: "01",
+    title: "Full-Stack & AI Studio",
+    detail: "Production websites, custom web apps, e-commerce and intelligent automation.",
+  },
+  {
+    num: "02",
+    title: "Design & Growth Systems",
+    detail: "Clear Figma interfaces, editorial websites, SEO and measurable campaigns.",
+  },
+  {
+    num: "03",
+    title: "Practitioner-Led Academy",
+    detail: "11 project-based courses taught by engineers, designers and marketers.",
+  },
+  {
+    num: "04",
+    title: "Long-Term Partnership",
+    detail: "Dedicated 24/7 maintenance, post-launch iterations and team support.",
+  },
 ] as const;
 
 export function AboutPreview() {
@@ -16,24 +31,22 @@ export function AboutPreview() {
           <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             <span className="h-px w-8 bg-current" /> Who we are
           </span>
-          <h2>We build intelligent solutions that move businesses forward.</h2>
+          <h2>We build intelligent solutions and train real-world talent.</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Breep Sofbiz brings designers, developers and digital marketers together under one roof. We listen first, shape a clear plan, then design and build experiences that work hard for your business — from the first sketch to long after launch.
+            Breep Sofbiz brings designers, developers and digital marketers together under one roof. We partner with businesses to build scalable products — and mentor learners through practical, industry-grounded training.
           </p>
           <div className="mt-8">
             <CtaLink to="/about">More About Us</CtaLink>
           </div>
         </div>
 
-        {/* Devex Hub-style 2x2 white bordered stat cards with animated counters */}
+        {/* Clean 2x2 white bordered studio & academy pillars */}
         <div className="grid gap-4 sm:grid-cols-2">
-          {metricCards.map((item) => (
-            <div key={item.label} className="rounded-xl border border-border bg-white p-6">
-              <p className="text-3xl font-bold text-navy md:text-4xl">
-                <Counter to={item.to} suffix={item.suffix} />
-              </p>
-              <span className="mt-2 block text-sm font-semibold text-navy">{item.label}</span>
-              <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">{item.detail}</p>
+          {studioPillars.map((item) => (
+            <div key={item.num} className="rounded-xl border border-border bg-white p-6">
+              <span className="font-mono text-xs font-semibold text-primary">{item.num}</span>
+              <span className="mt-2 block text-base font-bold text-navy">{item.title}</span>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{item.detail}</p>
             </div>
           ))}
         </div>
