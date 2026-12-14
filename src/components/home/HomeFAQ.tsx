@@ -32,37 +32,6 @@ interface RenderedExchange {
   botText: string;
 }
 
-export function HomeFAQ({ items = faqs }: { items?: { q: string; a: string }[] }) {
-  return (
-    <section id="faq" className="bg-white py-12 lg:py-24">
-      <div className="container-x">
-        <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          <span className="h-px w-8 bg-current" /> FAQ
-        </span>
-        <h2>Things people tend to ask.</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Can&apos;t find what you&apos;re looking for? Reach out — we&apos;re happy to help.
-        </p>
-
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr]">
-          <FAQ items={items} />
-          <AssistantPreviewCard />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TypingDots() {
-  return (
-    <span className="inline-flex items-center gap-1 py-0.5" aria-label="Assistant is typing">
-      <span className="size-1.5 animate-bounce rounded-full bg-primary/70 [animation-delay:-0.25s]" />
-      <span className="size-1.5 animate-bounce rounded-full bg-primary/70 [animation-delay:-0.12s]" />
-      <span className="size-1.5 animate-bounce rounded-full bg-primary/70" />
-    </span>
-  );
-}
-
 function TypingCursor() {
   return (
     <span
@@ -364,3 +333,6 @@ export function HomeFAQ({
     </section>
   );
 }
+
+
+// new one
