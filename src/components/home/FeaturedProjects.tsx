@@ -10,8 +10,9 @@ export function FeaturedProjects({ showAll = false }: { showAll?: boolean }) {
   const items = showAll ? projects : projects.slice(0, 4);
 
   return (
-    <section id="projects" className="container-x bg-white py-20">
-      <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[0.42fr_1fr]">
+    <section id="projects" className="bg-[#F7F9FB] py-24">
+      <div className="container-x">
+      <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
         <div>
           <span className="text-5xl font-bold leading-none text-primary md:text-6xl">03</span>
           <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -43,6 +44,7 @@ export function FeaturedProjects({ showAll = false }: { showAll?: boolean }) {
       </div>
 
       <ProjectModal project={open} onClose={() => setOpen(null)} />
+      </div>
     </section>
   );
 }
