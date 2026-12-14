@@ -11,7 +11,7 @@ import { Workflow } from "@/components/home/Workflow";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { Testimonials } from "@/components/home/Testimonials";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
-import { HomeContact } from "@/components/home/HomeContact";
+import { HomeNewsletter } from "@/components/home/HomeNewsletter";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Breep Sofbiz — Build Your Digital Future" }, { name: "description", content: "Web development, design, AI automation and digital marketing by Breep Sofbiz." }, { property: "og:title", content: "Breep Sofbiz" }, { property: "og:description", content: "Build your digital future with Breep Sofbiz." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -33,7 +33,7 @@ function Home() {
       <WhyChooseUs />
       <Testimonials />
       <HomeFAQ />
-      <HomeContact />
+      <HomeNewsletter />
     </div>
   );
 }

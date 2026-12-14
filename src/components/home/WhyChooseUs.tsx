@@ -10,8 +10,8 @@ const points = [
 
 export function WhyChooseUs() {
   return (
-    <section id="why-choose-us" className="container-x bg-white py-20">
-      <div className="border-t border-border pt-14">
+    <section id="why-choose-us" className="bg-white py-24">
+      <div className="container-x">
         <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           <span className="h-px w-8 bg-current" /> Why Breep Sofbiz
         </span>

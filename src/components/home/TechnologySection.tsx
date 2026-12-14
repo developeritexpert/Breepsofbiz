@@ -2,6 +2,23 @@ import { ArrowRight } from "lucide-react";
 import { Marquee } from "@/components/common/Marquee";
 import { TypingGradient } from "@/components/common/TypingGradient";
 
+import reactLogo from "@/assets/imgs/tech/react.svg";
+import tsLogo from "@/assets/imgs/tech/typescript.svg";
+import jsLogo from "@/assets/imgs/tech/javascript.svg";
+import nextLogo from "@/assets/imgs/tech/nextjs.svg";
+import htmlLogo from "@/assets/imgs/tech/html.svg";
+import cssLogo from "@/assets/imgs/tech/css.svg";
+import nodeLogo from "@/assets/imgs/tech/nodejs.svg";
+import phpLogo from "@/assets/imgs/tech/php.svg";
+import pythonLogo from "@/assets/imgs/tech/python.svg";
+import aiLogo from "@/assets/imgs/tech/ai.svg";
+import mlLogo from "@/assets/imgs/tech/machine-learning.svg";
+import figmaLogo from "@/assets/imgs/tech/figma.svg";
+import shopifyLogo from "@/assets/imgs/tech/shopify.svg";
+import wpLogo from "@/assets/imgs/tech/wordpress.svg";
+import seoLogo from "@/assets/imgs/tech/seo.svg";
+import analyticsLogo from "@/assets/imgs/tech/google-analytics.svg";
+
 const layers = [
   {
     layer: "01 · Interface Layer",
@@ -17,13 +34,35 @@ const layers = [
   },
 ] as const;
 
-const row1 = ["React", "TypeScript", "JavaScript", "Next.js", "HTML", "CSS", "Node.js", "PHP"];
-const row2 = ["Python", "AI & LLMs", "Machine Learning", "Figma", "Shopify", "WordPress", "SEO", "Analytics"];
+type TechItem = { name: string; icon: string };
+
+const row1: TechItem[] = [
+  { name: "React", icon: reactLogo },
+  { name: "TypeScript", icon: tsLogo },
+  { name: "JavaScript", icon: jsLogo },
+  { name: "Next.js", icon: nextLogo },
+  { name: "HTML", icon: htmlLogo },
+  { name: "CSS", icon: cssLogo },
+  { name: "Node.js", icon: nodeLogo },
+  { name: "PHP", icon: phpLogo },
+];
+
+const row2: TechItem[] = [
+  { name: "Python", icon: pythonLogo },
+  { name: "AI & LLMs", icon: aiLogo },
+  { name: "Machine Learning", icon: mlLogo },
+  { name: "Figma", icon: figmaLogo },
+  { name: "Shopify", icon: shopifyLogo },
+  { name: "WordPress", icon: wpLogo },
+  { name: "SEO", icon: seoLogo },
+  { name: "Analytics", icon: analyticsLogo },
+];
 
 export function TechnologySection() {
   return (
-    <section id="technology" className="container-x bg-white py-20">
-      <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-[0.42fr_1fr]">
+    <section id="technology" className="bg-white py-24">
+      <div className="container-x">
+      <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
         <div>
           <span className="text-5xl font-bold leading-none text-primary md:text-6xl">04</span>
           <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -78,23 +117,24 @@ export function TechnologySection() {
         <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6">
           {[row1, row2].map((row, r) => (
             <Marquee key={r} reverse={r === 1} speed={40}>
-              {row.map((t, i) => (
+              {row.map((t) => (
                 <span
-                  key={t}
-                  className="mobile-r10 flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-navy"
+                  key={t.name}
+                  className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-navy"
                 >
-                  <span
-                    className="size-2 rounded-full"
-                    style={{
-                      background: (i + r) % 2 ? "var(--color-accent-orange)" : "var(--color-primary-blue)",
-                    }}
+                  <img
+                    src={t.icon}
+                    alt=""
+                    className="size-6 shrink-0 object-contain"
+                    aria-hidden="true"
                   />
-                  {t}
+                  {t.name}
                 </span>
               ))}
             </Marquee>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );
