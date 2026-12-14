@@ -6,7 +6,7 @@ import { services } from "@/data/services";
 import { courses } from "@/data/courses";
 import { cn } from "@/lib/utils";
 
-const linkCls = "rounded-full px-4 py-2 text-[16px] font-medium text-foreground/75 transition-colors hover:text-foreground";
+const linkCls = "mobile-r10 rounded-full px-4 py-2 text-[16px] font-medium text-foreground/75 transition-colors hover:text-foreground";
 const activeCls = { className: "!text-primary" };
 
 export function Header() {
@@ -62,7 +62,7 @@ export function Header() {
             <Link to="/contact" className={linkCls} activeProps={activeCls}>Contact</Link>
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/contact" className="hidden items-center gap-1.5 rounded-full border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex">
+            <Link to="/contact" className="btn-cta hidden items-center gap-1.5 rounded-full border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex">
               Get In Touch <ArrowUpRight className="size-4" />
             </Link>
             <button type="button" className="grid size-10 place-items-center rounded-full border border-border bg-card min-[768px]:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
@@ -175,7 +175,7 @@ export function Header() {
         <div className="border-t border-border/60 bg-muted/30 p-5">
           <Link
             to="/contact"
-            className="flex w-full items-center justify-center gap-2 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-5 py-3 text-sm font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)]"
+            className="btn-cta flex w-full items-center justify-center gap-2 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-5 py-3 text-sm font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)]"
           >
             Get In Touch <ArrowUpRight className="size-4" />
           </Link>

@@ -48,7 +48,7 @@ export function CoursesPreview() {
         <Marquee speed={42}>
           {courses.map((c) => (
             <div key={c.slug} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
-              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+              <span className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                 {c.category}
               </span>
               <span className="text-sm font-semibold text-navy">{c.title}</span>
