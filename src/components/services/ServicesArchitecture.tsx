@@ -115,7 +115,7 @@ export function ServicesArchitecture() {
                 isActive ? "border-primary" : "border-border",
               )}
             >
-              <div className="flex items-center justify-between gap-3 p-5 sm:p-6">
+              <div className="flex flex-col items-start justify-between gap-3 p-5 sm:flex-row sm:items-center sm:p-6">
                 <div className="flex items-center gap-3.5">
                   <span
                     className={cn(
@@ -137,7 +137,7 @@ export function ServicesArchitecture() {
                   </div>
                 </div>
 
-                <span className="font-mono text-xs font-semibold text-muted-foreground tabular-nums">
+                <span className="shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-muted-foreground tabular-nums">
                   {service.num} / 04
                 </span>
               </div>
@@ -207,7 +207,7 @@ export function ServicesArchitecture() {
                   </div>
                 </div>
 
-                <span
+                {/* <span
                   className={cn(
                     "inline-flex shrink-0 items-center gap-1 rounded-none border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]",
                     isActive
@@ -217,7 +217,7 @@ export function ServicesArchitecture() {
                 >
                   {isActive ? "Expanded" : "Open"}
                   <ArrowUpRight className={cn("size-3.5 transition-transform", isActive && "rotate-90")} />
-                </span>
+                </span> */}
               </button>
 
               {isActive && <DisciplineDetailBody service={service} />}

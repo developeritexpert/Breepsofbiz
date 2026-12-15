@@ -4,6 +4,7 @@ import { PageHero } from "@/components/common/PageHero";
 import { FinalCTA } from "@/components/common/FinalCTA";
 import { ServicesArchitecture } from "@/components/services/ServicesArchitecture";
 import { DeliveryFlowchart } from "@/components/services/DeliveryFlowchart";
+import { EngagementMatrix } from "@/components/services/EngagementMatrix";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 
 export const Route = createFileRoute("/services")({
@@ -18,7 +19,8 @@ function Page() {
       <PageHero badge="Services" title="Services" text="Interactive AI, design, development and marketing services." />
       <ServicesArchitecture />
       <DeliveryFlowchart />
-      <HomeFAQ />
+      <EngagementMatrix />
+      <HomeFAQ fullWidth className="py-0" />
       <FinalCTA />
     </div>
   );

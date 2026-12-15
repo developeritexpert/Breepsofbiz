@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, Play, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type AnchorSide = "left" | "right" | "top" | "bottom";
 
@@ -164,7 +165,13 @@ function offsetBegin(begin: string, deltaSeconds: number): string {
  * - Dynamic anchor-based SVG Bezier routing via getBoundingClientRect() + ResizeObserver
  * - Digital dotted packet streams with connected jumping dot & circle indicators
  */
-export function SystemWorkflowDiagram({ config }: { config: SystemWorkflowConfig }) {
+export function SystemWorkflowDiagram({
+  config,
+  className,
+}: {
+  config: SystemWorkflowConfig;
+  className?: string;
+}) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const inputRefs = useRef<(HTMLDivElement | null)[]>([]);
   const stageRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -760,7 +767,7 @@ export function SystemWorkflowDiagram({ config }: { config: SystemWorkflowConfig
   const progressPercent = Math.min(100, Math.round((phase / 5) * 100));
 
   return (
-    <section id={config.sectionId} className="container-x overflow-x-clip bg-white py-16 md:py-20">
+    <section id={config.sectionId} className={cn("container-x overflow-x-clip bg-white py-16 md:py-20", className)}>
       <div className="border-t border-border pt-14">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">

@@ -8,7 +8,7 @@ const EXPERIENCE_LEVELS = ["Beginner", "Student / Graduate", "Working Profession
 const BATCH_TIMINGS = ["Morning", "Afternoon", "Evening / Weekend"] as const;
 
 const INPUT_CLASS =
-  "mt-1.5 w-full rounded-xl border border-border bg-[#F8FAFC] px-4 py-2.5 text-base text-navy placeholder:text-muted-foreground transition-colors focus:border-primary focus:bg-white focus:outline-none";
+  "mt-1.5 w-full rounded-xl border border-border bg-[#F8FAFC] px-4 py-2.5 text-[12px] text-navy placeholder:text-muted-foreground transition-colors focus:border-primary focus:bg-white focus:outline-none lg:text-base";
 
 function SelectField({
   id,
@@ -33,7 +33,7 @@ function SelectField({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full cursor-pointer appearance-none rounded-xl border border-border bg-[#F8FAFC] py-2.5 pl-4 pr-11 text-base text-navy transition-colors focus:border-primary focus:bg-white focus:outline-none"
+          className="w-full cursor-pointer appearance-none rounded-xl border border-border bg-[#F8FAFC] py-2.5 pl-4 pr-11 text-[12px] text-navy transition-colors focus:border-primary focus:bg-white focus:outline-none lg:text-base"
         >
           {options.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -74,7 +74,7 @@ export function CourseEnquiryForm() {
   }
 
   return (
-    <section id="course-enquiry" className="container-x overflow-x-clip bg-white py-16 md:py-20">
+    <section id="course-enquiry" className="container-x overflow-x-clip bg-white pb-16 pt-0 md:pb-20 lg:pt-20">
       <div className="border-t border-border pt-14">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">

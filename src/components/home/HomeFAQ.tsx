@@ -307,9 +307,11 @@ function AssistantPreviewCard() {
 export function HomeFAQ({
   items = faqs,
   fullWidth = false,
+  className,
 }: {
   items?: { q: string; a: string }[];
   fullWidth?: boolean;
+  className?: string;
 }) {
   return (
     <section id="faq" className="bg-white py-12 lg:py-24">
