@@ -335,13 +335,11 @@
 
 /* Override Tailwind text-base utility on paragraphs at mobile widths (<= 575px) */
 @media (max-width: 575px) {
-  /* p:not(.text-3xl):not(.text-4xl):not(.text-5xl) {
+  p:not(.text-xs):not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not([class*="text-["]) {
     font-size: 14px;
-  } */
+  }
 
-  .cta,
-  .btn-cta,
-  button:not(.faq-question) {
+  button:not(.faq-question):not(.cta):not(.btn-cta) {
     font-size: 14px;
     /* width: 100%;
     justify-content: space-between; */
@@ -489,7 +487,7 @@
 
   .cta,
   .btn-cta {
-    font-size: 14px;
+    font-size: 12px;
     padding: 10px 25px;
     height: auto;
   }

@@ -18,7 +18,7 @@ function Page() {
       <PageHero badge="Courses" title="Courses" text="Practical, project-based courses in technology and design." />
       <CoursesShowcase />
       <CourseEnquiryForm />
-      <HomeFAQ items={courseFaqs} fullWidth />
+      <HomeFAQ items={courseFaqs} fullWidth className="pt-0 lg:pt-24" />
     </div>
   );
 }

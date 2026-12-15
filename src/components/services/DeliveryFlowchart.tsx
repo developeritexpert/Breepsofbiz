@@ -98,5 +98,5 @@ const SERVICES_WORKFLOW_CONFIG: SystemWorkflowConfig = {
  * Multi-Layer System Delivery Architecture for /services (#workflow).
  */
 export function DeliveryFlowchart() {
-  return <SystemWorkflowDiagram config={SERVICES_WORKFLOW_CONFIG} />;
+  return <SystemWorkflowDiagram config={SERVICES_WORKFLOW_CONFIG} className="pt-0 md:pt-0 lg:pt-20" />;
 }

@@ -307,12 +307,14 @@ function AssistantPreviewCard() {
 export function HomeFAQ({
   items = faqs,
   fullWidth = false,
+  className,
 }: {
   items?: { q: string; a: string }[];
   fullWidth?: boolean;
+  className?: string;
 }) {
   return (
-    <section id="faq" className="bg-white py-24">
+    <section id="faq" className={cn("bg-white py-24", className)}>
       <div className="container-x">
         <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           <span className="h-px w-8 bg-current" />

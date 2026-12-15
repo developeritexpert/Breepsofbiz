@@ -173,7 +173,7 @@ export function OurTeam() {
     <section
       ref={sectionRef}
       id="our-team"
-      className="container-x overflow-x-clip bg-white py-16 md:py-20"
+      className="container-x overflow-x-clip bg-white pb-0 pt-16 md:pt-20 lg:pb-20"
     >
       <div className="border-t border-border pt-14">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

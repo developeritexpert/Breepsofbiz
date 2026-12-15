@@ -444,7 +444,7 @@ export function CoursesShowcase() {
       {/* Main Split Editorial Layout: Sticky Stroke Spotlight (Left) + Appearing Course Stack (Right) */}
       <div className="mt-10 grid items-start gap-10 xl:grid-cols-[0.84fr_1.16fr] xl:gap-12">
         {/* LEFT STICKY STROKE-ANIMATED VECTOR SPOTLIGHT */}
-        <aside className="xl:sticky xl:top-28">
+        <aside className="hidden xl:sticky xl:top-28 xl:block">
           <div className="overflow-hidden rounded-2xl border border-border bg-white">
             <div className="relative">
               <SpotlightStrokeVisual course={activeCourse} />
@@ -560,7 +560,7 @@ export function CoursesShowcase() {
                   />
 
                   <div>
-                    {/* Top Row: Step Number + Animated Stroke Icon Ring + Category Badge */}
+                    {/* Top Row: Step Number + Icon Badge + Category Badge */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-sm font-bold text-primary tabular-nums">
@@ -568,39 +568,10 @@ export function CoursesShowcase() {
                         </span>
                         <span
                           className={cn(
-                            "relative grid size-11 place-items-center rounded-xl border transition-transform duration-300 group-hover:scale-105",
+                            "grid size-11 place-items-center rounded-xl border transition-transform duration-300 group-hover:scale-105",
                             TONE_BADGE[course.tone],
                           )}
                         >
-                          <svg
-                            viewBox="0 0 44 44"
-                            className="pointer-events-none absolute inset-0 size-full"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <rect
-                              x="2"
-                              y="2"
-                              width="40"
-                              height="40"
-                              rx="10"
-                              stroke={TONE_HEX[course.tone]}
-                              strokeWidth="1.4"
-                              strokeOpacity={isActive ? 0.9 : 0}
-                              pathLength={100}
-                              strokeDasharray="24 76"
-                            >
-                              {isActive && (
-                                <animate
-                                  attributeName="stroke-dashoffset"
-                                  from="0"
-                                  to="-100"
-                                  dur="2.4s"
-                                  repeatCount="indefinite"
-                                />
-                              )}
-                            </rect>
-                          </svg>
                           <Icon className="size-4" strokeWidth={1.9} />
                         </span>
                         <span className="mobile-r10 rounded-full border border-border bg-[#F8FAFC] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
