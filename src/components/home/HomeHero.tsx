@@ -36,7 +36,7 @@ const buildCards = [
 
 export function HomeHero() {
   return (
-    <section id="hero" className="container-x bg-white pb-12 pt-24 sm:pt-28 xl:pt-36">
+    <section id="hero" className="container-x overflow-x-hidden bg-white pb-12 pt-24 sm:pt-28 xl:pt-36">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 text-xs font-medium text-muted-foreground sm:gap-4">
         <span className="inline-flex items-center gap-2 uppercase tracking-[0.18em]">
           <span className="size-2 rounded-full bg-[var(--color-bright-orange)]" />
@@ -46,8 +46,8 @@ export function HomeHero() {
       </div>
 
       {/* Two-column banner: copy & CTAs on left, compact animated flowchart on right */}
-      <div className="mt-8 grid items-center gap-10 xl:mt-10 xl:grid-cols-[1.08fr_0.92fr] xl:gap-12">
-        <div>
+      <div className="mt-8 grid min-w-0 items-center gap-10 xl:mt-10 xl:grid-cols-[1.08fr_0.92fr] xl:gap-12">
+        <div className="min-w-0">
           <h1>
             Build Your <TypingGradient text="Digital" /> Future.
           </h1>
