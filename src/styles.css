@@ -343,8 +343,8 @@
   .btn-cta,
   button:not(.faq-question) {
     font-size: 14px;
-    width: 100%;
-    justify-content: space-between;
+    /* width: 100%;
+    justify-content: space-between; */
   }
 
   .load-more-btn {
@@ -619,6 +619,7 @@
   from {
     stroke-dashoffset: 0;
   }
+
   to {
     stroke-dashoffset: -100;
   }
@@ -635,11 +636,13 @@
     stroke-dashoffset: 100;
     opacity: 0.45;
   }
+
   45%,
   70% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
+
   100% {
     stroke-dashoffset: -100;
     opacity: 0.45;

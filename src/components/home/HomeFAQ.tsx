@@ -137,6 +137,7 @@ function AssistantPreviewCard() {
           if (cancelled) return;
 
           const ex = EXCHANGES[i];
+          if (!ex) continue;
           const itemId = cycle * EXCHANGES.length + i;
 
           setRendered((prev) => [

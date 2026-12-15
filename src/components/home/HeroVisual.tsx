@@ -35,7 +35,7 @@ const BOT_CENTER_PATH = "M 210 0 L 210 44";
 export function HeroVisual() {
   return (
     <div
-      className="relative mx-auto w-full max-w-[500px] rounded-2xl border border-slate-200/90 bg-white p-5 text-[#171717] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] sm:p-6 xl:ml-auto xl:mr-0"
+      className="relative mx-auto w-full min-w-0 max-w-[500px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 text-[#171717] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] sm:p-6 xl:ml-auto xl:mr-0"
       aria-label="Breep Sofbiz Services and Courses Flowchart"
     >
       <style>{`
@@ -89,10 +89,10 @@ export function HeroVisual() {
           </div>
         </div>
 
-        {/* Top branching SVG connector (desktop/tablet) */}
+        {/* Top branching SVG connector (575px+ / tablet & desktop) */}
         <svg
           viewBox="0 0 420 44"
-          className="hidden h-11 w-full overflow-visible sm:block"
+          className="hidden h-11 w-full md:block"
           aria-hidden="true"
         >
           {/* Left & right blue dashed branches */}
@@ -134,8 +134,8 @@ export function HeroVisual() {
           </circle>
         </svg>
 
-        {/* Mobile animated vertical connector */}
-        <svg viewBox="0 0 20 28" className="h-7 w-5 sm:hidden" aria-hidden="true">
+        {/* Mobile animated vertical connector (below 575px) */}
+        <svg viewBox="0 0 20 28" className="h-7 w-5 md:hidden" aria-hidden="true">
           <path
             d="M 10 0 L 10 28"
             fill="none"
@@ -150,13 +150,13 @@ export function HeroVisual() {
         </svg>
 
         {/* 02 · Services & Courses Pillars */}
-        <div className="relative z-10 grid w-full grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="relative z-10 grid w-full min-w-0 grid-cols-1 gap-2.5 md:grid-cols-3">
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={pillar.title}
-                className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3.5 shadow-[0_6px_18px_-14px_rgba(15,23,42,0.18)] transition-colors duration-300 hover:border-[#389EC2]/50 sm:flex-col sm:items-center sm:gap-2 sm:px-2.5 sm:py-4 sm:text-center"
+                className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3.5 shadow-[0_6px_18px_-14px_rgba(15,23,42,0.18)] transition-colors duration-300 hover:border-[#389EC2]/50 md:flex-col md:items-center md:gap-2 md:px-2.5 md:py-4 md:text-center"
               >
                 <span
                   className={`flex size-9 shrink-0 items-center justify-center rounded-full border ${pillar.iconBg}`}
@@ -176,10 +176,10 @@ export function HeroVisual() {
           })}
         </div>
 
-        {/* Bottom converging SVG connector (desktop/tablet) */}
+        {/* Bottom converging SVG connector (575px+ / tablet & desktop) */}
         <svg
           viewBox="0 0 420 44"
-          className="hidden h-11 w-full overflow-visible sm:block"
+          className="hidden h-11 w-full md:block"
           aria-hidden="true"
         >
           {/* Left & right blue dashed branches converging */}
@@ -221,8 +221,8 @@ export function HeroVisual() {
           </circle>
         </svg>
 
-        {/* Mobile animated vertical connector */}
-        <svg viewBox="0 0 20 28" className="h-7 w-5 sm:hidden" aria-hidden="true">
+        {/* Mobile animated vertical connector (below 575px) */}
+        <svg viewBox="0 0 20 28" className="h-7 w-5 md:hidden" aria-hidden="true">
           <path
             d="M 10 0 L 10 28"
             fill="none"
