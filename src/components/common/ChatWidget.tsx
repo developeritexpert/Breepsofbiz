@@ -395,18 +395,22 @@ export function ChatWidget() {
           to { stroke-dashoffset: -64; }
         }
         .ai-orbit-a {
+          transform-box: view-box;
           transform-origin: 16px 16px;
           animation: aiOrbitSpinA 14s linear infinite;
         }
         .ai-orbit-b {
+          transform-box: view-box;
           transform-origin: 16px 16px;
           animation: aiOrbitSpinB 19s linear infinite;
         }
         .ai-orbit-c {
+          transform-box: view-box;
           transform-origin: 16px 16px;
           animation: aiOrbitSpinC 24s linear infinite;
         }
         .ai-core-breathe {
+          transform-box: view-box;
           transform-origin: 16px 16px;
           animation: aiCoreBreathe 3.2s ease-in-out infinite;
         }

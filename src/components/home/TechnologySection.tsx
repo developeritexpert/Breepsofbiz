@@ -80,7 +80,7 @@ export function TechnologySection() {
         </div>
 
         {/* Connected 3-layer clean white system architecture card */}
-        <div className="mt-12 rounded-xl border border-border bg-white lg:p-6 md:p-8 p-5">
+        <div className="mt-12 rounded-xl border border-border bg-white lg:p-6 md:p-8 p-5 px-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 text-xs font-medium text-muted-foreground">
             <span className="font-mono uppercase tracking-[0.16em] text-navy">
               Production Stack Blueprint
