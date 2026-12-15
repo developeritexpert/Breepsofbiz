@@ -314,7 +314,7 @@ export function HomeFAQ({
   className?: string;
 }) {
   return (
-    <section id="faq" className={cn("bg-white py-24", className)}>
+    <section id="faq" className="bg-white py-12 lg:py-24">
       <div className="container-x">
         <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           <span className="h-px w-8 bg-current" />

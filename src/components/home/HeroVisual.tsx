@@ -8,8 +8,8 @@ const PILLARS = [
     iconBg: "bg-[#E6F4F9] text-[#389EC2] border-[#389EC2]/25",
   },
   {
-    title: "AI Systems",
-    subtitle: "Agents · Automation · Data",
+    title: "AI & Data",
+    subtitle: "Agents · ML · Analytics",
     icon: Sparkles,
     iconBg: "bg-[#FEF3E2] text-[#F79C23] border-[#F79C23]/30",
   },
@@ -30,7 +30,7 @@ const BOT_RIGHT_PATH = "M 352 0 L 352 20 Q 352 30 342 30 L 210 30 L 210 44";
 const BOT_CENTER_PATH = "M 210 0 L 210 44";
 
 /**
- * Clean, light-theme Services & Courses flowchart for HomeHero with animated data flow.
+ * Clean, light-theme Services & Courses flowchart for HomeHero with cross-device CSS animations.
  */
 export function HeroVisual() {
   return (
@@ -44,11 +44,95 @@ export function HeroVisual() {
             stroke-dashoffset: -16;
           }
         }
+        @keyframes heroDotTopLeft {
+          0% { transform: translate3d(210px, 0px, 0); opacity: 0; }
+          10% { opacity: 1; }
+          22% { transform: translate3d(210px, 14px, 0); }
+          72% { transform: translate3d(68px, 14px, 0); }
+          92% { opacity: 1; }
+          100% { transform: translate3d(68px, 44px, 0); opacity: 0; }
+        }
+        @keyframes heroDotTopRight {
+          0% { transform: translate3d(210px, 0px, 0); opacity: 0; }
+          10% { opacity: 1; }
+          22% { transform: translate3d(210px, 14px, 0); }
+          72% { transform: translate3d(352px, 14px, 0); }
+          92% { opacity: 1; }
+          100% { transform: translate3d(352px, 44px, 0); opacity: 0; }
+        }
+        @keyframes heroDotCenter {
+          0% { transform: translate3d(210px, 0px, 0); opacity: 0; }
+          15% { opacity: 1; }
+          88% { opacity: 1; }
+          100% { transform: translate3d(210px, 44px, 0); opacity: 0; }
+        }
+        @keyframes heroDotBotLeft {
+          0% { transform: translate3d(68px, 0px, 0); opacity: 0; }
+          10% { opacity: 1; }
+          35% { transform: translate3d(68px, 30px, 0); }
+          80% { transform: translate3d(210px, 30px, 0); }
+          92% { opacity: 1; }
+          100% { transform: translate3d(210px, 44px, 0); opacity: 0; }
+        }
+        @keyframes heroDotBotRight {
+          0% { transform: translate3d(352px, 0px, 0); opacity: 0; }
+          10% { opacity: 1; }
+          35% { transform: translate3d(352px, 30px, 0); }
+          80% { transform: translate3d(210px, 30px, 0); }
+          92% { opacity: 1; }
+          100% { transform: translate3d(210px, 44px, 0); opacity: 0; }
+        }
+        @keyframes heroDotMobile {
+          0% { transform: translate3d(10px, 0px, 0); opacity: 0; }
+          15% { opacity: 1; }
+          85% { opacity: 1; }
+          100% { transform: translate3d(10px, 28px, 0); opacity: 0; }
+        }
         .hero-flow-dash {
           animation: heroFlowDash 1.1s linear infinite;
         }
+        .hero-dot-top-left {
+          animation: heroDotTopLeft 2.2s linear infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-top-center {
+          animation: heroDotCenter 1.8s linear 0.3s infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-top-right {
+          animation: heroDotTopRight 2.2s linear 0.6s infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-bot-left {
+          animation: heroDotBotLeft 2.2s linear 0.9s infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-bot-center {
+          animation: heroDotCenter 1.8s linear 1.1s infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-bot-right {
+          animation: heroDotBotRight 2.2s linear 1.3s infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-mobile-top {
+          animation: heroDotMobile 1.4s linear infinite;
+          will-change: transform, opacity;
+        }
+        .hero-dot-mobile-bot {
+          animation: heroDotMobile 1.4s linear 0.4s infinite;
+          will-change: transform, opacity;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .hero-flow-dash {
+          .hero-flow-dash,
+          .hero-dot-top-left,
+          .hero-dot-top-center,
+          .hero-dot-top-right,
+          .hero-dot-bot-left,
+          .hero-dot-bot-center,
+          .hero-dot-bot-right,
+          .hero-dot-mobile-top,
+          .hero-dot-mobile-bot {
             animation: none;
           }
           .hero-flow-motion {
@@ -95,7 +179,6 @@ export function HeroVisual() {
           className="hidden h-11 w-full md:block"
           aria-hidden="true"
         >
-          {/* Left & right blue dashed branches */}
           <path
             d={TOP_LEFT_PATH}
             fill="none"
@@ -112,7 +195,6 @@ export function HeroVisual() {
             strokeDasharray="4 4"
             className="hero-flow-dash"
           />
-          {/* Center orange dashed stem */}
           <path
             d={TOP_CENTER_PATH}
             fill="none"
@@ -122,16 +204,10 @@ export function HeroVisual() {
             className="hero-flow-dash"
           />
 
-          {/* Traveling particles */}
-          <circle r="3" fill="#389EC2" className="hero-flow-motion">
-            <animateMotion dur="2.2s" repeatCount="indefinite" path={TOP_LEFT_PATH} />
-          </circle>
-          <circle r="3" fill="#F79C23" className="hero-flow-motion">
-            <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path={TOP_CENTER_PATH} />
-          </circle>
-          <circle r="3" fill="#389EC2" className="hero-flow-motion">
-            <animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite" path={TOP_RIGHT_PATH} />
-          </circle>
+          {/* Traveling particles (pure CSS transforms for all devices) */}
+          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-top-left" />
+          <circle cx="0" cy="0" r="3" fill="#F79C23" className="hero-flow-motion hero-dot-top-center" />
+          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-top-right" />
         </svg>
 
         {/* Mobile animated vertical connector (below 575px) */}
@@ -144,9 +220,7 @@ export function HeroVisual() {
             strokeDasharray="4 4"
             className="hero-flow-dash"
           />
-          <circle r="2.8" fill="#389EC2" className="hero-flow-motion">
-            <animateMotion dur="1.4s" repeatCount="indefinite" path="M 10 0 L 10 28" />
-          </circle>
+          <circle cx="0" cy="0" r="2.8" fill="#389EC2" className="hero-flow-motion hero-dot-mobile-top" />
         </svg>
 
         {/* 02 · Services & Courses Pillars */}
@@ -182,7 +256,6 @@ export function HeroVisual() {
           className="hidden h-11 w-full md:block"
           aria-hidden="true"
         >
-          {/* Left & right blue dashed branches converging */}
           <path
             d={BOT_LEFT_PATH}
             fill="none"
@@ -199,7 +272,6 @@ export function HeroVisual() {
             strokeDasharray="4 4"
             className="hero-flow-dash"
           />
-          {/* Center orange dashed stem */}
           <path
             d={BOT_CENTER_PATH}
             fill="none"
@@ -209,16 +281,10 @@ export function HeroVisual() {
             className="hero-flow-dash"
           />
 
-          {/* Traveling particles */}
-          <circle r="3" fill="#389EC2" className="hero-flow-motion">
-            <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path={BOT_LEFT_PATH} />
-          </circle>
-          <circle r="3" fill="#F79C23" className="hero-flow-motion">
-            <animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path={BOT_CENTER_PATH} />
-          </circle>
-          <circle r="3" fill="#389EC2" className="hero-flow-motion">
-            <animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite" path={BOT_RIGHT_PATH} />
-          </circle>
+          {/* Traveling particles (pure CSS transforms for all devices) */}
+          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-bot-left" />
+          <circle cx="0" cy="0" r="3" fill="#F79C23" className="hero-flow-motion hero-dot-bot-center" />
+          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-bot-right" />
         </svg>
 
         {/* Mobile animated vertical connector (below 575px) */}
@@ -231,9 +297,7 @@ export function HeroVisual() {
             strokeDasharray="4 4"
             className="hero-flow-dash"
           />
-          <circle r="2.8" fill="#F79C23" className="hero-flow-motion">
-            <animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite" path="M 10 0 L 10 28" />
-          </circle>
+          <circle cx="0" cy="0" r="2.8" fill="#F79C23" className="hero-flow-motion hero-dot-mobile-bot" />
         </svg>
 
         {/* 03 · Outcome */}

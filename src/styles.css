@@ -190,6 +190,10 @@
     font-size: 18px;
   }
 
+  #projects-explorer article:last-child {
+    padding-bottom: 0px;
+  }
+
   @media (max-width: 1599px) {
     h1 {
       font-size: 68px;
