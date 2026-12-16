@@ -88,7 +88,7 @@ export function CoursesPreview() {
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + INITIAL_COUNT)}
-              className="inline-flex load-more-btn items-center gap-2.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white shadow-soft hover:border-[var(--dark)] hover:bg-[var(--dark)]"
+              className="inline-flex load-more-btn items-center gap-2.5 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-sm font-bold text-white shadow-soft hover:border-[var(--dark)] hover:bg-[var(--dark)]"
             >
               Load More Courses
               <span className="grid size-7 place-items-center rounded-full bg-current/10">

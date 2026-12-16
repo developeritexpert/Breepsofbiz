@@ -471,7 +471,7 @@
   display: inline-block;
   max-width: 100%;
   text-align: center;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   padding: 12px 24px;
   border: 1px solid var(--color-accent-yellow);
@@ -649,4 +649,144 @@
     stroke-dashoffset: -100;
     opacity: 0.45;
   }
+}
+
+@keyframes heroOrbitCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroOrbitCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes heroSweepDash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes heroCorePulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFloatY {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes heroScanBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.hv-ring-cw {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: heroOrbitCw 12s linear infinite;
+}
+
+.hv-ring-ccw {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: heroOrbitCcw 8.5s linear infinite;
+}
+
+.hv-ring-fast {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: heroOrbitCw 5s linear infinite;
+}
+
+.hv-sweep-dash {
+  animation: heroSweepDash 2.2s linear infinite;
+}
+
+.hv-core-pulse {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: heroCorePulse 2.4s ease-in-out infinite;
+}
+
+.hv-float {
+  animation: heroFloatY 3.2s ease-in-out infinite;
+}
+
+.hv-float-delay {
+  animation: heroFloatY 3.2s ease-in-out 1.2s infinite;
+}
+
+.hv-scan-bar {
+  animation: heroScanBar 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes dlLogoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dlBarFill {
+  0% {
+    transform: scaleX(0);
+  }
+  55% {
+    transform: scaleX(0.72);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dlSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.dl-logo-in {
+  animation: dlLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dl-bar-fill {
+  transform-origin: left center;
+  animation: dlBarFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dl-sweep {
+  animation: dlSweep 1.15s ease-in-out infinite;
 }
