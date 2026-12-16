@@ -377,7 +377,7 @@
   }
 
   footer>.container-x {
-    padding-block: 50px;
+    padding-bottom: 80px;
   }
 
   .rounded-sm,
@@ -655,6 +655,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -664,6 +665,7 @@
   from {
     transform: rotate(360deg);
   }
+
   to {
     transform: rotate(0deg);
   }
@@ -676,11 +678,13 @@
 }
 
 @keyframes heroCorePulse {
+
   0%,
   100% {
     transform: scale(0.92);
     opacity: 0.7;
   }
+
   50% {
     transform: scale(1.1);
     opacity: 1;
@@ -688,10 +692,12 @@
 }
 
 @keyframes heroFloatY {
+
   0%,
   100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -701,6 +707,7 @@
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(260%);
   }
@@ -751,6 +758,7 @@
     opacity: 0;
     transform: translateY(10px) scale(0.92);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -761,9 +769,11 @@
   0% {
     transform: scaleX(0);
   }
+
   55% {
     transform: scaleX(0.72);
   }
+
   100% {
     transform: scaleX(1);
   }
@@ -773,6 +783,7 @@
   0% {
     transform: translateX(-120%);
   }
+
   100% {
     transform: translateX(260%);
   }
