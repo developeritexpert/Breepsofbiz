@@ -169,7 +169,7 @@ export function HomeContact() {
 
                 <button
                   type="submit"
-                  className="btn-cta inline-flex w-full items-center justify-center gap-2 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)]"
+                  className="btn-cta inline-flex w-full items-center justify-center gap-2 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-sm font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)]"
                 >
                   Send Inquiry <ArrowUpRight className="size-4" />
                 </button>

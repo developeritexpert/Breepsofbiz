@@ -242,7 +242,7 @@ export function CourseEnquiryForm() {
 
                 <button
                   type="submit"
-                  className="btn-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-7 py-3 text-base font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)]"
+                  className="btn-cta inline-flex shrink-0 items-center justify-center gap-2 rounded-[100px] border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-7 py-3 text-sm font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)]"
                 >
                   Request Course Details <ArrowUpRight className="size-4" />
                 </button>

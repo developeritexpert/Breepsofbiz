@@ -1,323 +1,297 @@
-import { Code2, Lightbulb, PenTool, Rocket, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Code2, Cpu, GraduationCap, Layers, Sparkles, Zap } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const PILLARS = [
+interface OrbitCapability {
+  id: "build" | "ai" | "academy";
+  label: string;
+  tag: string;
+  headline: string;
+  telemetry: string;
+  accent: string;
+  pillPos: string;
+  icon: typeof Code2;
+  to: "/services" | "/courses";
+  hash?: string;
+}
+
+const CAPABILITIES: readonly OrbitCapability[] = [
   {
-    title: "Web & Cloud",
-    subtitle: "Apps · Mobile · DevOps",
+    id: "build",
+    label: "Web & Cloud",
+    tag: "01 · Engineering",
+    headline: "React, Next.js, Node.js & E-Commerce",
+    telemetry: "shipping.pipeline -> fast, scalable web builds",
+    accent: "#5BC9DF",
+    pillPos: "left-2 top-3 sm:left-4 sm:top-4",
     icon: Code2,
-    iconBg: "bg-[#E6F4F9] text-[#389EC2] border-[#389EC2]/25",
+    to: "/services",
+    hash: "web-development",
   },
   {
-    title: "AI & Data",
-    subtitle: "Agents · ML · Analytics",
+    id: "ai",
+    label: "AI Agents",
+    tag: "02 · AI Studio",
+    headline: "RAG Assistants, Workflows & Automation",
+    telemetry: "agent.runtime -> automating tasks 24/7",
+    accent: "#F79C23",
+    pillPos: "right-2 top-3 sm:right-4 sm:top-4",
     icon: Sparkles,
-    iconBg: "bg-[#FEF3E2] text-[#F79C23] border-[#F79C23]/30",
+    to: "/services",
+    hash: "ai-integration",
   },
   {
-    title: "Design & Growth",
-    subtitle: "UI/UX · Graphic · SEO",
-    icon: PenTool,
-    iconBg: "bg-[#E6F4F9] text-[#389EC2] border-[#389EC2]/25",
+    id: "academy",
+    label: "11 Courses",
+    tag: "03 · Academy",
+    headline: "Project-Based Tech, AI & Design Tracks",
+    telemetry: "cohort.studio -> mentor-led real builds",
+    accent: "#389EC2",
+    pillPos: "bottom-3 left-1/2 -translate-x-1/2 sm:bottom-4",
+    icon: GraduationCap,
+    to: "/courses",
   },
 ] as const;
 
-const TOP_LEFT_PATH = "M 210 0 L 210 14 L 78 14 Q 68 14 68 24 L 68 44";
-const TOP_RIGHT_PATH = "M 210 0 L 210 14 L 342 14 Q 352 14 352 24 L 352 44";
-const TOP_CENTER_PATH = "M 210 0 L 210 44";
-
-const BOT_LEFT_PATH = "M 68 0 L 68 20 Q 68 30 78 30 L 210 30 L 210 44";
-const BOT_RIGHT_PATH = "M 352 0 L 352 20 Q 352 30 342 30 L 210 30 L 210 44";
-const BOT_CENTER_PATH = "M 210 0 L 210 44";
-
 /**
- * Clean, light-theme Services & Courses flowchart for HomeHero with cross-device CSS animations.
+ * Eye-catching animated dark Orbital Core visual for the HomeHero right column.
  */
 export function HeroVisual() {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setActiveIdx((prev) => (prev + 1) % CAPABILITIES.length);
+    }, 2600);
+
+    return () => window.clearTimeout(id);
+  }, [activeIdx]);
+
+  const active = CAPABILITIES[activeIdx] ?? CAPABILITIES[0]!;
+  const ActiveIcon = active.icon;
+
   return (
     <div
-      className="relative mx-auto w-full min-w-0 max-w-[500px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 text-[#171717] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] sm:p-6 xl:ml-auto xl:mr-0"
-      aria-label="Breep Sofbiz Services and Courses Flowchart"
+      className="relative mx-auto w-full min-w-0 max-w-[500px] overflow-hidden rounded-2xl border border-white/12 bg-[#0b131e]/95 p-4 text-white shadow-[0_24px_70px_-24px_rgba(2,8,20,0.9)] backdrop-blur-md sm:p-5 xl:ml-auto xl:mr-0"
+      aria-label="Breep Sofbiz Animated Studio Core"
     >
-      <style>{`
-        @keyframes heroFlowDash {
-          to {
-            stroke-dashoffset: -16;
-          }
-        }
-        @keyframes heroDotTopLeft {
-          0% { transform: translate3d(210px, 0px, 0); opacity: 0; }
-          10% { opacity: 1; }
-          22% { transform: translate3d(210px, 14px, 0); }
-          72% { transform: translate3d(68px, 14px, 0); }
-          92% { opacity: 1; }
-          100% { transform: translate3d(68px, 44px, 0); opacity: 0; }
-        }
-        @keyframes heroDotTopRight {
-          0% { transform: translate3d(210px, 0px, 0); opacity: 0; }
-          10% { opacity: 1; }
-          22% { transform: translate3d(210px, 14px, 0); }
-          72% { transform: translate3d(352px, 14px, 0); }
-          92% { opacity: 1; }
-          100% { transform: translate3d(352px, 44px, 0); opacity: 0; }
-        }
-        @keyframes heroDotCenter {
-          0% { transform: translate3d(210px, 0px, 0); opacity: 0; }
-          15% { opacity: 1; }
-          88% { opacity: 1; }
-          100% { transform: translate3d(210px, 44px, 0); opacity: 0; }
-        }
-        @keyframes heroDotBotLeft {
-          0% { transform: translate3d(68px, 0px, 0); opacity: 0; }
-          10% { opacity: 1; }
-          35% { transform: translate3d(68px, 30px, 0); }
-          80% { transform: translate3d(210px, 30px, 0); }
-          92% { opacity: 1; }
-          100% { transform: translate3d(210px, 44px, 0); opacity: 0; }
-        }
-        @keyframes heroDotBotRight {
-          0% { transform: translate3d(352px, 0px, 0); opacity: 0; }
-          10% { opacity: 1; }
-          35% { transform: translate3d(352px, 30px, 0); }
-          80% { transform: translate3d(210px, 30px, 0); }
-          92% { opacity: 1; }
-          100% { transform: translate3d(210px, 44px, 0); opacity: 0; }
-        }
-        @keyframes heroDotMobile {
-          0% { transform: translate3d(10px, 0px, 0); opacity: 0; }
-          15% { opacity: 1; }
-          85% { opacity: 1; }
-          100% { transform: translate3d(10px, 28px, 0); opacity: 0; }
-        }
-        .hero-flow-dash {
-          animation: heroFlowDash 1.1s linear infinite;
-        }
-        .hero-dot-top-left {
-          animation: heroDotTopLeft 2.2s linear infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-top-center {
-          animation: heroDotCenter 1.8s linear 0.3s infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-top-right {
-          animation: heroDotTopRight 2.2s linear 0.6s infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-bot-left {
-          animation: heroDotBotLeft 2.2s linear 0.9s infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-bot-center {
-          animation: heroDotCenter 1.8s linear 1.1s infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-bot-right {
-          animation: heroDotBotRight 2.2s linear 1.3s infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-mobile-top {
-          animation: heroDotMobile 1.4s linear infinite;
-          will-change: transform, opacity;
-        }
-        .hero-dot-mobile-bot {
-          animation: heroDotMobile 1.4s linear 0.4s infinite;
-          will-change: transform, opacity;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-flow-dash,
-          .hero-dot-top-left,
-          .hero-dot-top-center,
-          .hero-dot-top-right,
-          .hero-dot-bot-left,
-          .hero-dot-bot-center,
-          .hero-dot-bot-right,
-          .hero-dot-mobile-top,
-          .hero-dot-mobile-bot {
-            animation: none;
-          }
-          .hero-flow-motion {
-            display: none;
-          }
-        }
-      `}</style>
-
-      {/* Header row */}
-      <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-3.5">
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717]">
+      {/* Header Telemetry Bar */}
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
           <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#389EC2] opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex size-2 rounded-full bg-[#389EC2]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5BC9DF] opacity-70" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#5BC9DF]" />
           </span>
-          Services &amp; Courses
+          Digital &amp; AI Core
         </span>
 
-        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#667085]">
-          Build · Learn
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5BC9DF]">
+          <Zap className="size-3 text-[#F79C23]" />
+          Live Studio
         </span>
       </div>
 
-      {/* Flowchart body */}
-      <div className="mt-5 flex flex-col items-center">
-        {/* 01 · Input */}
-        <div className="relative z-10 flex w-full max-w-[290px] items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.2)]">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#389EC2]/20 bg-[#E6F4F9] text-[#389EC2]">
-            <Lightbulb className="size-4" />
+      {/* Animated Orbital Stage */}
+      <div className="relative mt-3 h-[265px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070d16] sm:h-[295px]">
+        {/* Ambient Radial Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-all duration-700"
+          style={{
+            background: `radial-gradient(52% 52% at 50% 50%, ${active.accent}24, transparent 72%), radial-gradient(38% 38% at 85% 15%, rgba(247,156,35,0.14), transparent 70%)`,
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: "radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        />
+
+        {/* Rotating Multi-Ring Orbital SVG */}
+        <svg
+          viewBox="0 0 360 360"
+          className="pointer-events-none absolute inset-0 m-auto size-full max-h-[290px] max-w-[290px]"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="hv-arc-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#5BC9DF" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#389EC2" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#5BC9DF" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="hv-arc-amber" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#F79C23" stopOpacity="0.95" />
+              <stop offset="60%" stopColor="#F79C23" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#F79C23" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="hv-core-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#5BC9DF" stopOpacity="0.35" />
+              <stop offset="65%" stopColor="#389EC2" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#070d16" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Center Aura */}
+          <circle cx="180" cy="180" r="82" fill="url(#hv-core-glow)" className="hv-core-pulse" />
+
+          {/* Outer Dotted Guide Ring */}
+          <circle
+            cx="180"
+            cy="180"
+            r="142"
+            stroke="rgba(255,255,255,0.1)"
+            strokeWidth="1"
+            strokeDasharray="3 7"
+          />
+
+          {/* Outer Rotating Gradient Arc + Orbiting Cyan Satellite */}
+          <g className="hv-ring-cw">
+            <circle
+              cx="180"
+              cy="180"
+              r="142"
+              stroke="url(#hv-arc-blue)"
+              strokeWidth="2.2"
+              strokeDasharray="190 720"
+              strokeLinecap="round"
+            />
+            <circle cx="180" cy="38" r="5" fill="#5BC9DF" />
+            <circle cx="180" cy="38" r="10" fill="#5BC9DF" fillOpacity="0.22" />
+            <circle cx="322" cy="180" r="3" fill="#389EC2" fillOpacity="0.8" />
+          </g>
+
+          {/* Middle Counter-Rotating Amber Ring + Satellite */}
+          <g className="hv-ring-ccw">
+            <circle
+              cx="180"
+              cy="180"
+              r="108"
+              stroke="rgba(247,156,35,0.22)"
+              strokeWidth="1"
+              strokeDasharray="5 6"
+            />
+            <circle
+              cx="180"
+              cy="180"
+              r="108"
+              stroke="url(#hv-arc-amber)"
+              strokeWidth="2.2"
+              strokeDasharray="140 560"
+              strokeLinecap="round"
+            />
+            <circle cx="72" cy="180" r="4.5" fill="#F79C23" />
+            <circle cx="72" cy="180" r="9.5" fill="#F79C23" fillOpacity="0.24" />
+          </g>
+
+          {/* Inner Fast Energy Ring */}
+          <g className="hv-ring-fast">
+            <circle
+              cx="180"
+              cy="180"
+              r="72"
+              stroke="rgba(91,201,223,0.45)"
+              strokeWidth="1.4"
+              strokeDasharray="24 18 8 18"
+              className="hv-sweep-dash"
+            />
+          </g>
+
+          {/* Crosshair Axis Hairlines */}
+          <line x1="28" y1="180" x2="72" y2="180" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+          <line x1="288" y1="180" x2="332" y2="180" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+          <line x1="180" y1="28" x2="180" y2="72" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+          <line x1="180" y1="288" x2="180" y2="332" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+        </svg>
+
+        {/* Center Glowing Node */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div
+            className="relative flex size-20 flex-col items-center justify-center rounded-2xl border bg-[#0d1726]/95 shadow-[0_0_40px_-8px_rgba(91,201,223,0.55)] transition-colors duration-500 sm:size-24"
+            style={{ borderColor: `${active.accent}80` }}
+          >
+            <ActiveIcon
+              className="size-7 transition-transform duration-500 sm:size-8"
+              style={{ color: active.accent }}
+            />
+            <span className="mt-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white/80">
+              {active.id}
+            </span>
+          </div>
+        </div>
+
+        {/* Interactive Orbiting Capability Pills */}
+        {CAPABILITIES.map((cap, idx) => {
+          const Icon = cap.icon;
+          const isSelected = idx === activeIdx;
+          return (
+            <button
+              key={cap.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              onMouseEnter={() => setActiveIdx(idx)}
+              onFocus={() => setActiveIdx(idx)}
+              className={cn(
+                "absolute z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 !text-[11px] font-semibold backdrop-blur-md transition-all duration-300 sm:!text-xs",
+                cap.pillPos,
+                idx === 0 ? "hv-float" : idx === 1 ? "hv-float-delay" : "",
+                isSelected
+                  ? "border-white/40 bg-[#122033]/95 text-white shadow-[0_0_24px_-6px_rgba(91,201,223,0.65)]"
+                  : "border-white/15 bg-[#0b131e]/85 text-white/75 hover:border-white/30 hover:text-white",
+              )}
+            >
+              <Icon className="size-3.5 shrink-0" style={{ color: cap.accent }} />
+              <span>{cap.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Bottom Live Signal & Active Track Readout */}
+      <div className="mt-3 rounded-xl border border-white/10 bg-[#070d16] p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]"
+            style={{ color: active.accent }}
+          >
+            <Cpu className="size-3.5" />
+            {active.tag}
           </span>
-          <div className="min-w-0">
-            <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#389EC2]">
-              01 · Input
-            </span>
-            <span className="block truncate text-[13.5px] font-bold text-[#171717]">
-              Your Idea or Career Goal
-            </span>
-          </div>
+          <Link
+            to={active.to}
+            {...(active.hash ? { hash: active.hash } : {})}
+            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white/85 transition-colors hover:text-[#5BC9DF]"
+          >
+            Explore <ArrowUpRight className="size-3.5 text-[#5BC9DF]" />
+          </Link>
         </div>
 
-        {/* Top branching SVG connector (575px+ / tablet & desktop) */}
-        <svg
-          viewBox="0 0 420 44"
-          className="hidden h-11 w-full md:block"
-          aria-hidden="true"
+        <div
+          key={active.id}
+          className="animate-in fade-in slide-in-from-bottom-1 mt-1.5 text-sm font-bold text-white duration-300"
         >
-          <path
-            d={TOP_LEFT_PATH}
-            fill="none"
-            stroke="#5BC9DF"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
-          <path
-            d={TOP_RIGHT_PATH}
-            fill="none"
-            stroke="#5BC9DF"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
-          <path
-            d={TOP_CENTER_PATH}
-            fill="none"
-            stroke="#F79C23"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
-
-          {/* Traveling particles (pure CSS transforms for all devices) */}
-          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-top-left" />
-          <circle cx="0" cy="0" r="3" fill="#F79C23" className="hero-flow-motion hero-dot-top-center" />
-          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-top-right" />
-        </svg>
-
-        {/* Mobile animated vertical connector (below 575px) */}
-        <svg viewBox="0 0 20 28" className="h-7 w-5 md:hidden" aria-hidden="true">
-          <path
-            d="M 10 0 L 10 28"
-            fill="none"
-            stroke="#5BC9DF"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
-          <circle cx="0" cy="0" r="2.8" fill="#389EC2" className="hero-flow-motion hero-dot-mobile-top" />
-        </svg>
-
-        {/* 02 · Services & Courses Pillars */}
-        <div className="relative z-10 grid w-full min-w-0 grid-cols-1 gap-2.5 md:grid-cols-3">
-          {PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.title}
-                className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3.5 shadow-[0_6px_18px_-14px_rgba(15,23,42,0.18)] transition-colors duration-300 hover:border-[#389EC2]/50 md:flex-col md:items-center md:gap-2 md:px-2.5 md:py-4 md:text-center"
-              >
-                <span
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-full border ${pillar.iconBg}`}
-                >
-                  <Icon className="size-4" />
-                </span>
-                <div className="min-w-0">
-                  <span className="block text-[13px] font-bold text-[#171717]">
-                    {pillar.title}
-                  </span>
-                  <span className="mt-0.5 block text-[11px] text-[#667085]">
-                    {pillar.subtitle}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
+          {active.headline}
         </div>
 
-        {/* Bottom converging SVG connector (575px+ / tablet & desktop) */}
-        <svg
-          viewBox="0 0 420 44"
-          className="hidden h-11 w-full md:block"
-          aria-hidden="true"
-        >
-          <path
-            d={BOT_LEFT_PATH}
-            fill="none"
-            stroke="#5BC9DF"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
+        {/* Scanning Energy Line */}
+        <div className="relative mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div
+            className="hv-scan-bar h-full w-2/5 rounded-full"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${active.accent}, transparent)`,
+            }}
           />
-          <path
-            d={BOT_RIGHT_PATH}
-            fill="none"
-            stroke="#5BC9DF"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
-          <path
-            d={BOT_CENTER_PATH}
-            fill="none"
-            stroke="#F79C23"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
+        </div>
 
-          {/* Traveling particles (pure CSS transforms for all devices) */}
-          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-bot-left" />
-          <circle cx="0" cy="0" r="3" fill="#F79C23" className="hero-flow-motion hero-dot-bot-center" />
-          <circle cx="0" cy="0" r="3" fill="#389EC2" className="hero-flow-motion hero-dot-bot-right" />
-        </svg>
-
-        {/* Mobile animated vertical connector (below 575px) */}
-        <svg viewBox="0 0 20 28" className="h-7 w-5 md:hidden" aria-hidden="true">
-          <path
-            d="M 10 0 L 10 28"
-            fill="none"
-            stroke="#F79C23"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="hero-flow-dash"
-          />
-          <circle cx="0" cy="0" r="2.8" fill="#F79C23" className="hero-flow-motion hero-dot-mobile-bot" />
-        </svg>
-
-        {/* 03 · Outcome */}
-        <div className="relative z-10 flex w-full items-center justify-between gap-3 rounded-2xl border border-[#5BC9DF]/60 bg-white px-4 py-3 shadow-[0_6px_20px_-14px_rgba(56,158,194,0.28)]">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0f172a] text-white">
-              <Rocket className="size-4" />
-            </span>
-            <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#389EC2]">
-                03 · Outcome
-              </span>
-              <span className="block truncate text-[13.5px] font-bold text-[#171717]">
-                Live Products &amp; Career Skills
-              </span>
-            </div>
-          </div>
-
-          <span className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#171717]">
-            Ready
+        <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[10.5px] text-white/60">
+          <span className="truncate">{active.telemetry}</span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-white/75">
+            <Layers className="size-3 text-[#5BC9DF]" />
+            {activeIdx + 1}/3
           </span>
         </div>
       </div>

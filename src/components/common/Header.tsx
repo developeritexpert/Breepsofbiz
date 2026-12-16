@@ -7,7 +7,9 @@ import { courses } from "@/data/courses";
 import { cn } from "@/lib/utils";
 
 const linkCls = "mobile-r10 rounded-full px-4 py-2 text-[16px] font-medium text-foreground/75 transition-colors hover:text-foreground";
+const darkLinkCls = "mobile-r10 rounded-full px-4 py-2 text-[16px] font-medium text-white/80 transition-colors hover:text-white";
 const activeCls = { className: "!text-primary" };
+const darkActiveCls = { className: "!text-[#5BC9DF]" };
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -48,6 +50,9 @@ export function Header() {
   }, [mobile]);
 
   const closeMobile = () => setMobile(false);
+  const darkHeader = pathname === "/" && !scrolled;
+  const navLinkCls = darkHeader ? darkLinkCls : linkCls;
+  const navActiveCls = darkHeader ? darkActiveCls : activeCls;
 
   return (
     <>
@@ -68,8 +73,8 @@ export function Header() {
 
 </span> */}
             <nav className="hidden items-center min-[992px]:flex" aria-label="Main">
-              <Link to="/" className={linkCls} activeProps={activeCls} activeOptions={{ exact: true }}>Home</Link>
-              <Dropdown label="Services" to="/services">
+              <Link to="/" className={navLinkCls} activeProps={navActiveCls} activeOptions={{ exact: true }}>Home</Link>
+              <Dropdown label="Services" to="/services" linkClass={navLinkCls} activeClass={navActiveCls}>
                 {services.map((s) => (
                   <Link key={s.id} to="/services" hash={s.id} className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-muted">
                     <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><s.icon className="size-4" /></span>
@@ -77,8 +82,8 @@ export function Header() {
                   </Link>
                 ))}
               </Dropdown>
-              <Link to="/projects" className={linkCls} activeProps={activeCls}>Projects</Link>
-              <Dropdown label="Courses" to="/courses" wide>
+              <Link to="/projects" className={navLinkCls} activeProps={navActiveCls}>Projects</Link>
+              <Dropdown label="Courses" to="/courses" wide linkClass={navLinkCls} activeClass={navActiveCls}>
                 <div className="grid grid-cols-2 gap-1">
                   {courses.map((c) => (
                     <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted">
@@ -87,20 +92,25 @@ export function Header() {
                   ))}
                 </div>
               </Dropdown>
-              <Link to="/about" className={linkCls} activeProps={activeCls}>About</Link>
-              <Link to="/contact" className={linkCls} activeProps={activeCls}>Contact</Link>
+              <Link to="/about" className={navLinkCls} activeProps={navActiveCls}>About</Link>
+              <Link to="/contact" className={navLinkCls} activeProps={navActiveCls}>Contact</Link>
             </nav>
 
             <div className="flex shrink-0 items-center gap-2">
               <Link
                 to="/contact"
-                className="hidden items-center gap-1.5 rounded-full border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-base font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-full border border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] px-6 py-3 text-sm font-bold text-white hover:border-[var(--dark)] hover:bg-[var(--dark)] sm:inline-flex"
               >
                 Get In Touch <ArrowUpRight className="size-4" />
               </Link>
               <button
                 type="button"
-                className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-white text-foreground shadow-xs min-[992px]:hidden"
+                className={cn(
+                  "grid size-10 shrink-0 place-items-center rounded-full border shadow-xs transition-colors min-[992px]:hidden",
+                  darkHeader
+                    ? "border-white/20 bg-white/10 text-white"
+                    : "border-border bg-white text-foreground",
+                )}
                 onClick={() => setMobile(true)}
                 aria-expanded={mobile}
                 aria-controls="mobile-nav-drawer"
@@ -237,10 +247,24 @@ export function Header() {
   );
 }
 
-function Dropdown({ label, to, wide, children }: { label: string; to: "/services" | "/courses"; wide?: boolean; children: React.ReactNode }) {
+function Dropdown({
+  label,
+  to,
+  wide,
+  linkClass,
+  activeClass,
+  children,
+}: {
+  label: string;
+  to: "/services" | "/courses";
+  wide?: boolean;
+  linkClass: string;
+  activeClass: { className: string };
+  children: React.ReactNode;
+}) {
   return (
     <div className="group relative">
-      <Link to={to} className={cn(linkCls, "inline-flex items-center gap-1")} activeProps={activeCls}>
+      <Link to={to} className={cn(linkClass, "inline-flex items-center gap-1")} activeProps={activeClass}>
         {label} <ChevronDown className="size-3.5" />
       </Link>
       <div className="hidden absolute left-1/2 top-full pt-3 group-focus-within:block group-hover:block" style={{ transform: "translateX(-50%)" }}>
