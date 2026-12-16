@@ -89,7 +89,7 @@ export function HomeHero() {
         </div>
 
         {/* Four quick-start cards below the two-column banner */}
-        <div className="mt-14 border-t border-white/10 pt-10">
+        {/* <div className="mt-14 border-t border-white/10 pt-10">
           <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/55">
             Start a track
           </span>
@@ -120,7 +120,7 @@ export function HomeHero() {
               </Link>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

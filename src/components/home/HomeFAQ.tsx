@@ -63,7 +63,7 @@ function AssistantPreviewCard() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.05 }
     );
 
     observer.observe(el);
@@ -72,22 +72,6 @@ function AssistantPreviewCard() {
 
   useEffect(() => {
     if (!started) return;
-
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      setRendered([
-        {
-          id: 0,
-          user: EXCHANGES[0].user,
-          botState: "done",
-          botText: EXCHANGES[0].bot,
-        },
-      ]);
-      return;
-    }
 
     let cancelled = false;
     const timers = new Set<number>();
