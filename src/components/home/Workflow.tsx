@@ -331,26 +331,22 @@ export function Workflow() {
     const ro = new ResizeObserver(() => measureDesktopTopology());
     ro.observe(canvas);
     window.addEventListener("resize", measureDesktopTopology);
+    let cancelled = false;
+    void document.fonts?.ready?.then(() => {
+      if (!cancelled) measureDesktopTopology();
+    });
 
     return () => {
+      cancelled = true;
       ro.disconnect();
       window.removeEventListener("resize", measureDesktopTopology);
     };
-  }, [measureDesktopTopology]);
+  }, [measureDesktopTopology, inView]);
 
   const runSimulation = useCallback(() => {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
-    }
-
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      setPhase(TOTAL_PHASES);
-      return;
     }
 
     const cycleMs = DURATION_MS + HOLD_MS;
@@ -369,6 +365,10 @@ export function Workflow() {
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -377,7 +377,7 @@ export function Workflow() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.05 },
     );
 
     observer.observe(el);

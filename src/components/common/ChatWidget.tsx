@@ -417,18 +417,6 @@ export function ChatWidget() {
         .ai-ring-sweep {
           animation: aiRingSweep 4.5s linear infinite;
         }
-        @media (prefers-reduced-motion: reduce) {
-          .ai-orbit-a,
-          .ai-orbit-b,
-          .ai-orbit-c,
-          .ai-core-breathe,
-          .ai-ring-sweep {
-            animation: none;
-          }
-          .ai-orbit-particle {
-            display: none;
-          }
-        }
       `}</style>
       <button
         type="button"

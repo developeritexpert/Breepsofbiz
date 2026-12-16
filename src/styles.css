@@ -790,3 +790,11 @@
 .dl-sweep {
   animation: dlSweep 1.15s ease-in-out infinite;
 }
+
+/* Custom cursor (desktop fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}

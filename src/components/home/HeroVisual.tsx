@@ -77,7 +77,7 @@ export function HeroVisual() {
       aria-label="Breep Sofbiz Animated Studio Core"
     >
       {/* Header Telemetry Bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+      <div className="flex flex-col items-start gap-2 border-b border-white/10 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
         <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
           <span className="relative flex size-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5BC9DF] opacity-70" />
