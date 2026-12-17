@@ -20,20 +20,20 @@ function TeamPortraitCard({
       className="group relative flex w-[275px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-soft sm:w-[320px] lg:w-[340px]"
     >
       {/* Portrait Container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F4F7]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#fff]">
         <img
           data-team-img={!duplicate ? true : undefined}
           src={member.image}
           alt={duplicate ? "" : `${member.name}, ${member.role}`}
           loading="eager"
           decoding="async"
-          className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
 
         {/* Subtle bottom contrast scrim for portrait caption readability */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0D141A]/85 via-[#0D141A]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[#fff]"
         />
 
         {/* Department tag on top-left */}
@@ -53,7 +53,7 @@ function TeamPortraitCard({
           <span className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cyan">
             {member.role}
           </span>
-          <h4 className="mt-1 text-xl font-bold leading-snug !text-white sm:text-2xl">
+          <h4 className="mt-1 text-xl font-bold leading-snug !text-black sm:text-2xl">
             {member.name}
           </h4>
         </div>
