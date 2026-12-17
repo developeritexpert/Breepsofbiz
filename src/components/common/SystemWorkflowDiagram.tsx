@@ -832,73 +832,6 @@ export function SystemWorkflowDiagram({
                 fill="none"
                 aria-hidden="true"
               >
-                {/* Dotted digital integration bus across the center band on desktop */}
-                {diagram.busLine && (
-                  <g>
-                    <path
-                      id={`${config.idPrefix}-bus-path`}
-                      d={`M ${diagram.busLine.x1} ${diagram.busLine.y} L ${diagram.busLine.x2} ${diagram.busLine.y}`}
-                      stroke="rgba(148, 163, 184, 0.24)"
-                      strokeWidth="1.25"
-                      strokeDasharray="2 6"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d={`M ${diagram.busLine.x1} ${diagram.busLine.y} L ${diagram.busLine.x2} ${diagram.busLine.y}`}
-                      stroke="var(--color-light-cyan)"
-                      strokeOpacity="0.45"
-                      strokeWidth="1.5"
-                      strokeDasharray="2 8"
-                      strokeLinecap="round"
-                    >
-                      <animate
-                        attributeName="stroke-dashoffset"
-                        from="0"
-                        to="-20"
-                        dur="0.85s"
-                        repeatCount="indefinite"
-                      />
-                    </path>
-                    {/* Jumping ring + connected dot hopping across the integration bus */}
-                    <g>
-                      <circle r="4.5" fill="#080E14" stroke="var(--color-light-cyan)" strokeWidth="1.4">
-                        <animate
-                          attributeName="r"
-                          values="3.5;5.6;3.5;5.6;3.5;5.6;3.5"
-                          keyTimes="0;0.16;0.33;0.5;0.66;0.83;1"
-                          dur="2.8s"
-                          repeatCount="indefinite"
-                        />
-                      </circle>
-                      <circle r="1.8" fill="#ffffff" />
-                      <animateMotion
-                        dur="2.8s"
-                        repeatCount="indefinite"
-                        calcMode="spline"
-                        keyPoints="0;0.33;0.66;1"
-                        keyTimes="0;0.33;0.66;1"
-                        keySplines="0.65 0.05 0.25 1; 0.65 0.05 0.25 1; 0.65 0.05 0.25 1"
-                      >
-                        <mpath href={`#${config.idPrefix}-bus-path`} />
-                      </animateMotion>
-                    </g>
-                    <g>
-                      <circle r="2" fill="var(--color-light-cyan)" opacity="0.85" />
-                      <animateMotion
-                        dur="2.8s"
-                        begin="0.08s"
-                        repeatCount="indefinite"
-                        calcMode="spline"
-                        keyPoints="0;0.33;0.66;1"
-                        keyTimes="0;0.33;0.66;1"
-                        keySplines="0.65 0.05 0.25 1; 0.65 0.05 0.25 1; 0.65 0.05 0.25 1"
-                      >
-                        <mpath href={`#${config.idPrefix}-bus-path`} />
-                      </animateMotion>
-                    </g>
-                  </g>
-                )}
-
                 {diagram.paths.map((p) => {
                   const isLit = phase >= p.activeFromPhase;
                   const strokeHex =
@@ -1074,64 +1007,6 @@ export function SystemWorkflowDiagram({
                     </g>
                   );
                 })}
-
-                {/* Secondary Junction Nodes centered on path intersections */}
-                {diagram.junctions.map((j, idx) => {
-                  const lit = phase >= j.activeFromPhase;
-                  const hex =
-                    j.tone === "orange" ? "var(--color-accent-orange)" : "var(--color-light-cyan)";
-                  return (
-                    <g key={j.id} transform={`translate(${j.x}, ${j.y})`}>
-                      {lit && (
-                        <circle r="11" fill="none" stroke={hex} strokeWidth="1.35">
-                          <animate
-                            attributeName="r"
-                            values="9;20"
-                            dur="1.75s"
-                            begin={`${idx * 0.3}s`}
-                            repeatCount="indefinite"
-                          />
-                          <animate
-                            attributeName="opacity"
-                            values="0.8;0"
-                            dur="1.75s"
-                            begin={`${idx * 0.3}s`}
-                            repeatCount="indefinite"
-                          />
-                        </circle>
-                      )}
-                      <circle
-                        r="11"
-                        fill="#080E14"
-                        stroke={lit ? hex : "rgba(148, 163, 184, 0.3)"}
-                        strokeWidth="1.6"
-                      />
-                      <circle r="4.3" fill={lit ? hex : "rgba(148, 163, 184, 0.4)"}>
-                        {lit && (
-                          <animate
-                            attributeName="r"
-                            values="3.8;5.2;3.8"
-                            dur="1.75s"
-                            begin={`${idx * 0.3}s`}
-                            repeatCount="indefinite"
-                          />
-                        )}
-                      </circle>
-                      {j.label && (
-                        <text
-                          y="23"
-                          textAnchor="middle"
-                          fill={lit ? "rgba(226, 232, 240, 0.78)" : "rgba(148, 163, 184, 0.4)"}
-                          fontSize="9.5"
-                          fontWeight="600"
-                          letterSpacing="1.4"
-                        >
-                          {j.label}
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
               </svg>
             )}
 
@@ -1147,7 +1022,7 @@ export function SystemWorkflowDiagram({
                       ref={(el) => {
                         inputRefs.current[idx] = el;
                       }}
-                      className={`${boxRadius} border border-primary/35 bg-[#0E1720]/95 p-3.5 backdrop-blur-sm`}
+                      className={`${boxRadius} border border-primary/35 bg-[#0E1720] p-3.5`}
                     >
                       <div className="flex items-center gap-2.5">
                         <span className="size-2 shrink-0 rounded-full bg-cyan" />
@@ -1203,7 +1078,7 @@ export function SystemWorkflowDiagram({
                       }}
                       role="button"
                       tabIndex={0}
-                      className={`cursor-pointer ${boxRadius} border bg-[#0E1720]/95 p-4 transition-colors duration-300 backdrop-blur-sm ${placementClass} ${
+                      className={`cursor-pointer ${boxRadius} border bg-[#0E1720] p-4 transition-colors duration-300 ${placementClass} ${
                         isFocused
                           ? isOrange
                             ? "border-[var(--color-accent-orange)] bg-[#121D28]"
@@ -1212,7 +1087,7 @@ export function SystemWorkflowDiagram({
                             ? isOrange
                               ? "border-[var(--color-accent-orange)]/45"
                               : "border-primary/45"
-                            : "border-white/12 opacity-75"
+                            : "border-white/15"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -1286,7 +1161,7 @@ export function SystemWorkflowDiagram({
                 className={`flex flex-col items-center ${boxRadius} border p-5 text-center transition-colors duration-500 ${
                   phase >= 5
                     ? "border-[var(--color-accent-orange)] bg-[#141A20]"
-                    : "border-white/20 bg-[#0E1720]/95"
+                    : "border-white/20 bg-[#0E1720]"
                 }`}
               >
                 <span

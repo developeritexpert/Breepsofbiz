@@ -122,7 +122,7 @@ export function ProjectsShowcase({
                   </div>
 
                   {/* Primary CTAs */}
-                  <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7">
+                  <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
                     <button
                       type="button"
                       onClick={() => onInspectWorkflow(project.id)}
@@ -131,6 +131,17 @@ export function ProjectsShowcase({
                       <Workflow className="size-3.5 text-[#5BC9DF]" />
                       Explore Project Workflow
                     </button>
+                    {blueprint.liveUrl && (
+                      <a
+                        href={blueprint.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-xs font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto sm:py-2.5"
+                      >
+                        Visit Live Site
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>

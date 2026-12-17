@@ -188,4 +188,19 @@ export const PROJECT_BLUEPRINTS: Record<Project["id"], ProjectBlueprint> = {
     ],
     outcome: "Strong launch awareness and measurable table/order conversions.",
   },
+  localio: {
+    id: "localio",
+    objective: "Deliver a clean, responsive web experience accessible at localio.com/en-us.",
+    previewDomain: "localio.com/en-us",
+    liveUrl: "https://localio.com/en-us",
+    highlights: ["Localized /en-us routing", "Responsive web architecture"],
+    architectureLayers: ["Frontend UI", "Localized Routing", "Production Hosting"],
+    steps: [
+      { step: "01", title: "Structure & Routing", detail: "Organize localized routes and page hierarchy.", artifact: "Route map" },
+      { step: "02", title: "Interface Design", detail: "Build clean, accessible layouts across viewports.", artifact: "UI system" },
+      { step: "03", title: "Web Engineering", detail: "Implement responsive components and navigation.", artifact: "Web app" },
+      { step: "04", title: "Live Deployment", detail: "Publish and serve the /en-us experience.", artifact: "Live site" },
+    ],
+    outcome: "Live, accessible web platform at localio.com/en-us.",
+  },
 };
