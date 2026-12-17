@@ -1,0 +1,147 @@
+/* Scoped styles for the dedicated Breep Sofbiz Contact page */
+
+.contact-page {
+  --cp-blue: var(--color-primary-blue, #389ec2);
+  --cp-cyan: var(--color-light-cyan, #5bc9df);
+  --cp-orange: var(--color-accent-orange, #f79c23);
+  --cp-navy: var(--color-dark-navy, #0d141a);
+  --cp-ink: var(--color-charcoal, #1d1e20);
+  --cp-muted: var(--color-slate-gray, #56585e);
+  --cp-border: var(--color-light-gray, #dde3e9);
+  background-color: #ffffff;
+  color: var(--cp-ink);
+}
+
+.contact-page-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(52% 65% at 88% 12%, color-mix(in oklab, var(--cp-cyan) 12%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 8% 85%, color-mix(in oklab, var(--cp-orange) 8%, transparent), transparent 72%),
+    linear-gradient(180deg, #f8fbfd 0%, #ffffff 100%);
+}
+
+.contact-page-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(13, 20, 26, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 20, 26, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.contact-page-card {
+  border: 1px solid var(--cp-border);
+  background: #ffffff;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.contact-page-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--cp-blue) 45%, var(--cp-border));
+  box-shadow: 0 14px 36px -16px rgba(13, 20, 26, 0.14);
+}
+
+.contact-page-number {
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--cp-blue), var(--cp-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.contact-page-form-shell {
+  border: 1px solid var(--cp-border);
+  background: #ffffff;
+  box-shadow: 0 24px 60px -28px rgba(13, 20, 26, 0.14);
+}
+
+.contact-page-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cp-border);
+  background-color: #f8fafc;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--cp-navy);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.contact-page-field::placeholder {
+  color: #848994;
+}
+
+.contact-page-field:focus {
+  outline: none;
+  border-color: var(--cp-blue);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--cp-blue) 16%, transparent);
+}
+
+.contact-page-field[aria-invalid="true"] {
+  border-color: #dc2626;
+  background-color: #fffafa;
+}
+
+.contact-page-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--cp-navy);
+  color: #ffffff;
+  padding: 0.875rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.contact-page-submit:hover {
+  background: var(--cp-blue);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--cp-blue) 60%, transparent);
+}
+
+.contact-page-submit:focus-visible {
+  outline: 2px solid var(--cp-blue);
+  outline-offset: 3px;
+}
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-page-fade-up {
+  animation: contactFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page-fade-up {
+    animation: none;
+  }
+  .contact-page-card,
+  .contact-page-submit {
+    transition: none;
+  }
+  .contact-page-card:hover,
+  .contact-page-submit:hover {
+    transform: none;
+  }
+}
