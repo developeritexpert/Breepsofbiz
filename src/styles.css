@@ -362,6 +362,7 @@
   }
 }
 
+<<<<<<< HEAD
 /* Override Tailwind text-base utility on paragraphs at mobile widths (<= 575px) */
 @media (max-width: 575px) {
   p:not(.text-xs):not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not([class*="text-["]) {
@@ -423,6 +424,8 @@
 }
 }
 
+=======
+>>>>>>> 62c2f6aeb2400ded732145df8d2d493173b8c8c0
 /* ==========================================================================
    2. Normal / Component Styles (desktop defaults & animations)
    ========================================================================== */
