@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, Mail, MapPin, Phone, Linkedin, Instagram, Facebook } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { services } from "@/data/services";
 import { courses } from "@/data/courses";
@@ -16,8 +16,13 @@ export function Footer() {
         }}
       />
 
+<<<<<<< HEAD
       <div className="container-x relative z-10 pb-8 pt-16 lg:pt-20">
         <div className="grid grid-cols-1 gap-10 md:max-[991px]:grid-cols-2   lg:grid-cols-2 xl:grid-cols-[1.45fr_0.85fr_1.15fr_1.1fr_1.35fr] xl:gap-8">
+=======
+      <div className="container-x relative z-10 pb-14 lg:pb-8 pt-16 lg:pt-20">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.45fr_0.85fr_1.15fr_1.1fr_1.35fr] xl:gap-8">
+>>>>>>> a1da6f9fcc6596b3678e3ce304231439709f6051
           <div className="md:col-span-2 lg:col-span-3 xl:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs text-base leading-relaxed text-white/65">
@@ -25,15 +30,29 @@ export function Footer() {
             </p>
             <div className="mt-6 flex items-center gap-2.5">
               {[
-                { Icon: Facebook, label: "Facebook" },
-                { Icon: Instagram, label: "Instagram" },
-                { Icon: Linkedin, label: "LinkedIn" },
-              ].map(({ Icon, label }) => (
+                {
+                  Icon: FacebookSolidIcon,
+                  label: "Facebook",
+                  href: "https://www.facebook.com/profile.php?id=61572011944078",
+                },
+                {
+                  Icon: InstagramSolidIcon,
+                  label: "Instagram",
+                  href: "https://www.instagram.com/breepsofbiz/",
+                },
+                {
+                  Icon: LinkedinSolidIcon,
+                  label: "LinkedIn",
+                  href: "https://www.linkedin.com/company/breep-sofbiz-private-limited",
+                },
+              ].map(({ Icon, label, href }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={`${label} profile`}
-                  className="grid size-9 place-items-center rounded-full border border-white/15 text-white/75 hover:border-[var(--color-accent-yellow)] hover:bg-[var(--color-accent-yellow)] hover:text-[#0D141A]"
+                  className="grid size-9 place-items-center rounded-full border border-white/15 text-[#dde3e9] transition-colors hover:border-[var(--color-accent-yellow)] hover:bg-[var(--color-accent-yellow)] hover:text-[#0D141A]"
                 >
                   <Icon className="size-4" />
                 </a>
@@ -105,15 +124,28 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-white/10 pt-6 text-white/55 sm:flex-row">
-          <p className="text-center text-sm sm:text-left sm:text-base">© {new Date().getFullYear()} Breep Sofbiz Private Limited. All rights reserved.</p>
-          <button
+          <div className="flex flex-wrap items-center justify-between w-full gap-x-5 gap-y-2 text-center text-sm sm:justify-between sm:text-left sm:text-base">
+            <p className="text-sm">© {new Date().getFullYear()} Breep Sofbiz Private Limited. All rights reserved.</p>
+            <div className="flex items-center gap-3 text-sm">
+              <a href="#" className="transition-colors hover:text-white">
+                Privacy Policy
+              </a>
+              <span aria-hidden="true" className="text-white/25">
+                •
+              </span>
+              <a href="#" className="transition-colors hover:text-white">
+                Terms & Conditions
+              </a>
+            </div>
+          </div>
+          {/* <button
             type="button"
             onClick={() => window.scrollTo({ top: 0 })}
             aria-label="Back to top"
             className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--color-accent-yellow)] text-[#0D141A] hover:brightness-110"
           >
             <ArrowUp className="size-4" />
-          </button>
+          </button> */}
         </div>
       </div>
     </footer>
@@ -128,5 +160,29 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
         {children}
       </div>
     </div>
+  );
+}
+
+function FacebookSolidIcon({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M240 363.3L240 576L356 576L356 363.3L442.5 363.3L460.5 265.5L356 265.5L356 230.9C356 179.2 376.3 159.4 428.7 159.4C445 159.4 458.1 159.8 465.7 160.6L465.7 71.9C451.4 68 416.4 64 396.2 64C289.3 64 240 114.5 240 223.4L240 265.5L174 265.5L174 363.3L240 363.3z" />
+    </svg>
+  );
+}
+
+function InstagramSolidIcon({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg>
+  );
+}
+
+function LinkedinSolidIcon({ className }: { className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+    </svg>
   );
 }
