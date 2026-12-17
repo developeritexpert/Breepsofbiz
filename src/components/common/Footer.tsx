@@ -16,8 +16,8 @@ export function Footer() {
         }}
       />
 
-      <div className="container-x relative z-10 pb-14 lg:pb-8 pt-16 lg:pt-20">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.45fr_0.85fr_1.15fr_1.1fr_1.35fr] xl:gap-8">
+      <div className="container-x relative z-10 pb-8 pt-16 lg:pt-20">
+        <div className="grid grid-cols-1 gap-10 md:max-[991px]:grid-cols-2   lg:grid-cols-2 xl:grid-cols-[1.45fr_0.85fr_1.15fr_1.1fr_1.35fr] xl:gap-8">
           <div className="md:col-span-2 lg:col-span-3 xl:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs text-base leading-relaxed text-white/65">

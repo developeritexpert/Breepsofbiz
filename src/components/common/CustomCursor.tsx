@@ -302,7 +302,7 @@ export function CustomCursor() {
               particleRefs.current[idx] = el;
             }}
             data-cursor-trail="circle"
-            className="fixed left-0 top-0 size-8 rounded-full will-change-transform"
+            className="custom-cursor-trail fixed left-0 top-0 rounded-full will-change-transform"
             style={{
               opacity: 0,
               border: isAmber
@@ -320,10 +320,8 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         data-testid="custom-cursor-ring"
-        className="fixed left-0 top-0 transition-opacity duration-200 will-change-transform"
+        className="custom-cursor-ring fixed left-0 top-0 transition-opacity duration-200 will-change-transform"
         style={{
-          width: 32,
-          height: 32,
           opacity: visible ? 1 : 0,
         }}
       >
@@ -352,7 +350,7 @@ export function CustomCursor() {
         style={{ opacity: visible ? 1 : 0 }}
       >
         <span
-          className="block rounded-full border border-[#07101c]/45 transition-all duration-150"
+          className="custom-cursor-dot-inner block rounded-full border border-[#07101c]/45 transition-all duration-150"
           style={{
             width: pressed ? 8 : interactive ? 8 : textMode ? 3 : 6,
             height: pressed ? 8 : interactive ? 8 : textMode ? 16 : 6,

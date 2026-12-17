@@ -26,7 +26,7 @@ const studioPillars = [
 export function AboutPreview() {
   return (
     <section id="about" className="container-x bg-white">
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+      <div className="grid items-center gap-12 min-[992px]:grid-cols-[1fr_1.05fr]">
         <div>
           <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             <span className="h-px w-8 bg-current" /> Who we are

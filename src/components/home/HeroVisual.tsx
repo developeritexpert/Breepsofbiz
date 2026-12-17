@@ -73,11 +73,11 @@ export function HeroVisual() {
 
   return (
     <div
-      className="relative mx-auto w-full min-w-0 max-w-[500px] overflow-hidden rounded-2xl border border-white/12 bg-[#0b131e]/95 p-4 text-white shadow-[0_24px_70px_-24px_rgba(2,8,20,0.9)] backdrop-blur-md sm:p-5 xl:ml-auto xl:mr-0"
+      className="home-hero-visual relative mx-auto w-full min-w-0 max-w-[500px] overflow-hidden rounded-2xl border border-white/12 bg-[#0b131e]/95 p-4 text-white shadow-[0_24px_70px_-24px_rgba(2,8,20,0.9)] backdrop-blur-md sm:p-5 xl:ml-auto xl:mr-0"
       aria-label="Breep Sofbiz Animated Studio Core"
     >
       {/* Header Telemetry Bar */}
-      <div className="flex flex-col items-start gap-2 border-b border-white/10 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="hv-header flex flex-col items-start gap-2 border-b border-white/10 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
         <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90">
           <span className="relative flex size-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5BC9DF] opacity-70" />
@@ -93,7 +93,7 @@ export function HeroVisual() {
       </div>
 
       {/* Animated Orbital Stage */}
-      <div className="relative mt-3 h-[265px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070d16] sm:h-[295px]">
+      <div className="hv-stage relative mt-3 h-[265px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070d16] sm:h-[295px]">
         {/* Ambient Radial Glow */}
         <div
           aria-hidden="true"
@@ -114,7 +114,7 @@ export function HeroVisual() {
         {/* Rotating Multi-Ring Orbital SVG */}
         <svg
           viewBox="0 0 360 360"
-          className="pointer-events-none absolute inset-0 m-auto size-full max-h-[290px] max-w-[290px]"
+          className="hv-orbit-svg pointer-events-none absolute inset-0 m-auto size-full max-h-[290px] max-w-[290px]"
           fill="none"
           aria-hidden="true"
         >
@@ -211,7 +211,7 @@ export function HeroVisual() {
         {/* Center Glowing Node */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div
-            className="relative flex size-20 flex-col items-center justify-center rounded-2xl border bg-[#0d1726]/95 shadow-[0_0_40px_-8px_rgba(91,201,223,0.55)] transition-colors duration-500 sm:size-24"
+            className="hv-center-node relative flex size-20 flex-col items-center justify-center rounded-2xl border bg-[#0d1726]/95 shadow-[0_0_40px_-8px_rgba(91,201,223,0.55)] transition-colors duration-500 sm:size-24"
             style={{ borderColor: `${active.accent}80` }}
           >
             <ActiveIcon
@@ -252,7 +252,7 @@ export function HeroVisual() {
       </div>
 
       {/* Bottom Live Signal & Active Track Readout */}
-      <div className="mt-3 rounded-xl border border-white/10 bg-[#070d16] p-3.5">
+      <div className="hv-readout mt-3 rounded-xl border border-white/10 bg-[#070d16] p-3.5">
         <div className="flex items-center justify-between gap-2">
           <span
             className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]"

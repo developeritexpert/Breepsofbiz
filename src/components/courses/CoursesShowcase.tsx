@@ -586,7 +586,7 @@ export function CoursesShowcase() {
                     </div>
 
                     {/* Title & Tagline */}
-                    <h3 className="mt-5 text-xl font-bold leading-snug text-navy transition-colors group-hover:text-primary sm:text-2xl">
+                    <h3 className="mt-5 text-[20px] font-bold leading-snug text-navy transition-colors group-hover:text-primary min-[576px]:text-2xl">
                       {course.title}
                     </h3>
                     <p className="mt-2.5 leading-relaxed text-muted-foreground">

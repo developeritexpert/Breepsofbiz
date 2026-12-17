@@ -3,6 +3,7 @@ import { courses } from "@/data/courses";
 import { PageHero } from "@/components/common/PageHero";
 import { FinalCTA } from "@/components/common/FinalCTA";
 import { CurriculumWorkflow } from "@/components/courses/CurriculumWorkflow";
+import { CourseCertificate } from "@/components/courses/CourseCertificate";
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: ({ params }) => {
@@ -44,6 +45,7 @@ function CoursePage() {
         </div>
         <CurriculumWorkflow modules={c.modules} />
       </section>
+      <CourseCertificate course={c} />
       <FinalCTA title={`Interested in ${c.title}?`} text="Send us an enquiry and we'll share current batch details." />
     </div>
   );

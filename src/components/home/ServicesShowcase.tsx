@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
 import { services } from "@/data/services";
 import { CtaLink } from "@/components/common/Button";
@@ -33,17 +34,17 @@ export function ServicesShowcase() {
           </div>
         </div>
 
-        {/* Sticky stacked cards on desktop (min-width: 992px), clean vertical stack on mobile/tablet */}
-        <div className="mt-10 flex flex-col gap-5 md:mt-12 min-[992px]:gap-8">
+        {/* Sticky stacked cards from 576px upward; simple vertical stack on mobile (<= 575px) */}
+        <div className="sticky-cards-stack mt-10 flex flex-col gap-5 md:mt-12 min-[992px]:gap-8">
           {services.map((s, i) => (
             <article
               key={s.id}
               id={s.id}
-              style={{ top: `${96 + i * 48}px`, zIndex: i + 1 }}
-              className="scroll-mt-28 rounded-2xl border border-border bg-white shadow-soft min-[992px]:sticky"
+              style={{ "--sticky-index": i, zIndex: i + 1 } as CSSProperties}
+              className="sticky-card scroll-mt-28 rounded-2xl border border-border bg-white shadow-soft"
             >
-              {/* Compact top strip (visible across stacked edges on desktop) */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5 sm:px-7">
+              {/* Compact top strip (visible across stacked edges above mobile) */}
+              <div className="sticky-card-strip flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5 sm:px-7">
                 <div className="flex items-center gap-3">
                   <span
                     className={cn(
@@ -54,7 +55,7 @@ export function ServicesShowcase() {
                   <span className="font-mono text-xs font-semibold text-primary tabular-nums">
                     {s.num}
                   </span>
-                  <span className="text-sm font-bold text-navy sm:text-base">{s.title}</span>
+                  <span className="sticky-card-strip-title text-sm font-bold text-navy sm:text-base">{s.title}</span>
                 </div>
                 <span className="hidden font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground sm:inline">
                   {s.num} / 04 · Discipline
@@ -62,13 +63,13 @@ export function ServicesShowcase() {
               </div>
 
               {/* Card body */}
-              <div className="grid items-center gap-6 p-5 sm:p-7 md:gap-8 md:p-9 min-[992px]:grid-cols-[1.1fr_0.9fr]">
+              <div className="sticky-card-body grid items-center gap-6 p-5 sm:p-7 md:gap-8 md:p-9 min-[992px]:grid-cols-[1.1fr_0.9fr]">
                 <div>
                   <div className="inline-flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-white text-primary">
+                    <span className="sticky-card-icon grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-white text-primary">
                       <s.icon className="size-5" />
                     </span>
-                    <span className="text-sm font-medium text-muted-foreground">{s.short}</span>
+                    <span className="sticky-card-short text-sm font-medium text-muted-foreground">{s.short}</span>
                   </div>
 
                   <h3 className="mt-4 font-semibold text-navy">{s.title}</h3>
@@ -76,18 +77,18 @@ export function ServicesShowcase() {
                     {s.description}
                   </p>
 
-                  <div className="mt-6 md:mt-8">
+                  <div className="sticky-card-cta mt-8 md:mt-12">
                     <CtaLink to="/services" hash={s.id} className="w-full justify-between sm:w-auto">
                       Explore {s.title}
                     </CtaLink>
                   </div>
                 </div>
 
-                <ul className="grid gap-2.5 sm:grid-cols-2 min-[992px]:grid-cols-1">
+                <ul className="sticky-card-list grid gap-2.5 sm:grid-cols-2 min-[992px]:grid-cols-1">
                   {s.features.map((f) => (
                     <li
                       key={f}
-                      className="flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-navy sm:text-base"
+                      className="sticky-card-item flex items-center gap-3 rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-navy sm:text-base"
                     >
                       <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
                         <Check className="size-3.5" />

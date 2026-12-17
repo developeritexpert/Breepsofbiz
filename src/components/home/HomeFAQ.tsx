@@ -316,7 +316,7 @@ export function HomeFAQ({
             <FAQ items={items} />
           </div>
         ) : (
-          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr]">
+          <div className="mt-10 grid items-start gap-8 min-[992px]:grid-cols-[1.35fr_0.85fr]">
             <FAQ items={items} />
             <AssistantPreviewCard />
           </div>
