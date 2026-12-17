@@ -131,7 +131,7 @@ export function ServicesArchitecture() {
                     <span className="block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary tabular-nums">
                       {service.num} · Discipline
                     </span>
-                    <h3 className="mt-1 text-lg font-bold leading-snug text-navy sm:text-xl">
+                    <h3 className="mt-1 text-[20px] font-bold leading-snug text-navy">
                       {service.title}
                     </h3>
                   </div>

@@ -142,14 +142,14 @@ export function DigitalLoader({ oncePerSession = true }: DigitalLoaderProps) {
 
       {/* Centered Digital Brand Stage */}
       <div
-        className="relative z-10 flex w-full max-w-[300px] flex-col items-center px-6 transition-all duration-400 sm:max-w-[340px]"
+        className="relative z-10 flex w-full max-w-[240px] flex-col items-center px-6 transition-all duration-400 sm:max-w-[270px] min-[992px]:max-w-[340px]"
         style={{
           opacity: isLifting ? 0 : 1,
           transform: isLifting ? "translate3d(0, -18px, 0) scale(0.98)" : "translate3d(0, 0, 0)",
         }}
       >
         {/* Digital Corner Framing + Brand Logo */}
-        <div className="dl-logo-in relative flex items-center justify-center px-7 py-5">
+        <div className="dl-logo-in relative flex items-center justify-center px-5 py-3.5 min-[992px]:px-7 min-[992px]:py-5">
           <span className="pointer-events-none absolute left-0 top-0 size-3 border-l-2 border-t-2 border-[#5BC9DF]/80" />
           <span className="pointer-events-none absolute right-0 top-0 size-3 border-r-2 border-t-2 border-[#5BC9DF]/80" />
           <span className="pointer-events-none absolute bottom-0 left-0 size-3 border-b-2 border-l-2 border-[#F79C23]/80" />
@@ -160,7 +160,7 @@ export function DigitalLoader({ oncePerSession = true }: DigitalLoaderProps) {
             alt="Breep Sofbiz"
             loading="eager"
             decoding="sync"
-            className="relative z-10 h-12 w-auto object-contain sm:h-14"
+            className="relative z-10 h-9 w-auto object-contain sm:h-10 min-[992px]:h-14"
           />
         </div>
 

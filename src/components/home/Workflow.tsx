@@ -9,9 +9,9 @@ const steps = [
 ] as const;
 
 const INPUT_NODES = [
-  { id: "in-1", label: "Client Brief", topPct: 24 },
-  { id: "in-2", label: "User Goals", topPct: 50 },
-  { id: "in-3", label: "Tech Scope", topPct: 76 },
+  { id: "in-1", label: "Client Brief" },
+  { id: "in-2", label: "User Goals" },
+  { id: "in-3", label: "Tech Scope" },
 ] as const;
 
 const SUB_PROCESSES: Record<string, [string, string]> = {
@@ -21,11 +21,11 @@ const SUB_PROCESSES: Record<string, [string, string]> = {
   "04": ["Edge Deploy", "Telemetry"],
 };
 
-const MODULE_POSITIONS = [
-  { left: "16%", top: "4%" },   // 01 Discover
-  { left: "33%", top: "56%" },  // 02 Plan & Design
-  { left: "53%", top: "4%" },   // 03 Develop
-  { left: "68%", top: "56%" },  // 04 Launch & Grow
+const MODULE_GRID_CLASSES = [
+  "col-start-1 col-span-4 row-start-1", // 01 Discover
+  "col-start-4 col-span-4 row-start-2", // 02 Plan & Design
+  "col-start-6 col-span-4 row-start-1", // 03 Develop
+  "col-start-9 col-span-4 row-start-2", // 04 Launch & Grow
 ] as const;
 
 type Pt = [number, number];
@@ -465,8 +465,11 @@ export function Workflow() {
             </div>
           </div>
 
-          {/* DESKTOP ARCHITECTURE CANVAS (min-width: 1100px so 4 asymmetric modules never overlap on tablet/small desktop) */}
-          <div ref={desktopCanvasRef} className="relative z-10 mt-6 hidden h-[520px] w-full min-[1100px]:block">
+          {/* DESKTOP ARCHITECTURE CANVAS (grid-based above 1100px so modules never overlap at <= 1599px or any desktop width) */}
+          <div
+            ref={desktopCanvasRef}
+            className="relative z-10 mt-6 hidden w-full pt-9 pb-2 min-[1100px]:grid min-[1100px]:grid-cols-[auto_minmax(0,1fr)_minmax(128px,142px)] min-[1100px]:items-center min-[1100px]:gap-x-5 min-[1400px]:gap-x-7"
+          >
             {/* Layer Labels */}
             <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between px-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
               <span>01 · Input Layer</span>
@@ -571,7 +574,7 @@ export function Workflow() {
                       />
                       <text
                         x={relay.x}
-                        y={relay.y + 30}
+                        y={relay.y + 27}
                         textAnchor="middle"
                         fill={active ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.3)"}
                         fontSize="9.5"
@@ -587,62 +590,63 @@ export function Workflow() {
             )}
 
             {/* A. Input Layer Nodes */}
-            {INPUT_NODES.map((inp, idx) => {
-              const active = phase >= idx * 0.08;
-              return (
-                <div
-                  key={inp.id}
-                  ref={(el) => {
-                    inputRefs.current[idx] = el;
-                  }}
-                  style={{ top: `${inp.topPct}%`, left: "0.5%" }}
-                  className={cn(
-                    "absolute -translate-y-1/2 rounded-xl border px-3 py-2 font-mono text-[11px] backdrop-blur-md transition-all duration-500",
-                    active
-                      ? "border-[var(--color-light-cyan)]/40 bg-white/[0.06] text-white/90"
-                      : "border-white/10 bg-white/[0.02] text-white/40",
-                  )}
-                >
-                  <span className="mr-1.5 inline-block size-1.5 rounded-full bg-[var(--color-light-cyan)]" />
-                  {inp.label}
-                </div>
-              );
-            })}
+            <div className="relative z-10 flex flex-col justify-between gap-10 self-stretch py-10">
+              {INPUT_NODES.map((inp, idx) => {
+                const active = phase >= idx * 0.08;
+                return (
+                  <div
+                    key={inp.id}
+                    ref={(el) => {
+                      inputRefs.current[idx] = el;
+                    }}
+                    className={cn(
+                      "whitespace-nowrap rounded-xl border px-3 py-2 font-mono text-[11px] backdrop-blur-md transition-all duration-500",
+                      active
+                        ? "border-[var(--color-light-cyan)]/40 bg-white/[0.06] text-white/90"
+                        : "border-white/10 bg-white/[0.02] text-white/40",
+                    )}
+                  >
+                    <span className="mr-1.5 inline-block size-1.5 rounded-full bg-[var(--color-light-cyan)]" />
+                    {inp.label}
+                  </div>
+                );
+              })}
+            </div>
 
-            {/* B. Four Primary Workflow Modules */}
-            {steps.map((s, i) => {
-              const pos = MODULE_POSITIONS[i]!;
-              const activated = phase >= i * 0.85 + 0.3;
-              const isCurrent = Math.floor(phase) === i && !completed;
-              const isHovered = hovered === i;
-              const subs = SUB_PROCESSES[s.num] ?? ["Sub-step A", "Sub-step B"];
+            {/* B. Four Primary Workflow Modules (disjoint 12-col staggered tracks + 72px bus corridor) */}
+            <div className="relative z-10 grid grid-cols-12 items-stretch gap-x-2 gap-y-[72px]">
+              {steps.map((s, i) => {
+                const gridCls = MODULE_GRID_CLASSES[i] ?? "";
+                const activated = phase >= i * 0.85 + 0.3;
+                const isCurrent = Math.floor(phase) === i && !completed;
+                const isHovered = hovered === i;
+                const subs = SUB_PROCESSES[s.num] ?? ["Sub-step A", "Sub-step B"];
 
-              return (
-                <WorkflowModule
-                  key={s.num}
-                  moduleRef={(el) => {
-                    stageRefs.current[i] = el;
-                  }}
-                  step={s}
-                  subProcesses={subs}
-                  activated={activated}
-                  isCurrent={isCurrent}
-                  isHovered={isHovered}
-                  completed={completed}
-                  onEnter={() => setHovered(i)}
-                  onLeave={() => setHovered(null)}
-                  className="absolute w-[230px]"
-                  style={{ left: pos.left, top: pos.top }}
-                />
-              );
-            })}
+                return (
+                  <WorkflowModule
+                    key={s.num}
+                    moduleRef={(el) => {
+                      stageRefs.current[i] = el;
+                    }}
+                    step={s}
+                    subProcesses={subs}
+                    activated={activated}
+                    isCurrent={isCurrent}
+                    isHovered={isHovered}
+                    completed={completed}
+                    onEnter={() => setHovered(i)}
+                    onLeave={() => setHovered(null)}
+                    className={cn("min-w-0", gridCls)}
+                  />
+                );
+              })}
+            </div>
 
             {/* D. Final Output Layer Core */}
             <div
               ref={outputRef}
-              style={{ right: "0.5%", top: "50%" }}
               className={cn(
-                "absolute w-[142px] -translate-y-1/2 rounded-2xl border p-4 text-center backdrop-blur-md transition-all duration-700",
+                "relative z-10 w-full rounded-2xl border p-4 text-center backdrop-blur-md transition-all duration-700",
                 completed
                   ? "border-[var(--color-accent-orange)]/70 bg-white/[0.09] shadow-[0_0_36px_-8px_rgba(247,156,35,0.55)]"
                   : "border-white/15 bg-white/[0.04]",
@@ -765,8 +769,8 @@ export function Workflow() {
           </div>
 
           {/* Bottom Live Stage Inspector */}
-          <div className="relative z-10 mt-6 flex flex-col justify-between gap-3 border-t border-white/10 pt-4 text-xs sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
+          <div className="relative z-10 mt-6 flex flex-col justify-between gap-3 border-t border-white/10 pt-4 text-xs sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono font-bold text-[var(--color-light-cyan)]">
                 STAGE {activeStep.num}
               </span>
@@ -846,7 +850,7 @@ function WorkflowModule({
           />
           {step.num}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-white/55">
+        <span className="text-right font-mono text-[10px] uppercase tracking-wider text-white/55">
           {step.focus}
         </span>
       </div>

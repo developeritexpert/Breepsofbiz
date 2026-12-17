@@ -72,9 +72,9 @@ export function HomeNewsletter({ onSubscribe }: HomeNewsletterProps) {
             }}
           /> */}
 
-          <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div className="relative z-10 grid items-center gap-10 min-[992px]:grid-cols-[1.1fr_0.9fr] min-[992px]:gap-14">
             {/* Left: Editorial headline & value proposition */}
-            <div>
+            <div className="min-w-0">
               {/* <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan">
                 <span className="size-1.5 rounded-full bg-[var(--color-accent-orange)]" />
                 Newsletter
@@ -88,7 +88,7 @@ export function HomeNewsletter({ onSubscribe }: HomeNewsletterProps) {
             </div>
 
             {/* Right: Interactive subscription form */}
-            <div>
+            <div className="min-w-0">
               {submittedEmail ? (
                 <div
                   role="status"
@@ -118,7 +118,7 @@ export function HomeNewsletter({ onSubscribe }: HomeNewsletterProps) {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-3">
                   <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/[0.06] p-2.5 backdrop-blur-md sm:flex-row sm:items-center">
-                    <div className="flex flex-1 items-center gap-3 px-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-3 px-3">
                       <Mail className="size-4 shrink-0 text-white/50" aria-hidden="true" />
                       <input
                         type="email"

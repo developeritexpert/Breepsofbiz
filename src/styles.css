@@ -52,6 +52,28 @@
   --color-cyan: var(--cyan);
 }
 
+@utility text-gradient {
+  background: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background: var(--gradient-brand);
+}
+
+@utility bg-warm-gradient {
+  background: var(--gradient-warm);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
 :root {
   --radius: 1rem;
   --dark: #000;
@@ -102,6 +124,9 @@
   --shadow-glow: 0 18px 40px -14px color-mix(in oklab, var(--color-primary-blue) 55%, transparent);
 }
 
+/* ==========================================================================
+   1. Base Element & Typography Defaults (@layer base)
+   ========================================================================== */
 @layer base {
   * {
     border-color: var(--border);
@@ -193,209 +218,11 @@
   #projects-explorer article:last-child {
     padding-bottom: 0px;
   }
-
-  @media (max-width: 1599px) {
-    h1 {
-      font-size: 68px;
-    }
-
-    h2 {
-      font-size: 44px;
-    }
-
-    h3 {
-      font-size: 36px;
-    }
-
-    h4 {
-      font-size: 28px;
-    }
-
-    h5 {
-      font-size: 20px;
-    }
-
-    h6 {
-      font-size: 18px;
-    }
-
-    p {
-      font-size: 18px;
-    }
-  }
-
-  @media (max-width: 1199px) {
-    h1 {
-      font-size: 58px;
-    }
-
-    h2 {
-      font-size: 38px;
-    }
-
-    h3 {
-      font-size: 32px;
-    }
-
-    h4 {
-      font-size: 26px;
-    }
-
-    h5 {
-      font-size: 19px;
-    }
-
-    h6 {
-      font-size: 17px;
-    }
-  }
-
-  @media (max-width: 991px) {
-    h1 {
-      font-size: 48px;
-    }
-
-    h2 {
-      font-size: 34px;
-    }
-
-    h3 {
-      font-size: 28px;
-    }
-
-    h4 {
-      font-size: 24px;
-    }
-
-    h5 {
-      font-size: 18px;
-    }
-
-    h6 {
-      font-size: 16px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    h1 {
-      font-size: 40px;
-    }
-
-    h2 {
-      font-size: 30px;
-    }
-
-    h3 {
-      font-size: 24px;
-    }
-
-    h4 {
-      font-size: 22px;
-    }
-
-    h5 {
-      font-size: 18px;
-    }
-
-    h6 {
-      font-size: 16px;
-    }
-
-    p {
-      font-size: 16px;
-    }
-  }
-
-  @media (max-width: 575px) {
-    h1 {
-      font-size: 34px;
-    }
-
-    h2 {
-      font-size: 26px;
-    }
-
-    h3 {
-      font-size: 22px;
-    }
-
-    h4 {
-      font-size: 20px;
-    }
-
-    h5 {
-      font-size: 17px;
-    }
-
-    h6 {
-      font-size: 16px;
-    }
-
-    p {
-      font-size: 14px;
-    }
-  }
 }
 
-/* Override Tailwind text-base utility on paragraphs at mobile widths (<= 575px) */
-@media (max-width: 575px) {
-  p:not(.text-xs):not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not([class*="text-["]) {
-    font-size: 14px;
-  }
-
-  button:not(.faq-question):not(.cta):not(.btn-cta) {
-    font-size: 14px;
-    /* width: 100%;
-    justify-content: space-between; */
-  }
-
-  .load-more-btn {
-    width: auto;
-  }
-
-}
-
-/* Consistent 50px vertical padding-block for all sections on mobile (<= 767px) */
-@media (max-width: 767px) {
-  :root {
-    --text-xs: 11px;
-  }
-
-  /* main section:not(#hero):not(#page-hero) {
-    padding-block: 50px;
-  } */
-
-  #hero,
-  #page-hero {
-    padding-bottom: 50px;
-  }
-
-  main section .border-t.pt-14,
-  main section .border-t.pt-12,
-  main section .border-t.pt-10 {
-    padding-top: 32px;
-  }
-
-  footer>.container-x {
-    padding-block: 50px;
-  }
-
-  .rounded-sm,
-  .rounded-md,
-  .rounded-lg,
-  .rounded-xl,
-  .rounded-2xl,
-  .rounded-3xl,
-  .rounded-4xl,
-  .hero-badge,
-  .mobile-r10 {
-    border-radius: 10px;
-  }
-
-  .footer-word {
-    margin: 28px 0 16px;
-  }
-}
+/* ==========================================================================
+   2. Normal / Component Styles (desktop defaults & animations)
+   ========================================================================== */
 
 /* Containers */
 .container,
@@ -412,61 +239,7 @@
   padding-inline: 60px;
 }
 
-@media (max-width: 1599px) {
-
-  .container,
-  .container-x {
-    max-width: 1170px;
-  }
-
-  .container-fluid {
-    padding-inline: 30px;
-  }
-}
-
-@media (max-width: 991px) {
-
-  .container,
-  .container-x {
-    padding-inline: 24px;
-  }
-
-  .container-fluid {
-    padding-inline: 24px;
-  }
-}
-
-@media (max-width: 575px) {
-
-  .container,
-  .container-x,
-  .container-fluid {
-    padding-inline: 16px;
-  }
-}
-
-@utility text-gradient {
-  background: var(--gradient-brand);
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-brand-gradient {
-  background: var(--gradient-brand);
-}
-
-@utility bg-warm-gradient {
-  background: var(--gradient-warm);
-}
-
-@utility shadow-soft {
-  box-shadow: var(--shadow-soft);
-}
-
-@utility shadow-glow {
-  box-shadow: var(--shadow-glow);
-}
-
+/* Buttons & CTAs */
 .cta {
   display: inline-block;
   max-width: 100%;
@@ -487,21 +260,8 @@
   border-color: var(--dark);
 }
 
-@media (max-width: 767px) {
-
-  .cta,
-  .btn-cta {
-    font-size: 12px;
-    padding: 10px 25px;
-    height: auto;
-  }
-}
-
-/* Clean White Editorial Surfaces & Marquee */
-.bg-ai-grid {
-  background-color: var(--color-white);
-}
-
+/* Clean White Editorial Surfaces */
+.bg-ai-grid,
 .bg-ai-grid-dark {
   background-color: var(--color-white);
 }
@@ -528,10 +288,10 @@
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  padding: .35rem .85rem .35rem .55rem;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.55rem;
   border-radius: 999px;
-  font-size: .78rem;
+  font-size: 0.78rem;
   font-weight: 500;
   background: var(--color-white);
   border: 1px solid var(--color-light-gray);
@@ -539,22 +299,19 @@
 }
 
 .hero-badge .dot {
-  width: .45rem;
-  height: .45rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 999px;
   background: var(--color-bright-orange);
 }
 
-.glass {
-  background: var(--color-white);
-  border: 1px solid var(--color-light-gray);
-}
-
+.glass,
 .glass-dark {
   background: var(--color-white);
   border: 1px solid var(--color-light-gray);
 }
 
+/* Marquee & Footer Watermark */
 .marquee {
   display: flex;
   width: 100%;
@@ -580,16 +337,6 @@
   animation-direction: reverse;
 }
 
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-100%, 0, 0);
-  }
-}
-
 .footer-word {
   letter-spacing: -0.06em;
   color: color-mix(in oklab, var(--color-dark-navy) 7%, transparent);
@@ -600,6 +347,17 @@
   line-height: 1;
 }
 
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* Vector Diagram Path & Stroke Animations */
 .flow-path {
   stroke-dasharray: 5 5;
   animation: flow-dash 1.8s linear infinite;
@@ -651,10 +409,12 @@
   }
 }
 
+/* Home Hero Orbital Core Animations */
 @keyframes heroOrbitCw {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -664,6 +424,7 @@
   from {
     transform: rotate(360deg);
   }
+
   to {
     transform: rotate(0deg);
   }
@@ -676,11 +437,13 @@
 }
 
 @keyframes heroCorePulse {
+
   0%,
   100% {
     transform: scale(0.92);
     opacity: 0.7;
   }
+
   50% {
     transform: scale(1.1);
     opacity: 1;
@@ -688,10 +451,12 @@
 }
 
 @keyframes heroFloatY {
+
   0%,
   100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -701,6 +466,7 @@
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(260%);
   }
@@ -746,11 +512,13 @@
   animation: heroScanBar 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Digital Preloader Animations */
 @keyframes dlLogoIn {
   0% {
     opacity: 0;
     transform: translateY(10px) scale(0.92);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -761,9 +529,11 @@
   0% {
     transform: scaleX(0);
   }
+
   55% {
     transform: scaleX(0.72);
   }
+
   100% {
     transform: scaleX(1);
   }
@@ -773,6 +543,7 @@
   0% {
     transform: translateX(-120%);
   }
+
   100% {
     transform: translateX(260%);
   }
@@ -791,10 +562,425 @@
   animation: dlSweep 1.15s ease-in-out infinite;
 }
 
-/* Custom cursor (desktop fine pointer only) */
+/* Custom Desktop Cursor Sizing */
+.custom-cursor-ring,
+.custom-cursor-trail {
+  width: 32px;
+  height: 32px;
+}
+
+/* ==========================================================================
+   3. Responsive & Interaction Media Queries (unique, strict sequential order)
+   ========================================================================== */
+
+/* Desktop fine pointer (custom cursor hiding) */
 @media (hover: hover) and (pointer: fine) {
+
   html.has-custom-cursor,
   html.has-custom-cursor * {
     cursor: none !important;
+  }
+}
+
+/* Sticky service cards: simple vertical stack <= 575px, sticky from 576px+ */
+@media (min-width: 576px) {
+  .sticky-card {
+    position: sticky;
+    top: calc(96px + var(--sticky-index, 0) * 48px);
+  }
+}
+
+/* <= 1599px */
+@media (max-width: 1599px) {
+  @layer base {
+    h1 {
+      font-size: 68px;
+    }
+
+    h2 {
+      font-size: 44px;
+    }
+
+    h3 {
+      font-size: 36px;
+    }
+
+    h4 {
+      font-size: 24px;
+    }
+
+    h5 {
+      font-size: 20px;
+    }
+
+    h6 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .container,
+  .container-x {
+    max-width: 1170px;
+  }
+
+  .container-fluid {
+    padding-inline: 30px;
+  }
+
+  .custom-cursor-ring,
+  .custom-cursor-trail {
+    width: 24px;
+    height: 24px;
+  }
+
+  .custom-cursor-dot-inner {
+    transform: scale(0.84);
+  }
+}
+
+/* 1200px – 1599px */
+@media (min-width: 1200px) and (max-width: 1599px) {
+
+  #courses,
+  #why-choose-us {
+    padding-top: 0;
+  }
+
+}
+
+/* 1200px – 1399px (fit Home Hero cleanly in one laptop screen & compact right visual) */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .home-hero {
+    padding-top: 130px;
+    padding-bottom: 36px;
+  }
+
+  .home-hero-meta {
+    padding-bottom: 10px;
+  }
+
+  .home-hero-grid {
+    margin-top: 22px;
+    gap: 36px;
+  }
+
+  .home-hero h1 {
+    font-size: 56px;
+  }
+
+  .home-hero-copy {
+    margin-top: 16px;
+  }
+
+  .home-hero-actions {
+    margin-top: 24px;
+  }
+
+  .home-hero-visual {
+    max-width: 420px;
+    padding: 14px 16px;
+  }
+
+  .home-hero-visual .hv-header {
+    padding-bottom: 10px;
+  }
+
+  .home-hero-visual .hv-stage {
+    margin-top: 10px;
+    height: 220px;
+  }
+
+  .home-hero-visual .hv-orbit-svg {
+    max-width: 205px;
+    max-height: 205px;
+  }
+
+  .home-hero-visual .hv-center-node {
+    width: 72px;
+    height: 72px;
+  }
+
+  .home-hero-visual .hv-readout {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+}
+
+/* <= 1199px */
+@media (max-width: 1199px) {
+  @layer base {
+    h1 {
+      font-size: 58px;
+    }
+
+    h2 {
+      font-size: 38px;
+    }
+
+    h3 {
+      font-size: 32px;
+    }
+
+    h4 {
+      font-size: 26px;
+    }
+
+    h5 {
+      font-size: 19px;
+    }
+
+    h6 {
+      font-size: 17px;
+    }
+  }
+}
+
+/* 576px – 1199px (compact sticky cards only) */
+@media (min-width: 576px) and (max-width: 1199px) {
+  .sticky-cards-stack {
+    gap: 16px;
+  }
+
+  .sticky-card {
+    top: calc(68px + var(--sticky-index, 0) * 30px);
+  }
+
+  .sticky-card-strip {
+    padding: 8px 18px;
+  }
+
+  .sticky-card-strip-title {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .sticky-card-body {
+    padding: 20px 24px;
+    gap: 14px;
+  }
+
+  .sticky-card-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sticky-card-short {
+    font-size: 13px;
+  }
+
+  .sticky-card h3 {
+    margin-top: 8px;
+    font-size: 21px;
+    line-height: 1.22;
+  }
+
+  .sticky-card p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .sticky-card-cta {
+    margin-top: 32px;
+  }
+
+  .sticky-card-cta .cta,
+  .sticky-card-cta .btn-cta {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+
+  .sticky-card-list {
+    gap: 6px;
+  }
+
+  .sticky-card-item {
+    padding: 7px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+}
+
+/* <= 991px */
+@media (max-width: 991px) {
+  @layer base {
+    h1 {
+      font-size: 48px;
+    }
+
+    h2 {
+      font-size: 34px;
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+
+    h4 {
+      font-size: 24px;
+    }
+
+    h5 {
+      font-size: 18px;
+    }
+
+    h6 {
+      font-size: 16px;
+    }
+  }
+
+  .container,
+  .container-x {
+    padding-inline: 24px;
+  }
+
+  .container-fluid {
+    padding-inline: 24px;
+  }
+
+  #why-choose-us {
+    padding-top: 0;
+  }
+}
+
+/* <= 767px */
+@media (max-width: 767px) {
+  @layer base {
+    h1 {
+      font-size: 40px;
+    }
+
+    h2 {
+      font-size: 30px;
+    }
+
+    h3 {
+      font-size: 24px;
+    }
+
+    h4 {
+      font-size: 22px;
+    }
+
+    h5 {
+      font-size: 18px;
+    }
+
+    h6 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 15px;
+    }
+  }
+
+  :root {
+    --text-xs: 11px;
+  }
+
+  #hero,
+  #page-hero {
+    padding-bottom: 50px;
+  }
+
+  main section .border-t.pt-14,
+  main section .border-t.pt-12,
+  main section .border-t.pt-10 {
+    padding-top: 32px;
+  }
+
+  footer>.container-x {
+    padding-block: 50px;
+  }
+
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-4xl,
+  .rounded-\[1\.25rem\],
+  .rounded-\[1\.5rem\],
+  .rounded-\[2rem\],
+  .hero-badge,
+  .mobile-r10 {
+    border-radius: 12px;
+  }
+
+  .footer-word {
+    margin: 28px 0 16px;
+  }
+
+  .cta,
+  .btn-cta {
+    font-size: 12px;
+    padding: 10px 25px;
+    height: auto;
+  }
+}
+
+/* <= 575px */
+@media (max-width: 575px) {
+  @layer base {
+    h1 {
+      font-size: 34px;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    h4 {
+      font-size: 20px;
+    }
+
+    h5 {
+      font-size: 17px;
+    }
+
+    h6 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  :root {
+    --text-xs: 9px;
+  }
+
+  .container,
+  .container-x,
+  .container-fluid {
+    padding-inline: 16px;
+  }
+
+  /* Override Tailwind text-base utility on paragraphs at mobile widths */
+  p:not(.text-xs):not(.text-2xl):not(.text-3xl):not(.text-4xl):not(.text-5xl):not([class*="text-["]) {
+    font-size: 14px;
+  }
+
+  button:not(.faq-question):not(.cta):not(.btn-cta) {
+    font-size: 14px;
+  }
+
+  .sticky-card h3 {
+    font-size: 20px;
+  }
+
+  .load-more-btn {
+    width: auto;
   }
 }

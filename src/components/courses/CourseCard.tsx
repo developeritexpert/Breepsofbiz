@@ -25,7 +25,7 @@ export function CourseCard({ course }: { course: Course }) {
         </span>
       </div>
 
-      <h3 className="mt-4 lg:mt-7 text-2xl font-semibold text-navy">{course.title}</h3>
+      <h3 className="mt-4 lg:mt-7 text-[20px] min-[576px]:text-2xl font-semibold text-navy">{course.title}</h3>
       <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{course.tagline}</p>
 
       <div className="mt-4 lg:mt-6 flex flex-wrap gap-1.5 border-t border-border pt-3 lg:pt-5">
