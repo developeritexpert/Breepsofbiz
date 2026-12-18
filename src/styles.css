@@ -797,6 +797,7 @@
 }
 
 @keyframes aiCoreBreathe {
+
   0%,
   100% {
     transform: scale(0.92);
@@ -816,6 +817,7 @@
 }
 
 @keyframes aiRoboWaveGentle {
+
   0%,
   100% {
     transform: rotate(96deg);
@@ -827,6 +829,7 @@
 }
 
 @keyframes aiRoboBlink {
+
   0%,
   44%,
   50%,
@@ -878,6 +881,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .ai-orbit-a,
   .ai-orbit-b,
   .ai-orbit-c,
@@ -889,14 +893,20 @@
   }
 }
 
+body:has(#service-hero) header:not(.backdrop-blur-md) nav>a,
+body:has(#service-hero) header:not(.backdrop-blur-md) nav>div>div>a {
+  color: #fff !important;
+}
+
 /* ==========================================================================
    3. Responsive & Interaction Media Queries (unique, strict sequential order)
    ========================================================================== */
 
 /* >= 1600px */
 @media (min-width: 1600px) {
-  h1 + p:not(.text-xs):not(.text-sm):not([class*="text-["]),
-  h2 + p:not(.text-xs):not(.text-sm):not([class*="text-["]) {
+
+  h1+p:not(.text-xs):not(.text-sm):not([class*="text-["]),
+  h2+p:not(.text-xs):not(.text-sm):not([class*="text-["]) {
     font-size: 20px;
   }
 }
