@@ -765,25 +765,9 @@
   animation: dlSweep 1.15s ease-in-out infinite;
 }
 
-/* Custom Desktop Cursor Sizing */
-.custom-cursor-ring,
-.custom-cursor-trail {
-  width: 32px;
-  height: 32px;
-}
-
 /* ==========================================================================
    3. Responsive & Interaction Media Queries (unique, strict sequential order)
    ========================================================================== */
-
-/* Desktop fine pointer (custom cursor hiding) */
-@media (hover: hover) and (pointer: fine) {
-
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
-}
 
 /* Sticky service cards: simple vertical stack <= 575px, sticky from 576px+ */
 @media (min-width: 576px) {
@@ -832,16 +816,6 @@
 
   .container-fluid {
     padding-inline: 30px;
-  }
-
-  .custom-cursor-ring,
-  .custom-cursor-trail {
-    width: 24px;
-    height: 24px;
-  }
-
-  .custom-cursor-dot-inner {
-    transform: scale(0.84);
   }
 }
 

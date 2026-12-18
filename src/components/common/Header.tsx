@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
-import { services } from "@/data/services";
+import { DesktopMegaMenu } from "@/components/navigation/DesktopMegaMenu";
+import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
 import { courses } from "@/data/courses";
 import { cn } from "@/lib/utils";
 
@@ -74,14 +75,7 @@ export function Header() {
 </span> */}
             <nav className="hidden items-center min-[992px]:flex" aria-label="Main">
               <Link to="/" className={navLinkCls} activeProps={navActiveCls} activeOptions={{ exact: true }}>Home</Link>
-              <Dropdown label="Services" to="/services" linkClass={navLinkCls} activeClass={navActiveCls}>
-                {services.map((s) => (
-                  <Link key={s.id} to="/services" hash={s.id} className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-muted">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><s.icon className="size-4" /></span>
-                    <span><span className="block text-sm font-medium">{s.title}</span><span className="text-xs text-muted-foreground">{s.short}</span></span>
-                  </Link>
-                ))}
-              </Dropdown>
+              <DesktopMegaMenu linkClass={navLinkCls} activeClass={navActiveCls} />
               <Link to="/projects" className={navLinkCls} activeProps={navActiveCls}>Projects</Link>
               <Dropdown label="Courses" to="/courses" wide linkClass={navLinkCls} activeClass={navActiveCls}>
                 <div className="grid grid-cols-2 gap-1">
@@ -140,7 +134,7 @@ export function Header() {
         aria-modal="true"
         aria-label="Mobile navigation"
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex w-[80%] max-w-sm flex-col overflow-y-auto border-l border-border/60 bg-white text-foreground shadow-2xl transition-transform duration-300 ease-out min-[992px]:hidden",
+          "fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm flex-col overflow-x-hidden overflow-y-auto border-l border-border/60 bg-white text-foreground shadow-2xl transition-transform duration-300 ease-out min-[992px]:hidden",
           mobile ? "translate-x-0 visible" : "translate-x-full invisible pointer-events-none",
         )}
       >
@@ -159,22 +153,26 @@ export function Header() {
         </div>
 
         <nav className="flex flex-1 flex-col gap-1.5 px-4 py-5" aria-label="Mobile">
-          {([
-            ["/", "Home", true],
-            ["/services", "Services", false],
-            ["/projects", "Projects", false],
-          ] as const).map(([to, label, exact]) => (
-            <Link
-              key={to}
-              to={to}
-              onClick={closeMobile}
-              activeOptions={{ exact }}
-              className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
-              activeProps={{ className: "!bg-primary/10 !text-primary" }}
-            >
-              <span>{label}</span>
-            </Link>
-          ))}
+          <Link
+            to="/"
+            onClick={closeMobile}
+            activeOptions={{ exact: true }}
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
+            activeProps={{ className: "!bg-primary/10 !text-primary" }}
+          >
+            <span>Home</span>
+          </Link>
+
+          <MobileServicesMenu onNavigate={closeMobile} />
+
+          <Link
+            to="/projects"
+            onClick={closeMobile}
+            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
+            activeProps={{ className: "!bg-primary/10 !text-primary" }}
+          >
+            <span>Projects</span>
+          </Link>
 
           <div className={cn("rounded-xl", mobileCoursesOpen && "bg-muted/40 pb-2")}>
             <div className="flex items-center justify-between">
