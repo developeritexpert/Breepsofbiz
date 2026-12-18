@@ -392,7 +392,7 @@ export function CoursesShowcase() {
   }, [filteredCourses]);
 
   return (
-    <section id="courses-list" className="container-x overflow-x-clip bg-white pb-16 pt-10 md:pb-20 md:pt-12">
+    <section id="courses-list" className="container-x bg-white pb-16 pt-10 md:pb-20 md:pt-12">
       {/* Category Filter Bar */}
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-center">
         <div
@@ -444,8 +444,8 @@ export function CoursesShowcase() {
       {/* Main Split Editorial Layout: Sticky Stroke Spotlight (Left) + Appearing Course Stack (Right) */}
       <div className="mt-10 grid items-start gap-10 xl:grid-cols-[0.84fr_1.16fr] xl:gap-12">
         {/* LEFT STICKY STROKE-ANIMATED VECTOR SPOTLIGHT */}
-        <aside className="hidden xl:sticky xl:top-28 xl:block">
-          <div className="overflow-hidden rounded-2xl border border-border bg-white">
+        <aside className="hidden xl:sticky xl:top-24 xl:block xl:self-start">
+          <div className="max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-border bg-white">
             <div className="relative">
               <SpotlightStrokeVisual course={activeCourse} />
 

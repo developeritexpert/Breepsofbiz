@@ -1,31 +1,82 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronDown, Layers } from "lucide-react";
-import { serviceCategories } from "@/data/services/servicesIndex";
+import { ArrowRight, ChevronDown, Layers } from "lucide-react";
+import { serviceCategories, type ServiceCategoryEntry } from "@/data/services/servicesIndex";
 import { cn } from "@/lib/utils";
+import { getServiceIcon } from "./serviceIcons";
+import { CategoryWorkflowVisual, type MegaMenuTheme } from "./CategoryWorkflowVisual";
 
 interface DesktopMegaMenuProps {
   linkClass: string;
   activeClass: { className: string };
+  theme?: MegaMenuTheme;
 }
 
+const DARK_TONE_STYLES: Record<
+  ServiceCategoryEntry["tone"],
+  { activeIcon: string; num: string; hoverIcon: string }
+> = {
+  cyan: {
+    activeIcon: "border-[#5BC9DF]/40 bg-[#5BC9DF]/15 text-[#5BC9DF]",
+    num: "text-[#5BC9DF]",
+    hoverIcon: "group-hover:text-[#389EC2]",
+  },
+  blue: {
+    activeIcon: "border-[#389EC2]/40 bg-[#389EC2]/18 text-[#389EC2]",
+    num: "text-[#389EC2]",
+    hoverIcon: "group-hover:text-[#389EC2]",
+  },
+  orange: {
+    activeIcon: "border-[#F79C23]/40 bg-[#F79C23]/15 text-[#F79C23]",
+    num: "text-[#F79C23]",
+    hoverIcon: "group-hover:text-[#D9820F]",
+  },
+};
+
+const LIGHT_TONE_STYLES: Record<
+  ServiceCategoryEntry["tone"],
+  { activeIcon: string; num: string; hoverIcon: string }
+> = {
+  cyan: {
+    activeIcon: "border-primary/30 bg-primary text-white",
+    num: "text-primary",
+    hoverIcon: "group-hover:text-primary",
+  },
+  blue: {
+    activeIcon: "border-primary/30 bg-primary text-white",
+    num: "text-primary",
+    hoverIcon: "group-hover:text-primary",
+  },
+  orange: {
+    activeIcon: "border-[var(--color-accent-orange)]/40 bg-[var(--color-accent-orange)] text-white",
+    num: "text-[var(--color-amber)]",
+    hoverIcon: "group-hover:text-[var(--color-amber)]",
+  },
+};
+
 /**
- * Interactive desktop mega menu for Services:
- * - Left sidebar with all 4 categories (icon, title, short description)
- * - Right grid showing all services for the active category + overview link & Let's Talk CTA
- * - Safe hover bridge, click toggle, Escape, outside click, and route-change close
+ * Container-aligned three-column interactive mega menu for Services:
+ * - Aligns horizontally with the site's `.container-x` layout
+ * - Synchronizes dynamically with Header scroll/theme state ("dark" vs "light")
+ * - Preserves selected category & workflow state smoothly across theme transitions
  */
-export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps) {
+export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: DesktopMegaMenuProps) {
   const [open, setOpen] = useState(false);
   const [activeCategoryId, setActiveCategoryId] = useState(serviceCategories[0]!.id);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerWrapRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const triggerBtnRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
+  const isLight = theme === "light";
   const isServicesRoute = pathname === "/services" || pathname.startsWith("/services/");
   const activeCategory =
     serviceCategories.find((c) => c.id === activeCategoryId) ?? serviceCategories[0]!;
+  const toneMap = isLight ? LIGHT_TONE_STYLES : DARK_TONE_STYLES;
+  const activeTone = toneMap[activeCategory.tone];
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -46,37 +97,37 @@ export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps
     }, 150);
   };
 
-  // Close on navigation change
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  // Close on Escape and outside click
   useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
+        triggerBtnRef.current?.focus();
       }
     };
 
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
       const target = e.target;
-      if (
-        containerRef.current &&
-        target instanceof Node &&
-        !containerRef.current.contains(target)
-      ) {
+      if (!(target instanceof Node)) return;
+      const inTrigger = triggerWrapRef.current?.contains(target) ?? false;
+      const inPanel = panelRef.current?.contains(target) ?? false;
+      if (!inTrigger && !inPanel) {
         setOpen(false);
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
     };
   }, [open]);
 
@@ -89,7 +140,7 @@ export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps
       onMouseEnter={handleOpen}
       onMouseLeave={handleScheduleClose}
     >
-      <div className="inline-flex items-center">
+      <div ref={triggerWrapRef} className="inline-flex items-center">
         <Link
           to="/services"
           className={cn(linkClass, "inline-flex items-center gap-1 pr-1.5")}
@@ -99,17 +150,21 @@ export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps
           <span>Services</span>
         </Link>
         <button
+          ref={triggerBtnRef}
           type="button"
           aria-expanded={open}
           aria-haspopup="true"
+          aria-controls="desktop-services-mega-menu"
           aria-label="Toggle Services mega menu"
-          onClick={() => setOpen((prev) => !prev)}
-          onFocus={handleOpen}
+          onClick={() => {
+            clearCloseTimer();
+            setOpen((prev) => !prev);
+          }}
           className={cn(
             "inline-flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
             isServicesRoute
               ? activeClass.className
-              : linkClass.includes("text-white")
+              : !isLight
                 ? "text-white/80 hover:text-white"
                 : "text-foreground/75 hover:text-foreground",
           )}
@@ -120,87 +175,144 @@ export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps
         </button>
       </div>
 
-      {/* Centered Mega Menu Panel anchored safely inside viewport */}
+      {/* Container-Aligned Mega Menu Panel */}
       <div
+        id="desktop-services-mega-menu"
         role="region"
         aria-label="Services menu"
-        onMouseEnter={handleOpen}
-        onMouseLeave={handleScheduleClose}
         className={cn(
-          "fixed inset-x-0 top-[68px] z-50 transition-all duration-200",
-          open
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-1.5 opacity-0",
+          "pointer-events-none fixed inset-x-0 top-[68px] z-50 transition-all duration-200 motion-reduce:transition-none",
+          open ? "translate-y-0 opacity-100" : "-translate-y-1.5 opacity-0",
         )}
       >
-        {/* Transparent hover bridge so moving diagonally never closes menu */}
-        <div className="mx-auto h-3 w-full max-w-[1040px]" />
+        {/* Transparent hover bridge so moving diagonally from navbar never closes menu */}
+        <div
+          onMouseEnter={handleOpen}
+          onMouseLeave={handleScheduleClose}
+          className={cn("container-x h-3", open ? "pointer-events-auto" : "pointer-events-none")}
+          aria-hidden="true"
+        />
 
         <div className="container-x">
-          <div className="mx-auto max-w-[1060px] overflow-hidden rounded-2xl border border-border bg-white text-foreground shadow-[0_24px_70px_-24px_rgba(13,20,26,0.28)]">
-            <div className="grid grid-cols-[0.9fr_1.35fr]">
-              {/* Left Sidebar: 4 Main Categories */}
-              <div className="border-r border-border bg-[#F8FAFB] p-4">
-                <div className="mb-2.5 flex items-center justify-between px-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <div
+            ref={panelRef}
+            onMouseEnter={handleOpen}
+            onMouseLeave={handleScheduleClose}
+            className={cn(
+              "overflow-hidden rounded-2xl border p-5 transition-colors duration-300 lg:p-6",
+              open ? "pointer-events-auto" : "pointer-events-none",
+              isLight
+                ? "border-border bg-white text-foreground shadow-[0_24px_64px_-20px_rgba(13,20,26,0.18)]"
+                : "border-white/10 bg-[#080E14] text-white shadow-[0_28px_72px_-16px_rgba(0,0,0,0.78)]",
+            )}
+          >
+            <div
+              className={cn(
+                "grid grid-cols-1 gap-6 md:grid-cols-[0.42fr_0.58fr] min-[992px]:grid-cols-[0.25fr_0.38fr_0.37fr] min-[992px]:gap-0 min-[992px]:divide-x",
+                isLight ? "min-[992px]:divide-border" : "min-[992px]:divide-white/10",
+              )}
+            >
+              {/* COLUMN 1 (25%): Service Categories */}
+              <div className="min-w-0 min-[992px]:pr-5">
+                <div className="mb-3 px-2">
+                  <span
+                    className={cn(
+                      "font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
+                      isLight ? "text-muted-foreground" : "text-white/50",
+                    )}
+                  >
                     Service Categories
-                  </span>
-                  <span className="font-mono text-[11px] font-medium text-primary">
-                    04 Tracks
                   </span>
                 </div>
 
                 <div className="space-y-1.5" role="tablist" aria-label="Service categories">
                   {serviceCategories.map((cat) => {
-                    const Icon = cat.icon;
+                    const CatIcon = cat.icon;
                     const isActive = cat.id === activeCategory.id;
+                    const tone = toneMap[cat.tone];
+
                     return (
                       <button
                         key={cat.id}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
+                        tabIndex={open ? 0 : -1}
                         onMouseEnter={() => setActiveCategoryId(cat.id)}
                         onFocus={() => setActiveCategoryId(cat.id)}
                         onClick={() => setActiveCategoryId(cat.id)}
                         className={cn(
-                          "group flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                          isActive
-                            ? "border-primary/35 bg-white shadow-xs"
-                            : "border-transparent bg-transparent hover:border-border/80 hover:bg-white/70",
+                          "group flex w-full cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5BC9DF]",
+                          isLight
+                            ? isActive
+                              ? "border-primary/30 bg-[#F4F8FB]"
+                              : "border-transparent bg-transparent hover:border-border/80 hover:bg-[#F8FAFC]"
+                            : isActive
+                              ? "border-white/15 bg-white/[0.08]"
+                              : "border-transparent bg-transparent hover:border-white/10 hover:bg-white/[0.05]",
                         )}
                       >
                         <span
                           className={cn(
-                            "mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border transition-colors",
+                            "mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border transition-colors duration-200",
                             isActive
-                              ? "border-primary/25 bg-primary text-white"
-                              : "border-border bg-white text-primary",
+                              ? tone.activeIcon
+                              : isLight
+                                ? "border-border bg-white text-primary"
+                                : "border-white/10 bg-white/[0.04] text-white/60 group-hover:text-white",
                           )}
                         >
-                          <Icon className="size-4" aria-hidden="true" />
+                          <CatIcon className="size-4" aria-hidden="true" />
                         </span>
 
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
-                            <span
-                              className={cn(
-                                "text-sm font-semibold leading-snug",
-                                isActive ? "text-navy" : "text-foreground/85",
-                              )}
-                            >
-                              {cat.name}
+                            <span className="flex min-w-0 items-center gap-1.5">
+                              <span
+                                className={cn(
+                                  "font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition-colors duration-200 min-[1600px]:text-[15px] ",
+                                  isActive
+                                    ? tone.num
+                                    : isLight
+                                      ? "text-muted-foreground"
+                                      : "text-white/45",
+                                )}
+                              >
+                                {cat.num}
+                              </span>
+                              <span
+                                className={cn(
+                                  "truncate text-[13.5px] font-semibold leading-snug transition-colors duration-200 min-[1600px]:text-[15px]",
+                                  isLight
+                                    ? isActive
+                                      ? "text-navy"
+                                      : "text-foreground/85 group-hover:text-navy"
+                                    : isActive
+                                      ? "text-white"
+                                      : "text-white/80 group-hover:text-white",
+                                )}
+                              >
+                                {cat.name}
+                              </span>
                             </span>
                             <ArrowRight
+                              aria-hidden="true"
                               className={cn(
-                                "size-3.5 shrink-0 transition-transform duration-150",
+                                "size-3.5 shrink-0 transition-all duration-150",
                                 isActive
-                                  ? "translate-x-0.5 text-primary"
-                                  : "text-muted-foreground/60 opacity-0 group-hover:opacity-100",
+                                  ? cn("translate-x-0.5", tone.num)
+                                  : isLight
+                                    ? "text-muted-foreground/60 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100"
+                                    : "text-white/40 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100",
                               )}
                             />
                           </span>
-                          <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
+                          <span
+                            className={cn(
+                              "mt-1 line-clamp-2 block text-[11.5px] leading-relaxed transition-colors duration-300",
+                              isLight ? "text-muted-foreground" : "text-white/55",
+                            )}
+                          >
                             {cat.shortDescription}
                           </span>
                         </span>
@@ -210,15 +322,30 @@ export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps
                 </div>
               </div>
 
-              {/* Right Content: Selected Category Services + Bottom CTA */}
-              <div className="flex flex-col justify-between p-5">
+              {/* COLUMN 2 (38%): Individual Services for Selected Category */}
+              <div className="flex min-w-0 flex-col justify-between min-[992px]:px-6">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3.5">
-                    <div>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                  <div
+                    className={cn(
+                      "flex flex-wrap items-center justify-between gap-2 border-b pb-3 transition-colors duration-300",
+                      isLight ? "border-border" : "border-white/10",
+                    )}
+                  >
+                    <div className="min-w-0">
+                      <span
+                        className={cn(
+                          "font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]",
+                          activeTone.num,
+                        )}
+                      >
                         Category {activeCategory.num} · {activeCategory.services.length} Services
                       </span>
-                      <h3 className="mt-0.5 text-base font-bold text-navy">
+                      <h3
+                        className={cn(
+                          "mt-0.5 truncate text-base font-bold transition-colors duration-300",
+                          isLight ? "!text-navy" : "!text-white",
+                        )}
+                      >
                         {activeCategory.name}
                       </h3>
                     </div>
@@ -226,62 +353,99 @@ export function DesktopMegaMenu({ linkClass, activeClass }: DesktopMegaMenuProps
                     <Link
                       to="/services"
                       onClick={() => setOpen(false)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-[#F8FAFB] px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-primary hover:text-primary"
+                      tabIndex={open ? 0 : -1}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                        isLight
+                          ? "border-border bg-[#F8FAFC] text-navy hover:border-primary hover:text-primary"
+                          : "border-white/15 bg-white/[0.04] text-white/85 hover:border-[#5BC9DF]/60 hover:bg-white/[0.08] hover:text-[#5BC9DF]",
+                      )}
                     >
-                      <Layers className="size-3.5 text-primary" />
-                      All Services Overview
+                      <Layers className={cn("size-3.5", isLight ? "text-primary" : "text-[#5BC9DF]")} />
+                      All Services
                     </Link>
                   </div>
 
-                  {/* Smooth Category Switch Service Grid */}
                   <div
                     key={activeCategory.id}
-                    className="animate-in fade-in-0 duration-200 mt-4 grid grid-cols-2 gap-2"
+                    className="mt-3.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2"
                   >
-                    {activeCategory.services.map((service) => (
-                      <Link
-                        key={service.slug}
-                        to="/services/$slug"
-                        params={{ slug: service.slug }}
-                        onClick={() => setOpen(false)}
-                        className="group flex items-start justify-between gap-2.5 rounded-xl border border-transparent bg-[#F8FAFB]/70 p-3 transition-all duration-150 hover:border-primary/30 hover:bg-[#F2FAFD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      >
-                        <span className="min-w-0">
-                          <span className="block text-[13.5px] font-semibold leading-snug text-navy transition-colors group-hover:text-primary">
-                            {service.title}
+                    {activeCategory.services.map((service) => {
+                      const ServiceIcon = getServiceIcon(service.slug, activeCategory.icon);
+                      return (
+                        <Link
+                          key={service.slug}
+                          to="/services/$slug"
+                          params={{ slug: service.slug }}
+                          onClick={() => setOpen(false)}
+                          tabIndex={open ? 0 : -1}
+                          className={cn(
+                            "group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2.5 text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            isLight
+                              ? "text-foreground/80 hover:bg-[#F1F6F9] hover:text-navy"
+                              : "text-white/75 hover:bg-white/95 hover:text-[#0D141A]",
+                          )}
+                        >
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            <ServiceIcon
+                              aria-hidden="true"
+                              className={cn(
+                                "size-4 shrink-0 transition-all duration-150 group-hover:translate-x-0.5",
+                                isLight ? "text-muted-foreground" : "text-white/45",
+                                activeTone.hoverIcon,
+                              )}
+                            />
+                            <span className="truncate font-medium leading-snug min-[1600px]:text-[15px]">
+                              {service.title}
+                            </span>
                           </span>
-                          <span className="mt-0.5 line-clamp-1 block text-xs text-muted-foreground">
-                            {service.shortDescription}
-                          </span>
-                        </span>
-                        <ArrowRight
-                          className="mt-0.5 size-3.5 shrink-0 text-muted-foreground/70 transition-all duration-150 group-hover:translate-x-1 group-hover:text-primary"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    ))}
+                          <ArrowRight
+                            aria-hidden="true"
+                            className={cn(
+                              "size-3.5 shrink-0 -translate-x-1 opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100",
+                              isLight ? activeTone.num : "text-[#0D141A]",
+                            )}
+                          />
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Bottom Inquiry CTA Banner */}
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-[#0D141A] px-4 py-3 text-white">
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white">
-                      Have a Project in Mind?
-                    </p>
-                    <p className="text-[11px] text-white/65">
-                      Talk with our team about scope, architecture, and the right solution.
-                    </p>
-                  </div>
+                {/* Compact Bottom CTA Strip */}
+                <div
+                  className={cn(
+                    "mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 transition-colors duration-300",
+                    isLight ? "border-border" : "border-white/10",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "text-xs font-medium transition-colors duration-300",
+                      isLight ? "text-muted-foreground" : "text-white/60",
+                    )}
+                  >
+                    Have a Project in Mind?
+                  </span>
                   <Link
                     to="/contact"
                     onClick={() => setOpen(false)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--color-accent-yellow)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-primary"
+                    tabIndex={open ? 0 : -1}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                      isLight
+                        ? "bg-primary text-white hover:bg-navy"
+                        : "bg-[#389EC2] text-white hover:bg-[#5BC9DF] hover:text-[#080E14]",
+                    )}
                   >
-                    Let&apos;s Talk
-                    <ArrowUpRight className="size-3.5" />
+                    Let&apos;s Talk <ArrowRight className="size-3" />
                   </Link>
                 </div>
+              </div>
+
+              {/* COLUMN 3 (37%): Unique Animated Workflow Visualization */}
+              <div className="min-w-0 md:col-span-2 min-[992px]:col-span-1 min-[992px]:pl-6">
+                <CategoryWorkflowVisual categoryId={activeCategory.id} theme={theme} />
               </div>
             </div>
           </div>

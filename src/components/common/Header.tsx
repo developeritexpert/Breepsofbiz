@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { DesktopMegaMenu } from "@/components/navigation/DesktopMegaMenu";
 import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
-import { courses } from "@/data/courses";
+import { DesktopCoursesMegaMenu } from "@/components/navigation/DesktopCoursesMegaMenu";
+import { MobileCoursesMenu } from "@/components/navigation/MobileCoursesMenu";
 import { cn } from "@/lib/utils";
 
 const linkCls = "mobile-r10 rounded-full px-4 py-2 text-[16px] font-medium text-foreground/75 transition-colors hover:text-foreground";
@@ -15,7 +16,6 @@ const darkActiveCls = { className: "!text-[#5BC9DF]" };
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
@@ -27,7 +27,6 @@ export function Header() {
 
   useEffect(() => {
     setMobile(false);
-    setMobileCoursesOpen(false);
   }, [pathname]);
 
   // Close on Escape and lock body scroll while mobile drawer is open
@@ -75,17 +74,17 @@ export function Header() {
 </span> */}
             <nav className="hidden items-center min-[992px]:flex" aria-label="Main">
               <Link to="/" className={navLinkCls} activeProps={navActiveCls} activeOptions={{ exact: true }}>Home</Link>
-              <DesktopMegaMenu linkClass={navLinkCls} activeClass={navActiveCls} />
+              <DesktopMegaMenu
+                linkClass={navLinkCls}
+                activeClass={navActiveCls}
+                theme={darkHeader ? "dark" : "light"}
+              />
               <Link to="/projects" className={navLinkCls} activeProps={navActiveCls}>Projects</Link>
-              <Dropdown label="Courses" to="/courses" wide linkClass={navLinkCls} activeClass={navActiveCls}>
-                <div className="grid grid-cols-2 gap-1">
-                  {courses.map((c) => (
-                    <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted">
-                      <c.icon className="size-4 text-primary" /> {c.title}
-                    </Link>
-                  ))}
-                </div>
-              </Dropdown>
+              <DesktopCoursesMegaMenu
+                linkClass={navLinkCls}
+                activeClass={navActiveCls}
+                theme={darkHeader ? "dark" : "light"}
+              />
               <Link to="/about" className={navLinkCls} activeProps={navActiveCls}>About</Link>
               <Link to="/contact" className={navLinkCls} activeProps={navActiveCls}>Contact</Link>
             </nav>
@@ -174,46 +173,7 @@ export function Header() {
             <span>Projects</span>
           </Link>
 
-          <div className={cn("rounded-xl", mobileCoursesOpen && "bg-muted/40 pb-2")}>
-            <div className="flex items-center justify-between">
-              <Link
-                to="/courses"
-                onClick={closeMobile}
-                className="flex flex-1 items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
-                activeProps={{ className: "!bg-primary/10 !text-primary" }}
-              >
-                <span>Courses</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMobileCoursesOpen((prev) => !prev)}
-                aria-expanded={mobileCoursesOpen}
-                aria-label="Toggle courses menu"
-                className="mr-1 grid size-9 place-items-center rounded-lg text-foreground/70 hover:bg-muted"
-              >
-                <ChevronDown className={cn("size-4 transition-transform duration-200", mobileCoursesOpen && "rotate-180")} />
-              </button>
-            </div>
-            {mobileCoursesOpen && (
-              <div className="mt-1 flex flex-col gap-1 px-2">
-                {courses.map((c) => (
-                  <Link
-                    key={c.slug}
-                    to="/courses/$slug"
-                    params={{ slug: c.slug }}
-                    onClick={closeMobile}
-                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 hover:bg-white hover:text-foreground"
-                    activeProps={{ className: "!bg-white !text-primary" }}
-                  >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
-                      <c.icon className="size-3.5" />
-                    </span>
-                    <span>{c.title}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          <MobileCoursesMenu onNavigate={closeMobile} />
 
           {([
             ["/about", "About"],
@@ -242,32 +202,5 @@ export function Header() {
         </div>
       </div>
     </>
-  );
-}
-
-function Dropdown({
-  label,
-  to,
-  wide,
-  linkClass,
-  activeClass,
-  children,
-}: {
-  label: string;
-  to: "/services" | "/courses";
-  wide?: boolean;
-  linkClass: string;
-  activeClass: { className: string };
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="group relative">
-      <Link to={to} className={cn(linkClass, "inline-flex items-center gap-1")} activeProps={activeClass}>
-        {label} <ChevronDown className="size-3.5" />
-      </Link>
-      <div className="hidden absolute left-1/2 top-full pt-3 group-focus-within:block group-hover:block" style={{ transform: "translateX(-50%)" }}>
-        <div className={cn("rounded-2xl border border-border bg-popover p-2 shadow-soft", wide ? "w-[460px]" : "w-[340px]")}>{children}</div>
-      </div>
-    </div>
   );
 }

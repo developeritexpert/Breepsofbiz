@@ -60,7 +60,7 @@ export const serviceCategories: ServiceCategoryEntry[] = [
     name: "AI Solutions & Business Automation",
     shortTitle: "AI & Automation",
     shortDescription:
-      "Build smarter business operations with practical AI applications, intelligent assistants and automated workflows.",
+      "Smarter business operations powered by AI and automation.",
     icon: Bot,
     tone: "cyan",
     services: aiServices,
@@ -73,7 +73,7 @@ export const serviceCategories: ServiceCategoryEntry[] = [
     name: "Website & Application Development",
     shortTitle: "Web & Apps",
     shortDescription:
-      "Create fast, modern and scalable digital platforms designed around business requirements and customer experiences.",
+      "Building modern, scalable digital experiences.",
     icon: Code2,
     tone: "blue",
     services: webServices,
@@ -86,7 +86,7 @@ export const serviceCategories: ServiceCategoryEntry[] = [
     name: "Cloud, Software & Integration",
     shortTitle: "Cloud & Systems",
     shortDescription:
-      "Connect your business systems, build reliable software and manage applications with flexible cloud solutions.",
+      "Connecting systems with reliable software and cloud solutions.",
     icon: CloudCog,
     tone: "cyan",
     services: cloudServices,
@@ -99,7 +99,7 @@ export const serviceCategories: ServiceCategoryEntry[] = [
     name: "Digital Marketing & Online Growth",
     shortTitle: "Marketing & Growth",
     shortDescription:
-      "Improve online visibility, reach relevant audiences and turn digital traffic into meaningful business opportunities.",
+      "Growing online visibility, reach, and business opportunities.",
     icon: TrendingUp,
     tone: "orange",
     services: marketingServices,
