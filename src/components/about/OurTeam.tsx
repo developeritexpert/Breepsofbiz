@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Users } from "lucide-react";
+import { User, Users } from "lucide-react";
 import { teamMembers, type TeamMember } from "@/data/team";
 import { cn } from "@/lib/utils";
 
@@ -17,51 +17,51 @@ function TeamPortraitCard({
     <article
       data-team-card={!duplicate ? true : undefined}
       aria-hidden={duplicate || undefined}
-      className="group relative flex w-[275px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-soft sm:w-[320px] lg:w-[340px]"
+      className="group relative flex w-[240px] shrink-0 snap-start flex-col rounded-2xl border border-border bg-white p-5 shadow-xs transition-all duration-300 hover:border-primary/50 hover:shadow-soft sm:w-[265px] lg:w-[280px]"
     >
-      {/* Portrait Container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#fff]">
+      {/* Department tag */}
+      <div className="flex justify-start">
+        <span
+          className={cn(
+            "mobile-r10 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em]",
+            isOrange
+              ? "border-[var(--color-accent-orange)]/40 bg-[#FFF8EE] text-[var(--color-amber)]"
+              : "border-primary/30 bg-[#F2F9FC] text-primary",
+          )}
+        >
+          {member.department}
+        </span>
+      </div>
+
+      {/* Centered Profile Image Area (112–120px diameter, zero overlay) */}
+      <div className="relative mx-auto mt-4 size-[112px] shrink-0 overflow-hidden rounded-full border border-slate-200/80 bg-white sm:size-[120px]">
         <img
           data-team-img={!duplicate ? true : undefined}
           src={member.image}
           alt={duplicate ? "" : `${member.name}, ${member.role}`}
           loading="eager"
           decoding="async"
-          className="object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
 
-        {/* Subtle bottom contrast scrim for portrait caption readability */}
-        <div
+        {/* Subtle minimal icon centered precisely on the image */}
+        {/* <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[#fff]"
-        />
-
-        {/* Department tag on top-left */}
-        <span
-          className={cn(
-            "mobile-r10 absolute left-3.5 top-3.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] backdrop-blur-md",
-            isOrange
-              ? "border-[var(--color-accent-orange)]/40 bg-white/90 text-[var(--color-amber)]"
-              : "border-primary/30 bg-white/90 text-primary",
-          )}
+          className="pointer-events-none absolute left-1/2 top-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-slate-200/80 bg-white/90 text-navy/80 shadow-xs"
         >
-          {member.department}
-        </span>
-
-        {/* Name & Designation anchored cleanly over portrait bottom */}
-        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-          <span className="block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cyan">
-            {member.role}
-          </span>
-          <h4 className="mt-1 text-xl font-bold leading-snug !text-black sm:text-2xl">
-            {member.name}
-          </h4>
-        </div>
+          <User className="size-3.5" />
+        </span> */}
       </div>
 
-      {/* Concise Bio Strip */}
-      <div className="flex flex-1 flex-col justify-between border-t border-border bg-white p-5">
-        <p className="text-base leading-relaxed text-muted-foreground">
+      {/* Separated Member Information Area */}
+      <div className="mt-4 flex flex-1 flex-col text-center">
+        <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+          {member.role}
+        </span>
+        <h4 className="mt-1 text-lg font-bold leading-snug text-navy sm:text-xl">
+          {member.name}
+        </h4>
+        <p className="mt-2.5 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
           {member.bio}
         </p>
       </div>

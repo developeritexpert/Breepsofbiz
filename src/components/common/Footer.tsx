@@ -122,15 +122,15 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-between w-full gap-x-5 gap-y-2 text-center text-sm sm:justify-between sm:text-left sm:text-base">
             <p className="text-sm">© {new Date().getFullYear()} Breep Sofbiz Private Limited. All rights reserved.</p>
             <div className="flex items-center gap-3 text-sm">
-              <a href="#" className="transition-colors hover:text-white">
+              <Link to="/privacy-policy" className="transition-colors hover:text-white">
                 Privacy Policy
-              </a>
+              </Link>
               <span aria-hidden="true" className="text-white/25">
                 •
               </span>
-              <a href="#" className="transition-colors hover:text-white">
+              <Link to="/terms-and-conditions" className="transition-colors hover:text-white">
                 Terms & Conditions
-              </a>
+              </Link>
             </div>
           </div>
           {/* <button

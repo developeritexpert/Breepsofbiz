@@ -10,6 +10,7 @@ export type Project = {
 
 // Sample concept projects — replace with real client work.
 export const projects: Project[] = [
+  { id: "localio", title: "Localio", category: "Web Development", description: "A live web platform at localio.com/en-us.", tags: ["Web Platform", "Localization", "UI/UX"], hue: "cyan" },
   { id: "nova-commerce", title: "Nova Commerce", category: "Web Development", description: "A concept headless storefront with fast product search and a one-page checkout.", tags: ["React", "Shopify", "Node.js"], hue: "blue", image: "/images/projects/nova-commerce.jpg" },
   { id: "pulse-assist", title: "Pulse Assist", category: "AI & Automation", description: "A concept support assistant that answers questions from a company knowledge base.", tags: ["Python", "AI", "API"], hue: "cyan", image: "/images/projects/pulse-assist.jpg" },
   { id: "terra-studio", title: "Terra Studio", category: "Web Design", description: "A concept brand site for an architecture studio with editorial layouts.", tags: ["Figma", "UI/UX", "Editorial"], hue: "orange", image: "/images/projects/terra-studio.jpg" },

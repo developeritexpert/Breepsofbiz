@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw, Workflow } from "lucide-react";
+import { ArrowUpRight, RotateCcw, Workflow } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { Project } from "@/data/projects";
 import { PROJECT_BLUEPRINTS } from "@/components/projects/project-workflows";
@@ -113,6 +113,17 @@ export function ProjectModal({
             </div>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
               <CtaLink to="/contact">Start a similar project</CtaLink>
+              {blueprint?.liveUrl && (
+                <a
+                  href={blueprint.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto"
+                >
+                  Visit Live Site
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              )}
               {onExploreWorkflow && (
                 <button
                   type="button"
