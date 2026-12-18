@@ -16,7 +16,6 @@ import { Header } from "../components/common/Header";
 import { Footer } from "../components/common/Footer";
 import { ChatWidget } from "../components/common/ChatWidget";
 import { DigitalLoader } from "../components/common/DigitalLoader";
-import { CustomCursor } from "../components/common/CustomCursor";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -133,7 +132,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <DigitalLoader />
-      <CustomCursor />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Header />
       <main><Outlet /></main>

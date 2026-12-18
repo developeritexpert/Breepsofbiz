@@ -142,7 +142,7 @@ export function DigitalLoader({ oncePerSession = true }: DigitalLoaderProps) {
 
       {/* Centered Digital Brand Stage */}
       <div
-        className="relative z-10 flex w-full max-w-[240px] flex-col items-center px-6 transition-all duration-400 sm:max-w-[270px] min-[992px]:max-w-[340px]"
+        className="relative z-10 flex w-full max-w-[248px] flex-col items-center px-4 transition-all duration-400 sm:max-w-[276px] sm:px-5 min-[992px]:max-w-[340px] min-[992px]:px-6"
         style={{
           opacity: isLifting ? 0 : 1,
           transform: isLifting ? "translate3d(0, -18px, 0) scale(0.98)" : "translate3d(0, 0, 0)",
@@ -182,8 +182,8 @@ export function DigitalLoader({ oncePerSession = true }: DigitalLoaderProps) {
             />
           </div>
 
-          <div className="mt-3 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="mt-3 flex items-center justify-between gap-2 whitespace-nowrap font-mono text-[8px] font-semibold uppercase tracking-[0.07em] text-white/60 sm:text-[9px] sm:tracking-[0.11em] min-[992px]:text-[10px] min-[992px]:tracking-[0.18em]">
+            <span className="inline-flex items-center gap-1 sm:gap-1.5">
               <span className="size-1.5 animate-pulse rounded-full bg-[#5BC9DF]" />
               {isLifting ? "Launching" : "Initializing"}
             </span>
