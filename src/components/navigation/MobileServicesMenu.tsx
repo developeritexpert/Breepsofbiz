@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft } from "lucide-react
 import { serviceCategories, type ServiceCategoryEntry } from "@/data/services/servicesIndex";
 import type { ServiceCategoryId } from "@/data/services/types";
 import { cn } from "@/lib/utils";
+import { getServiceIcon } from "./serviceIcons";
+import { CategoryWorkflowVisual } from "./CategoryWorkflowVisual";
 
 interface MobileServicesMenuProps {
   onNavigate: () => void;
@@ -142,22 +144,31 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                             {category.shortDescription}
                           </p>
                           <div className="flex flex-col gap-0.5">
-                            {category.services.map((service) => (
-                              <Link
-                                key={service.slug}
-                                to="/services/$slug"
-                                params={{ slug: service.slug }}
-                                onClick={onNavigate}
-                                tabIndex={isOpen ? 0 : -1}
-                                className="group flex min-h-[42px] items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-[#1D1E20]/85 transition-colors hover:bg-[#F8FAFB] hover:text-[#389EC2]"
-                                activeProps={{
-                                  className: "!bg-[#389EC2]/10 !font-semibold !text-[#389EC2]",
-                                }}
-                              >
-                                <span className="leading-snug">{service.title}</span>
-                                <ArrowRight className="size-3.5 shrink-0 text-[#56585E] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#389EC2]" />
-                              </Link>
-                            ))}
+                            {category.services.map((service) => {
+                              const ServiceIcon = getServiceIcon(service.slug, Icon);
+                              return (
+                                <Link
+                                  key={service.slug}
+                                  to="/services/$slug"
+                                  params={{ slug: service.slug }}
+                                  onClick={onNavigate}
+                                  tabIndex={isOpen ? 0 : -1}
+                                  className="group flex min-h-[42px] items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-[#1D1E20]/85 transition-colors hover:bg-[#F8FAFB] hover:text-[#389EC2]"
+                                  activeProps={{
+                                    className: "!bg-[#389EC2]/10 !font-semibold !text-[#389EC2]",
+                                  }}
+                                >
+                                  <span className="flex min-w-0 items-center gap-2.5">
+                                    <ServiceIcon
+                                      aria-hidden="true"
+                                      className="size-4 shrink-0 text-[#56585E] transition-colors group-hover:text-[#389EC2]"
+                                    />
+                                    <span className="truncate leading-snug">{service.title}</span>
+                                  </span>
+                                  <ArrowRight className="size-3.5 shrink-0 text-[#56585E] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#389EC2]" />
+                                </Link>
+                              );
+                            })}
                           </div>
                           <Link
                             to="/services"
@@ -169,6 +180,11 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                             <span>Explore {category.shortTitle}</span>
                             <ArrowUpRight className="size-3.5" />
                           </Link>
+                          {isOpen && (
+                            <div className="mt-2.5">
+                              <CategoryWorkflowVisual categoryId={category.id} theme="light" compact />
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
