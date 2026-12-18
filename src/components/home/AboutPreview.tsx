@@ -25,7 +25,7 @@ const studioPillars = [
 
 export function AboutPreview() {
   return (
-    <section id="about" className="container-x bg-white">
+    <section id="about" className="container-x bg-white pt-14 pb-2 md:pt-20 lg:pt-24">
       <div className="grid items-center gap-12 min-[992px]:grid-cols-[1fr_1.05fr]">
         <div>
           <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
@@ -51,6 +51,12 @@ export function AboutPreview() {
           ))}
         </div>
       </div>
+
+      {/* Subtle light-grey gradient divider under the Who we are section */}
+      <div
+        aria-hidden="true"
+        className="mt-14 h-px w-full bg-gradient-to-r from-transparent via-[#CBD5DF] to-transparent lg:mt-20"
+      />
     </section>
   );
 }

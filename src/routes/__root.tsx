@@ -15,6 +15,7 @@ import faviconPng from "../assets/imgs/favicon.png";
 import { Header } from "../components/common/Header";
 import { Footer } from "../components/common/Footer";
 import { ChatWidget } from "../components/common/ChatWidget";
+import { CookieConsent } from "../components/common/CookieConsent";
 import { DigitalLoader } from "../components/common/DigitalLoader";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -136,6 +137,7 @@ function RootComponent() {
       <Header />
       <main><Outlet /></main>
       <Footer />
+      <CookieConsent />
       <ChatWidget />
     </QueryClientProvider>
   );

@@ -62,21 +62,13 @@ export function TechnologySection() {
   return (
     <section id="technology" className="bg-white py-12 lg:py-24">
       <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
-          <div>
-            <span className="text-5xl font-bold leading-none text-primary md:text-6xl">04</span>
-            <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Architecture
-            </span>
-          </div>
-          <div>
-            <h2>
-              What you get is a <TypingGradient text="system" />, not just screens
-            </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              We choose proven technology across interface, API, AI, and analytics so every build stays fast, maintainable, and ready to scale.
-            </p>
-          </div>
+        <div className="mx-auto max-w-2xl text-center min-[1600px]:max-w-5xl">
+          <h2>
+            What you get is a <TypingGradient text="system" />, not just screens
+          </h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            We choose proven technology across interface, API, AI, and analytics so every build stays fast, maintainable, and ready to scale.
+          </p>
         </div>
 
         {/* Connected 3-layer clean white system architecture card */}

@@ -8,16 +8,28 @@ import {
 
 import aiLogo from "@/assets/imgs/tech/ai.svg";
 import analyticsLogo from "@/assets/imgs/tech/google-analytics.svg";
+import awsLogo from "@/assets/imgs/tech/aws.svg";
+import azureLogo from "@/assets/imgs/tech/azure.svg";
 import cssLogo from "@/assets/imgs/tech/css.svg";
+import dockerLogo from "@/assets/imgs/tech/docker.svg";
 import figmaLogo from "@/assets/imgs/tech/figma.svg";
+import gcpLogo from "@/assets/imgs/tech/gcp.svg";
+import githubActionsLogo from "@/assets/imgs/tech/github-actions.svg";
 import htmlLogo from "@/assets/imgs/tech/html.svg";
 import jsLogo from "@/assets/imgs/tech/javascript.svg";
+import mailchimpLogo from "@/assets/imgs/tech/mailchimp.svg";
+import metaLogo from "@/assets/imgs/tech/meta.svg";
 import mlLogo from "@/assets/imgs/tech/machine-learning.svg";
+import mongodbLogo from "@/assets/imgs/tech/mongodb.svg";
+import n8nLogo from "@/assets/imgs/tech/n8n.svg";
 import nextLogo from "@/assets/imgs/tech/nextjs.svg";
 import nodeLogo from "@/assets/imgs/tech/nodejs.svg";
 import phpLogo from "@/assets/imgs/tech/php.svg";
+import pineconeLogo from "@/assets/imgs/tech/pinecone.svg";
+import postgresqlLogo from "@/assets/imgs/tech/postgresql.svg";
 import pythonLogo from "@/assets/imgs/tech/python.svg";
 import reactLogo from "@/assets/imgs/tech/react.svg";
+import redisLogo from "@/assets/imgs/tech/redis.svg";
 import seoLogo from "@/assets/imgs/tech/seo.svg";
 import shopifyLogo from "@/assets/imgs/tech/shopify.svg";
 import tsLogo from "@/assets/imgs/tech/typescript.svg";
@@ -142,9 +154,9 @@ const TECH_ICON_MAP: Record<string, { icon?: string; shortCode: string; category
   LangChain: { icon: mlLogo, shortCode: "LC", categoryHint: "LLM Orchestration" },
   LangGraph: { icon: mlLogo, shortCode: "LG", categoryHint: "Stateful Agent Graphs" },
   LlamaIndex: { icon: mlLogo, shortCode: "LI", categoryHint: "Data & RAG Indexing" },
-  n8n: { shortCode: "n8n", categoryHint: "Workflow Engine" },
-  Pinecone: { shortCode: "PC", categoryHint: "Vector Database" },
-  PostgreSQL: { shortCode: "PG", categoryHint: "Relational Database" },
+  n8n: { icon: n8nLogo, shortCode: "n8n", categoryHint: "Workflow Engine" },
+  Pinecone: { icon: pineconeLogo, shortCode: "PC", categoryHint: "Vector Database" },
+  PostgreSQL: { icon: postgresqlLogo, shortCode: "PG", categoryHint: "Relational Database" },
   FastAPI: { icon: pythonLogo, shortCode: "FA", categoryHint: "Async Python API" },
   React: { icon: reactLogo, shortCode: "RE", categoryHint: "Component Interface" },
   JavaScript: { icon: jsLogo, shortCode: "JS", categoryHint: "Interactive Web Logic" },
@@ -154,24 +166,24 @@ const TECH_ICON_MAP: Record<string, { icon?: string; shortCode: string; category
   PHP: { icon: phpLogo, shortCode: "PHP", categoryHint: "Server Scripting" },
   WordPress: { icon: wpLogo, shortCode: "WP", categoryHint: "Editorial CMS" },
   Shopify: { icon: shopifyLogo, shortCode: "SH", categoryHint: "Commerce Platform" },
-  MongoDB: { shortCode: "MG", categoryHint: "Document Database" },
+  MongoDB: { icon: mongodbLogo, shortCode: "MG", categoryHint: "Document Database" },
   HTML: { icon: htmlLogo, shortCode: "HTML", categoryHint: "Semantic Markup" },
   CSS: { icon: cssLogo, shortCode: "CSS", categoryHint: "Responsive Layout" },
   Figma: { icon: figmaLogo, shortCode: "FG", categoryHint: "UI Design System" },
-  AWS: { shortCode: "AWS", categoryHint: "Cloud Infrastructure" },
-  "Google Cloud": { shortCode: "GCP", categoryHint: "Cloud Platform" },
-  "Microsoft Azure": { shortCode: "AZ", categoryHint: "Enterprise Cloud" },
-  Docker: { shortCode: "DK", categoryHint: "Containerization" },
-  "GitHub Actions": { shortCode: "CI", categoryHint: "Automated CI/CD" },
-  Redis: { shortCode: "RD", categoryHint: "In-Memory Cache & Queues" },
+  AWS: { icon: awsLogo, shortCode: "AWS", categoryHint: "Cloud Infrastructure" },
+  "Google Cloud": { icon: gcpLogo, shortCode: "GCP", categoryHint: "Cloud Platform" },
+  "Microsoft Azure": { icon: azureLogo, shortCode: "AZ", categoryHint: "Enterprise Cloud" },
+  Docker: { icon: dockerLogo, shortCode: "DK", categoryHint: "Containerization" },
+  "GitHub Actions": { icon: githubActionsLogo, shortCode: "CI", categoryHint: "Automated CI/CD" },
+  Redis: { icon: redisLogo, shortCode: "RD", categoryHint: "In-Memory Cache & Queues" },
   "Google Analytics 4": { icon: analyticsLogo, shortCode: "GA4", categoryHint: "Event Analytics" },
   "Google Search Console": { icon: seoLogo, shortCode: "GSC", categoryHint: "Search Diagnostics" },
   "Google Ads": { icon: seoLogo, shortCode: "GADS", categoryHint: "Search & PMax" },
-  "Meta Ads": { shortCode: "META", categoryHint: "Social Acquisition" },
+  "Meta Ads": { icon: metaLogo, shortCode: "META", categoryHint: "Social Acquisition" },
   "Google Tag Manager": { icon: analyticsLogo, shortCode: "GTM", categoryHint: "Tag Governance" },
   Semrush: { icon: seoLogo, shortCode: "SR", categoryHint: "Keyword & Audit Suite" },
   Ahrefs: { icon: seoLogo, shortCode: "AH", categoryHint: "Authority & Gap Research" },
-  Mailchimp: { shortCode: "MC", categoryHint: "Lifecycle Automation" },
+  Mailchimp: { icon: mailchimpLogo, shortCode: "MC", categoryHint: "Lifecycle Automation" },
 };
 
 export function getTechBadgeInfo(name: string): TechBadgeInfo {

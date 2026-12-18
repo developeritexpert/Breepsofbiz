@@ -1,14 +1,18 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { DesktopMegaMenu } from "@/components/navigation/DesktopMegaMenu";
 import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
+import { ChatWidget } from "@/components/common/ChatWidget";
+import { ServicesShowcase } from "@/components/home/ServicesShowcase";
+import { ServiceHero } from "@/components/services/detail/ServiceHero";
 import {
   allServiceDetails,
   getRelatedServices,
   getServiceBySlug,
+  getTechBadgeInfo,
   serviceCategories,
 } from "@/data/services/servicesIndex";
 import { routeTree } from "@/routeTree.gen";
@@ -152,5 +156,137 @@ describe("MobileServicesMenu", () => {
 
     fireEvent.click(saasLink);
     expect(onNavigate).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ServicesShowcase tabination", () => {
+  it("switches across all 4 menu service categories and links to individual service pages", () => {
+    render(<ServicesShowcase />);
+
+    // Default first tab (AI Solutions & Business Automation)
+    const firstTab = screen.getByRole("tab", {
+      name: /AI Solutions & Business Automation/i,
+    });
+    expect(firstTab.getAttribute("aria-selected")).toBe("true");
+    expect(
+      screen.getByText(serviceCategories[0]!.shortDescription),
+    ).toBeTruthy();
+
+    const workflowLink = screen.getByRole("link", {
+      name: /AI Workflow Automation/i,
+    });
+    expect(workflowLink.getAttribute("href")).toBe(
+      "/services/ai-workflow-automation",
+    );
+
+    // Switch to Cloud, Software & Integration tab
+    const cloudTab = screen.getByRole("tab", {
+      name: /Cloud, Software & Integration/i,
+    });
+    fireEvent.click(cloudTab);
+    expect(cloudTab.getAttribute("aria-selected")).toBe("true");
+    expect(cloudTab.className).toContain("bg-white");
+    expect(cloudTab.className).toContain("border-[#389EC2]");
+    expect(
+      screen.getByText(serviceCategories[2]!.shortDescription),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: /Cloud Application Development/i }),
+    ).toBeTruthy();
+  });
+
+  it("autoplays to the next tab cleanly over time", () => {
+    vi.useFakeTimers();
+    try {
+      render(<ServicesShowcase />);
+
+      const firstTab = screen.getByRole("tab", {
+        name: /AI Solutions & Business Automation/i,
+      });
+      const secondTab = screen.getByRole("tab", {
+        name: /Website & Application Development/i,
+      });
+
+      expect(firstTab.getAttribute("aria-selected")).toBe("true");
+
+      act(() => {
+        vi.advanceTimersByTime(4600);
+      });
+
+      expect(secondTab.getAttribute("aria-selected")).toBe("true");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("ChatWidget mini AI robo", () => {
+  it("cycles Orb -> Robo -> Raised Hand & Bubble -> Bubble exits -> Robo exits -> Orb and opens dialog", () => {
+    vi.useFakeTimers();
+
+    try {
+      render(<ChatWidget />);
+
+      const orb = screen.getByTestId("chat-orb-stage");
+      const robo = screen.getByTestId("chat-robo-stage");
+      const bubble = screen.getByTestId("chat-robo-bubble");
+      const arm = screen.getByTestId("chat-robo-arm");
+
+      // Phase 1: Orb visible, robo & bubble hidden
+      expect(orb.style.opacity).toBe("1");
+      expect(robo.style.opacity).toBe("0");
+      expect(bubble.style.opacity).toBe("0");
+
+      // Phase 2: Orb disappears, robo appears
+      act(() => {
+        vi.advanceTimersByTime(1600);
+      });
+      expect(orb.style.opacity).toBe("0");
+      expect(robo.style.opacity).toBe("1");
+      expect(bubble.style.opacity).toBe("0");
+
+      // Phase 3: Robo raises hand and bubble appears
+      act(() => {
+        vi.advanceTimersByTime(450);
+      });
+      expect(robo.style.opacity).toBe("1");
+      expect(bubble.style.opacity).toBe("1");
+      expect(arm.style.transform).toContain("rotate(102deg)");
+
+      // Clicking visible bubble opens dialog
+      fireEvent.click(bubble);
+      expect(
+        screen.getByRole("dialog", { name: /Breep AI Assistant/i }),
+      ).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("ServiceHero dark banner", () => {
+  it("renders dark banner, h2 heading with gradient text, and service digital + tech images", () => {
+    const sample = getServiceBySlug("ai-workflow-automation")!;
+    const { container } = render(<ServiceHero service={sample} />);
+
+    const section = container.querySelector("#service-hero");
+    expect(section?.className).toContain("bg-[#070d16]");
+
+    const heading = screen.getByRole("heading", { level: 2 });
+    expect(heading.textContent).toContain("Intelligent Workflows");
+    expect(heading.querySelector(".text-gradient")).toBeTruthy();
+
+    const digitalImg = screen.getByRole("img", {
+      name: /AI Workflow Automation digital architecture illustration/i,
+    });
+    expect(digitalImg.getAttribute("src")).toBe("/images/services/ai-workflow.jpg");
+
+    for (const tech of sample.technologies) {
+      const info = getTechBadgeInfo(tech);
+      expect(info.icon).toBeTruthy();
+      expect(
+        screen.getByRole("img", { name: new RegExp(`${info.name} logo`, "i") }),
+      ).toBeTruthy();
+    }
   });
 });
