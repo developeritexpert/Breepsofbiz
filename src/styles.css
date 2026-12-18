@@ -765,15 +765,146 @@
   animation: dlSweep 1.15s ease-in-out infinite;
 }
 
+/* Chatbot Orb Continuous Motion + Eye Blink */
+@keyframes aiOrbitSpinA {
+  from {
+    transform: rotate(-28deg);
+  }
+
+  to {
+    transform: rotate(332deg);
+  }
+}
+
+@keyframes aiOrbitSpinB {
+  from {
+    transform: rotate(34deg);
+  }
+
+  to {
+    transform: rotate(-326deg);
+  }
+}
+
+@keyframes aiOrbitSpinC {
+  from {
+    transform: rotate(90deg);
+  }
+
+  to {
+    transform: rotate(450deg);
+  }
+}
+
+@keyframes aiCoreBreathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes aiRingSweep {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes aiRoboWaveGentle {
+  0%,
+  100% {
+    transform: rotate(96deg);
+  }
+
+  50% {
+    transform: rotate(112deg);
+  }
+}
+
+@keyframes aiRoboBlink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  47% {
+    transform: scaleY(0.14);
+  }
+}
+
+.ai-orbit-a {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: aiOrbitSpinA 14s linear infinite;
+}
+
+.ai-orbit-b {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: aiOrbitSpinB 19s linear infinite;
+}
+
+.ai-orbit-c {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: aiOrbitSpinC 24s linear infinite;
+}
+
+.ai-core-breathe {
+  transform-origin: 50% 50%;
+  transform-box: view-box;
+  animation: aiCoreBreathe 3.2s ease-in-out infinite;
+}
+
+.ai-ring-sweep {
+  animation: aiRingSweep 4.5s linear infinite;
+}
+
+.ai-arm-waving {
+  animation: aiRoboWaveGentle 0.85s ease-in-out infinite;
+}
+
+.ai-robo-blink {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: aiRoboBlink 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-orbit-a,
+  .ai-orbit-b,
+  .ai-orbit-c,
+  .ai-core-breathe,
+  .ai-ring-sweep,
+  .ai-arm-waving,
+  .ai-robo-blink {
+    animation: none !important;
+  }
+}
+
 /* ==========================================================================
    3. Responsive & Interaction Media Queries (unique, strict sequential order)
    ========================================================================== */
 
-/* Sticky service cards: simple vertical stack <= 575px, sticky from 576px+ */
-@media (min-width: 576px) {
-  .sticky-card {
-    position: sticky;
-    top: calc(96px + var(--sticky-index, 0) * 48px);
+/* >= 1600px */
+@media (min-width: 1600px) {
+  h1 + p:not(.text-xs):not(.text-sm):not([class*="text-["]),
+  h2 + p:not(.text-xs):not(.text-sm):not([class*="text-["]) {
+    font-size: 20px;
+  }
+}
+
+/* >= 1200px */
+@media (min-width: 1200px) {
+  #courses {
+    padding-top: 20px;
   }
 }
 
@@ -822,7 +953,6 @@
 /* 1200px – 1599px */
 @media (min-width: 1200px) and (max-width: 1599px) {
 
-  #courses,
   #why-choose-us {
     padding-top: 0;
   }
@@ -854,6 +984,10 @@
   }
 
   .home-hero-actions {
+    margin-top: 24px;
+  }
+
+  .home-hero-stats {
     margin-top: 24px;
   }
 
@@ -913,72 +1047,6 @@
     h6 {
       font-size: 17px;
     }
-  }
-}
-
-/* 576px – 1199px (compact sticky cards only) */
-@media (min-width: 576px) and (max-width: 1199px) {
-  .sticky-cards-stack {
-    gap: 16px;
-  }
-
-  .sticky-card {
-    top: calc(68px + var(--sticky-index, 0) * 30px);
-  }
-
-  .sticky-card-strip {
-    padding: 8px 18px;
-  }
-
-  .sticky-card-strip-title {
-    font-size: 13px;
-    line-height: 1.25;
-  }
-
-  .sticky-card-body {
-    padding: 20px 24px;
-    gap: 14px;
-  }
-
-  .sticky-card-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .sticky-card-short {
-    font-size: 13px;
-  }
-
-  .sticky-card h3 {
-    margin-top: 8px;
-    font-size: 21px;
-    line-height: 1.22;
-  }
-
-  .sticky-card p {
-    margin-top: 6px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .sticky-card-cta {
-    margin-top: 32px;
-  }
-
-  .sticky-card-cta .cta,
-  .sticky-card-cta .btn-cta {
-    padding: 8px 18px;
-    font-size: 13px;
-  }
-
-  .sticky-card-list {
-    gap: 6px;
-  }
-
-  .sticky-card-item {
-    padding: 7px 12px;
-    font-size: 13px;
-    border-radius: 10px;
   }
 }
 
@@ -1151,10 +1219,6 @@
 
   button:not(.faq-question):not(.cta):not(.btn-cta) {
     font-size: 14px;
-  }
-
-  .sticky-card h3 {
-    font-size: 20px;
   }
 
   .load-more-btn {

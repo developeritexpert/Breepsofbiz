@@ -401,19 +401,11 @@ export function Workflow() {
   return (
     <section id="workflow" className="bg-gradient-to-b from-[#F7F9FB] to-white py-12 lg:py-24">
       <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
-          <div>
-            <span className="text-5xl font-bold leading-none text-primary md:text-6xl">05</span>
-            <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Delivery Path
-            </span>
-          </div>
-          <div>
-            <h2>A clear path from idea to impact</h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              Every project follows four transparent stages so you always know what is being decided, what is built, and what ships next.
-            </p>
-          </div>
+        <div className="mx-auto max-w-2xl text-center min-[1600px]:max-w-5xl">
+          <h2>A clear path from idea to impact</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Every project follows four transparent stages so you always know what is being decided, what is built, and what ships next.
+          </p>
         </div>
 
         {/* Multi-Layer System Architecture Canvas */}

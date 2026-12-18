@@ -25,20 +25,12 @@ export function CoursesPreview() {
   return (
     <section id="courses" className="bg-white py-12 lg:py-24">
       <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-[0.42fr_1fr]">
-          <div>
-            <span className="text-5xl font-bold leading-none text-primary md:text-6xl">02</span>
-            <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Academy
-            </span>
-          </div>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2>Courses that build real-world skills</h2>
-              <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-                Practical, project-based training taught by engineers, designers, and marketers who build these systems every day.
-              </p>
-            </div>
+        <div className="mx-auto max-w-2xl text-center min-[1600px]:max-w-5xl">
+          <h2>Courses that build real-world skills</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Practical, project-based training taught by engineers, designers, and marketers who build these systems every day.
+          </p>
+          <div className="mt-6 flex justify-center">
             <CtaLink to="/courses" variant="outline">View All Courses</CtaLink>
           </div>
         </div>
