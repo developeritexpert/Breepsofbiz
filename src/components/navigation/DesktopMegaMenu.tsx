@@ -208,7 +208,7 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
           >
             <div
               className={cn(
-                "grid grid-cols-1 gap-6 md:grid-cols-[0.42fr_0.58fr] min-[992px]:grid-cols-[0.25fr_0.70fr_0.37fr] min-[992px]:gap-0 min-[992px]:divide-x",
+                "grid grid-cols-1 gap-6 md:grid-cols-[0.42fr_0.58fr] min-[992px]:grid-cols-[0.35fr_0.60fr_0.37fr] min-[992px]:gap-0 min-[992px]:divide-x",
                 isLight ? "min-[992px]:divide-border" : "min-[992px]:divide-white/10",
               )}
             >
