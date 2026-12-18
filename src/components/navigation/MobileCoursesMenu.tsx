@@ -61,24 +61,6 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
       >
         <div className="overflow-hidden">
           <div className="space-y-2 px-2 pb-3 pt-1">
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-white px-2.5 py-2">
-              <button
-                type="button"
-                onClick={() => setCoursesOpen(false)}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-              >
-                <ChevronLeft className="size-3.5" />
-                Back
-              </button>
-              <Link
-                to="/courses"
-                onClick={onNavigate}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-[#389EC2] transition-colors hover:bg-[#389EC2]/8"
-              >
-                All Courses
-                <ArrowUpRight className="size-3.5" />
-              </Link>
-            </div>
 
             <div className="space-y-1.5">
               {courses.map((course) => {
@@ -90,8 +72,8 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
                   <div
                     key={course.slug}
                     className={cn(
-                      "rounded-xl border transition-colors",
-                      isOpen ? "border-[#389EC2]/30 bg-white shadow-xs" : "border-border/60 bg-white/80",
+                      "rounded-xl  transition-colors",
+                      isOpen ? "border-[#389EC2]/30 " : "border-border/60 bg-white/80",
                     )}
                   >
                     <div className="flex min-h-[46px] items-center justify-between gap-1 px-2 py-1.5">
@@ -101,18 +83,18 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
                         onClick={onNavigate}
                         className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1 text-left"
                       >
-                        <span
+                        {/* <span
                           className={cn(
                             "grid size-8 shrink-0 place-items-center rounded-lg",
                             COURSE_TONE_BADGE[course.tone],
                           )}
                         >
                           <Icon className="size-4" aria-hidden="true" />
-                        </span>
+                        </span> */}
                         <span className="min-w-0 flex-1">
-                          <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                          {/* <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             {course.category}
-                          </span>
+                          </span> */}
                           <span className="block truncate text-[13px] font-semibold text-[#1D1E20]">
                             {course.title}
                           </span>
@@ -126,16 +108,11 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
                         aria-label={`Toggle ${course.title} overview`}
                         className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted/60"
                       >
-                        <ChevronDown
-                          className={cn(
-                            "size-4 transition-transform duration-200 motion-reduce:transition-none",
-                            isOpen && "rotate-180 text-[#389EC2]",
-                          )}
-                        />
+
                       </button>
                     </div>
 
-                    <div
+                    {/* <div
                       id={panelId}
                       className={cn(
                         "grid transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none",
@@ -159,14 +136,10 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
                             <ArrowUpRight className="size-3.5" />
                           </Link>
 
-                          {isOpen && (
-                            <div className="mt-2.5">
-                              <CourseLearningJourneyVisual course={course} theme="light" compact />
-                            </div>
-                          )}
+                         
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 );
               })}

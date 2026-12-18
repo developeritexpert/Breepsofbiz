@@ -208,7 +208,7 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
           >
             <div
               className={cn(
-                "grid grid-cols-1 gap-6 md:grid-cols-[0.42fr_0.58fr] min-[992px]:grid-cols-[0.25fr_0.38fr_0.37fr] min-[992px]:gap-0 min-[992px]:divide-x",
+                "grid grid-cols-1 gap-6 md:grid-cols-[0.42fr_0.58fr] min-[992px]:grid-cols-[0.25fr_0.70fr_0.37fr] min-[992px]:gap-0 min-[992px]:divide-x",
                 isLight ? "min-[992px]:divide-border" : "min-[992px]:divide-white/10",
               )}
             >
@@ -270,7 +270,7 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
                             <span className="flex min-w-0 items-center gap-1.5">
                               <span
                                 className={cn(
-                                  "font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition-colors duration-200 min-[1600px]:text-[15px] ",
+                                  "font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition-colors duration-200 min-[1600px]:text-[15px] min-[1600px]:letter-spacing",
                                   isActive
                                     ? tone.num
                                     : isLight

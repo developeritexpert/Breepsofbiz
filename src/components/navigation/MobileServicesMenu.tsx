@@ -63,25 +63,6 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
       >
         <div className="overflow-hidden">
           <div className="space-y-2 px-2 pb-3 pt-1">
-            {/* Back / overview header row */}
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-white px-2.5 py-2">
-              <button
-                type="button"
-                onClick={() => setServicesOpen(false)}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-              >
-                <ChevronLeft className="size-3.5" />
-                Back
-              </button>
-              <Link
-                to="/services"
-                onClick={onNavigate}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-[#389EC2] transition-colors hover:bg-[#389EC2]/8"
-              >
-                All Services
-                <ArrowUpRight className="size-3.5" />
-              </Link>
-            </div>
 
             {/* Category Accordions */}
             <div className="space-y-1.5">
@@ -95,7 +76,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                     key={category.id}
                     className={cn(
                       "rounded-xl border transition-colors",
-                      isOpen ? "border-[#389EC2]/30 bg-white shadow-xs" : "border-border/60 bg-white/80",
+                      isOpen ? "border-[#389EC2]/30" : "border-border/60 bg-white/80",
                     )}
                   >
                     <button
@@ -114,11 +95,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                         <Icon className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                          <span>{category.num}</span>
-                          <span>·</span>
-                          <span>{category.services.length} Services</span>
-                        </span>
+
                         <span className="block truncate text-[13px] font-semibold text-[#1D1E20]">
                           {category.name}
                         </span>
@@ -140,9 +117,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                     >
                       <div className="overflow-hidden">
                         <div className="border-t border-border/60 px-2 pb-2.5 pt-2">
-                          <p className="px-2 pb-2 text-xs leading-relaxed text-[#56585E]">
-                            {category.shortDescription}
-                          </p>
+
                           <div className="flex flex-col gap-0.5">
                             {category.services.map((service) => {
                               const ServiceIcon = getServiceIcon(service.slug, Icon);
@@ -180,11 +155,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                             <span>Explore {category.shortTitle}</span>
                             <ArrowUpRight className="size-3.5" />
                           </Link>
-                          {isOpen && (
-                            <div className="mt-2.5">
-                              <CategoryWorkflowVisual categoryId={category.id} theme="light" compact />
-                            </div>
-                          )}
+
                         </div>
                       </div>
                     </div>

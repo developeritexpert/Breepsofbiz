@@ -200,7 +200,7 @@ export function DesktopCoursesMegaMenu({
           >
             <div
               className={cn(
-                "grid grid-cols-1 gap-6 md:grid-cols-[0.44fr_0.56fr] min-[992px]:grid-cols-[0.30fr_0.34fr_0.36fr] min-[992px]:gap-0 min-[992px]:divide-x",
+                "grid grid-cols-1 gap-6 md:grid-cols-[0.44fr_0.56fr] min-[992px]:grid-cols-[0.30fr_0.50fr_0.36fr] min-[992px]:gap-0 min-[992px]:divide-x",
                 isLight ? "min-[992px]:divide-border" : "min-[992px]:divide-white/10",
               )}
             >
@@ -301,7 +301,7 @@ export function DesktopCoursesMegaMenu({
               </div>
 
               {/* COLUMN 2 (34%): Selected Course Overview */}
-              <div className="flex min-w-0 flex-col justify-between min-[992px]:px-6">
+              <div className="flex min-w-0 flex-col justify-between min-[992px]:px-6 ">
                 <div key={activeCourse.slug} className="mega-wf-stage-enter">
                   <div
                     className={cn(
@@ -446,7 +446,7 @@ export function DesktopCoursesMegaMenu({
               </div>
 
               {/* COLUMN 3 (36%): Animated Learning Journey */}
-              <div className="min-w-0 md:col-span-2 min-[992px]:col-span-1 min-[992px]:pl-6">
+              <div className="min-w-0 md:col-span-2 min-[992px]:col-span-1 min-[992px]:pl-6 ">
                 <CourseLearningJourneyVisual course={activeCourse} theme={theme} />
               </div>
             </div>
