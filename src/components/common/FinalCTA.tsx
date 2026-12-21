@@ -24,7 +24,11 @@ export function FinalCTA({
 
         <div className="flex flex-wrap gap-3 lg:justify-end">
           <CtaLink to="/contact" variant="primary">{primaryLabel}</CtaLink>
-          {showSecondary && <CtaLink to="/services" variant="outline">Explore Services</CtaLink>}
+          {showSecondary && (
+            <CtaLink to="/" hash="services" variant="outline">
+              Explore Services
+            </CtaLink>
+          )}
         </div>
       </div>
     </section>

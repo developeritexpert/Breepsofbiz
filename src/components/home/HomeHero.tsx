@@ -62,7 +62,7 @@ export function HomeHero() {
               train teams with real-world skills.
             </p>
             <div className="home-hero-actions mt-8 flex flex-wrap gap-3">
-              <CtaLink to="/services">Explore Services</CtaLink>
+              <CtaLink to="/" hash="services">Explore Services</CtaLink>
               <CtaLink
                 to="/courses"
                 variant="outline"

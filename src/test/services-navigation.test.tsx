@@ -86,14 +86,14 @@ describe("Services data integrity", () => {
 });
 
 describe("Services routes", () => {
-  it("matches /services and all 31 dynamic /services/$slug routes", () => {
+  it("does not expose /services index route and matches all 31 dynamic /services/$slug routes", () => {
     const router = createRouter({
       routeTree,
       context: { queryClient: new QueryClient() },
     });
 
     const overviewMatches = router.matchRoutes("/services");
-    expect(overviewMatches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(overviewMatches.at(-1)?.routeId).not.toBe("/services/");
 
     for (const service of allServiceDetails) {
       const detailMatches = router.matchRoutes(`/services/${service.slug}`);

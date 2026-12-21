@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
-import { services } from "@/data/services";
+import { serviceCategories } from "@/data/services/servicesIndex";
 import { courses } from "@/data/courses";
 
 export function Footer() {
@@ -64,9 +64,13 @@ export function Footer() {
           </FooterCol>
 
           <FooterCol title="Services">
-            {services.map((s) => (
-              <Link key={s.id} to="/services" hash={s.id}>
-                {s.title}
+            {serviceCategories.map((cat) => (
+              <Link
+                key={cat.id}
+                to="/services/$slug"
+                params={{ slug: cat.services[0]!.slug }}
+              >
+                {cat.name}
               </Link>
             ))}
           </FooterCol>

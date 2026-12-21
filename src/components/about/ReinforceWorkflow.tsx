@@ -82,7 +82,7 @@ const ABOUT_WORKFLOW_CONFIG: SystemWorkflowConfig = {
     convergedText: "All stages converged",
     processingText: "Processing ecosystem...",
     ctas: [
-      { label: "Explore Services", to: "/services", variant: "primary" },
+      { label: "Explore Services", to: "/", hash: "services", variant: "primary" },
       { label: "Explore Courses", to: "/courses", variant: "yellow" },
     ],
   },

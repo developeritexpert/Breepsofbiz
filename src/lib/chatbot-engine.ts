@@ -173,7 +173,7 @@ const INTENTS: IntentDefinition[] = [
     buildReply: () => {
       const webDev = chatbotKnowledge.services.find((s) => s.id === "web-development");
       if (!webDev) {
-        return { reply: "We build fast, secure, and scalable websites and web applications. Visit /services for details." };
+        return { reply: `We build fast, secure, and scalable websites and web applications. Visit ${chatbotKnowledge.websiteLinks.services} for details.` };
       }
       return {
         reply: `${webDev.title}: ${webDev.description}\n\nKey capabilities: ${webDev.features.join(", ")}.\nTechnologies: ${webDev.tech.join(", ")}.\n\n${chatbotKnowledge.businessInfo.timelines}`,

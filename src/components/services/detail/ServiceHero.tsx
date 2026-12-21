@@ -62,17 +62,11 @@ export function ServiceHero({ service }: { service: ServiceDetailData }) {
             Home
           </Link>
           <ChevronRight className="size-3.5 text-white/40" />
-          <Link to="/services" className="transition-colors hover:text-[#5BC9DF]">
+          <Link to="/" hash="services" className="transition-colors hover:text-[#5BC9DF]">
             Services
           </Link>
           <ChevronRight className="size-3.5 text-white/40" />
-          <Link
-            to="/services"
-            hash={service.categorySlug}
-            className="transition-colors hover:text-[#5BC9DF]"
-          >
-            {service.categoryName}
-          </Link>
+          <span className="text-white/75">{service.categoryName}</span>
           <ChevronRight className="size-3.5 text-white/40" />
           <span className="font-semibold text-white" aria-current="page">
             {service.title}
@@ -100,11 +94,12 @@ export function ServiceHero({ service }: { service: ServiceDetailData }) {
                 Discuss Your Project
               </CtaLink>
               <CtaLink
-                to="/services"
+                to="/"
+                hash="services"
                 variant="outline"
                 className="border-white/20 bg-white/[0.06] text-white hover:border-[#5BC9DF] hover:bg-white/10 hover:text-white"
               >
-                Explore Our Services
+                Explore Services
               </CtaLink>
             </div>
           </div>

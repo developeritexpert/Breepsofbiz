@@ -72,7 +72,7 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
   const closeTimerRef = useRef<number | null>(null);
 
   const isLight = theme === "light";
-  const isServicesRoute = pathname === "/services" || pathname.startsWith("/services/");
+  const isServicesRoute = pathname.startsWith("/services/");
   const activeCategory =
     serviceCategories.find((c) => c.id === activeCategoryId) ?? serviceCategories[0]!;
   const toneMap = isLight ? LIGHT_TONE_STYLES : DARK_TONE_STYLES;
@@ -141,14 +141,6 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
       onMouseLeave={handleScheduleClose}
     >
       <div ref={triggerWrapRef} className="inline-flex items-center">
-        <Link
-          to="/services"
-          className={cn(linkClass, "inline-flex items-center gap-1 pr-1.5")}
-          activeProps={activeClass}
-          onClick={() => setOpen(false)}
-        >
-          <span>Services</span>
-        </Link>
         <button
           ref={triggerBtnRef}
           type="button"
@@ -161,14 +153,12 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
             setOpen((prev) => !prev);
           }}
           className={cn(
-            "inline-flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-            isServicesRoute
-              ? activeClass.className
-              : !isLight
-                ? "text-white/80 hover:text-white"
-                : "text-foreground/75 hover:text-foreground",
+            linkClass,
+            "inline-flex cursor-pointer items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+            isServicesRoute && activeClass.className,
           )}
         >
+          <span>Services</span>
           <ChevronDown
             className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")}
           />
@@ -351,7 +341,8 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
                     </div>
 
                     <Link
-                      to="/services"
+                      to="/services/$slug"
+                      params={{ slug: activeCategory.services[0]!.slug }}
                       onClick={() => setOpen(false)}
                       tabIndex={open ? 0 : -1}
                       className={cn(
@@ -362,7 +353,7 @@ export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: Desk
                       )}
                     >
                       <Layers className={cn("size-3.5", isLight ? "text-primary" : "text-[#5BC9DF]")} />
-                      All Services
+                      Explore {activeCategory.shortTitle}
                     </Link>
                   </div>
 
