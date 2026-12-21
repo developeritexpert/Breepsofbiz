@@ -19,7 +19,7 @@ export function RelatedServices({ service }: { service: ServiceDetailData }) {
       >
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#389EC2]">
-            07 · Related Services
+            08 · Related Services
           </span>
           <h2 className="mt-2.5 text-[#1D1E20]">
             Complementary capabilities to pair with this solution.

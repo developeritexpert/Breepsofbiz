@@ -6,7 +6,7 @@ export function ServiceCapabilities({ service }: { service: ServiceDetailData })
   return (
     <section
       id="what-we-offer"
-      className="container-x border-b border-border/70 bg-[#F8FAFB] py-14 md:py-20"
+      className="container-x border-b border-border/70 py-14 md:py-20"
     >
       <div data-gsap-reveal className="max-w-2xl">
         <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#389EC2]">
