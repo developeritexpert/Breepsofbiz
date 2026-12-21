@@ -743,13 +743,16 @@ export function SystemWorkflowDiagram({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ro = new ResizeObserver(() => {
-      recomputeConnections();
-    });
-    ro.observe(canvas);
-    inputRefs.current.forEach((el) => el && ro.observe(el));
-    stageRefs.current.forEach((el) => el && ro.observe(el));
-    if (outputRef.current) ro.observe(outputRef.current);
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            recomputeConnections();
+          })
+        : null;
+    ro?.observe(canvas);
+    inputRefs.current.forEach((el) => el && ro?.observe(el));
+    stageRefs.current.forEach((el) => el && ro?.observe(el));
+    if (outputRef.current) ro?.observe(outputRef.current);
 
     window.addEventListener("resize", recomputeConnections);
     let cancelled = false;
@@ -759,7 +762,7 @@ export function SystemWorkflowDiagram({
 
     return () => {
       cancelled = true;
-      ro.disconnect();
+      ro?.disconnect();
       window.removeEventListener("resize", recomputeConnections);
     };
   }, [recomputeConnections]);

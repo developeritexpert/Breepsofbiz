@@ -7,7 +7,7 @@ export function ServiceCTA({ service }: { service: ServiceDetailData }) {
       title={service.cta.heading}
       text={service.cta.description}
       primaryLabel={service.cta.buttonLabel}
-      showSecondary={true}
+      showSecondary={false}
     />
   );
 }

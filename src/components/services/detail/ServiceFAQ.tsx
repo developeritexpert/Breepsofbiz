@@ -5,7 +5,7 @@ export function ServiceFAQ({ service }: { service: ServiceDetailData }) {
   return (
     <section
       id="service-faq"
-      className="container-x border-b border-border/70 bg-[#F8FAFB] py-14 md:py-20"
+      className="container-x border-b border-border/70 py-14 md:py-20"
     >
       <div
         data-gsap-reveal
@@ -13,7 +13,7 @@ export function ServiceFAQ({ service }: { service: ServiceDetailData }) {
       >
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#389EC2]">
-            08 · Frequently Asked Questions
+            09 · Frequently Asked Questions
           </span>
           <h2 className="mt-2.5 text-[#1D1E20]">
             Common questions about {service.title}.

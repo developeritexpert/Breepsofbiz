@@ -1,6 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
+import { Testimonials } from "@/components/home/Testimonials";
 import { RelatedServices } from "@/components/services/detail/RelatedServices";
+import { ServiceAiRelation } from "@/components/services/detail/ServiceAiRelation";
 import { ServiceBenefits } from "@/components/services/detail/ServiceBenefits";
 import { ServiceCTA } from "@/components/services/detail/ServiceCTA";
 import { ServiceCapabilities } from "@/components/services/detail/ServiceCapabilities";
@@ -8,8 +10,8 @@ import { ServiceFAQ } from "@/components/services/detail/ServiceFAQ";
 import { ServiceHero } from "@/components/services/detail/ServiceHero";
 import { ServiceIndustries } from "@/components/services/detail/ServiceIndustries";
 import { ServiceIntro } from "@/components/services/detail/ServiceIntro";
-import { ServiceProcess } from "@/components/services/detail/ServiceProcess";
 import { ServiceTechnologies } from "@/components/services/detail/ServiceTechnologies";
+import { ServiceWorkflowSection } from "@/components/services/detail/ServiceWorkflowSection";
 import { getServiceBySlug } from "@/data/services/servicesIndex";
 import { useGsapReveal } from "@/hooks/use-gsap-reveal";
 
@@ -51,10 +53,12 @@ function ServiceDetailPage() {
       <ServiceHero service={service} />
       <ServiceIntro service={service} />
       <ServiceCapabilities service={service} />
+      <ServiceAiRelation service={service} />
       <ServiceBenefits service={service} />
       <ServiceTechnologies service={service} />
-      <ServiceProcess service={service} />
+      <ServiceWorkflowSection service={service} />
       <ServiceIndustries service={service} />
+      <Testimonials />
       <RelatedServices service={service} />
       <ServiceFAQ service={service} />
       <ServiceCTA service={service} />

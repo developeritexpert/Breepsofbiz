@@ -7,12 +7,20 @@ import { DesktopMegaMenu } from "@/components/navigation/DesktopMegaMenu";
 import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
 import { ChatWidget } from "@/components/common/ChatWidget";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
+import { ServiceAiRelation } from "@/components/services/detail/ServiceAiRelation";
+import { ServiceCapabilities } from "@/components/services/detail/ServiceCapabilities";
+import { ServiceCTA } from "@/components/services/detail/ServiceCTA";
+import { ServiceFAQ } from "@/components/services/detail/ServiceFAQ";
 import { ServiceHero } from "@/components/services/detail/ServiceHero";
+import { ServiceIndustries } from "@/components/services/detail/ServiceIndustries";
+import { ServiceIntro } from "@/components/services/detail/ServiceIntro";
+import { ServiceTechnologies } from "@/components/services/detail/ServiceTechnologies";
+import { ServiceWorkflowSection } from "@/components/services/detail/ServiceWorkflowSection";
+import { serviceAiRelations } from "@/data/services/serviceAiRelations";
 import {
   allServiceDetails,
   getRelatedServices,
   getServiceBySlug,
-  getTechBadgeInfo,
   serviceCategories,
 } from "@/data/services/servicesIndex";
 import { routeTree } from "@/routeTree.gen";
@@ -264,29 +272,69 @@ describe("ChatWidget mini AI robo", () => {
   });
 });
 
-describe("ServiceHero dark banner", () => {
-  it("renders dark banner, h2 heading with gradient text, and service digital + tech images", () => {
-    const sample = getServiceBySlug("ai-workflow-automation")!;
+describe("ServiceHero & detail sections", () => {
+  it("renders full-width dark banner, h2 heading with gradient text, and bottom-right absolute service image", () => {
+    const sample = getServiceBySlug("ecommerce-website-development")!;
     const { container } = render(<ServiceHero service={sample} />);
 
     const section = container.querySelector("#service-hero");
     expect(section?.className).toContain("bg-[#070d16]");
 
     const heading = screen.getByRole("heading", { level: 2 });
-    expect(heading.textContent).toContain("Intelligent Workflows");
+    expect(heading.textContent).toContain("Fast Online Storefronts");
     expect(heading.querySelector(".text-gradient")).toBeTruthy();
 
-    const digitalImg = screen.getByRole("img", {
-      name: /AI Workflow Automation digital architecture illustration/i,
-    });
-    expect(digitalImg.getAttribute("src")).toBe("/images/services/ai-workflow.jpg");
+    const artwork = screen.getByTestId("service-hero-artwork");
+    expect(artwork.className).toContain("absolute");
+    expect(artwork.className).toContain("bottom-0");
+    expect(artwork.className).toContain("right-0");
 
-    for (const tech of sample.technologies) {
-      const info = getTechBadgeInfo(tech);
-      expect(info.icon).toBeTruthy();
-      expect(
-        screen.getByRole("img", { name: new RegExp(`${info.name} logo`, "i") }),
-      ).toBeTruthy();
+    const digitalImg = screen.getByRole("img", {
+      name: /E-commerce Website Development digital architecture illustration/i,
+    });
+    expect(digitalImg.getAttribute("src")).toBe("/images/services/web-commerce.jpg");
+  });
+
+  it("provides service-specific AI integration explanations for every single service", () => {
+    for (const service of allServiceDetails) {
+      expect(serviceAiRelations[service.slug]).toBeTruthy();
+      expect(serviceAiRelations[service.slug]!.pillars).toHaveLength(3);
     }
+  });
+
+  it("renders Multi-Layer System Architecture intro, AI relation, technologies, animated workflow, transparent sectors/capabilities/FAQ, and simple contact redirect CTA", () => {
+    const sample = getServiceBySlug("search-engine-optimization")!;
+    const { container } = render(
+      <>
+        <ServiceIntro service={sample} />
+        <ServiceCapabilities service={sample} />
+        <ServiceAiRelation service={sample} />
+        <ServiceTechnologies service={sample} />
+        <ServiceWorkflowSection service={sample} />
+        <ServiceIndustries service={sample} />
+        <ServiceFAQ service={sample} />
+        <ServiceCTA service={sample} />
+      </>,
+    );
+
+    expect(screen.getByText(/01 · Service Introduction & Architecture/i)).toBeTruthy();
+    expect(screen.getAllByText("What It Is").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("The Problem It Solves").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Why Businesses Need It").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("How Breep Sofbiz Helps").length).toBeGreaterThanOrEqual(1);
+
+    expect(screen.getByText(/SEO \+ AI Search/i)).toBeTruthy();
+    expect(screen.getByText(/05 · Technologies We Use/i)).toBeTruthy();
+    expect(screen.getByText(/06 · Animated Delivery Workflow/i)).toBeTruthy();
+    expect(screen.getByText(/07 · Used in Sectors/i)).toBeTruthy();
+
+    expect(container.querySelector("#what-we-offer")?.className).not.toContain("bg-[#F8FAFB]");
+    expect(container.querySelector("#industries-served")?.className).not.toContain("bg-[#F8FAFB]");
+    expect(container.querySelector("#service-faq")?.className).not.toContain("bg-[#F8FAFB]");
+
+    const contactCta = screen.getByRole("link", {
+      name: new RegExp(sample.cta.buttonLabel, "i"),
+    });
+    expect(contactCta.getAttribute("href")).toBe("/contact");
   });
 });
