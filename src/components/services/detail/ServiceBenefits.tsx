@@ -10,7 +10,7 @@ export function ServiceBenefits({ service }: { service: ServiceDetailData }) {
     >
       <div data-gsap-reveal className="max-w-2xl">
         <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#389EC2]">
-          03 · Features &amp; Benefits
+          04 · Features &amp; Benefits
         </span>
         <h2 className="mt-2.5 text-[#1D1E20]">
           Practical capabilities that translate into measurable business value.

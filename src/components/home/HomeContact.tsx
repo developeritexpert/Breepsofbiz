@@ -9,9 +9,17 @@ const topics = [
   "Courses & Training",
 ] as const;
 
-/** Inline contact & enquiry section placed directly after FAQ and before Footer. */
-export function HomeContact() {
-  const [selectedTopic, setSelectedTopic] = useState<(typeof topics)[number]>("Web & AI Project");
+type Topic = (typeof topics)[number];
+
+/** Inline contact & enquiry section placed directly before Footer. */
+export function HomeContact({
+  defaultTopic = "Web & AI Project",
+  serviceTitle,
+}: {
+  defaultTopic?: Topic;
+  serviceTitle?: string;
+} = {}) {
+  const [selectedTopic, setSelectedTopic] = useState<Topic>(defaultTopic);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -32,9 +40,15 @@ export function HomeContact() {
             <span className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <span className="h-px w-8 bg-current" /> Contact Us
             </span>
-            <h2>Have a project or course question? Let&apos;s talk.</h2>
+            <h2>
+              {serviceTitle
+                ? `Planning ${serviceTitle}? Let’s talk.`
+                : "Have a project or course question? Let’s talk."}
+            </h2>
             <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground">
-              Whether you want to build a website, integrate AI workflows, or join one of our 11 training tracks, reach out and our team will respond promptly.
+              {serviceTitle
+                ? `Share your goals for ${serviceTitle}, existing tools, and timeline — our team will prepare a tailored plan and next steps.`
+                : "Whether you want to build a website, integrate AI workflows, or join one of our 11 training tracks, reach out and our team will respond promptly."}
             </p>
 
             <div className="mt-8 space-y-4 border-t border-border pt-7">
@@ -162,7 +176,11 @@ export function HomeContact() {
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us about your project goals or which course batch you'd like to join..."
+                    placeholder={
+                      serviceTitle
+                        ? `Tell us about your requirements, integrations, or timeline for ${serviceTitle}...`
+                        : "Tell us about your project goals or which course batch you'd like to join..."
+                    }
                     className="mt-1.5 w-full rounded-xl border border-border bg-white px-4 py-2.5 text-base text-navy placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                   />
                 </div>
