@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
@@ -7,34 +7,140 @@ import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
 import { DesktopCoursesMegaMenu } from "@/components/navigation/DesktopCoursesMegaMenu";
 import { MobileCoursesMenu } from "@/components/navigation/MobileCoursesMenu";
 import { cn } from "@/lib/utils";
+import "./Header.css";
 
-const linkCls = "mobile-r10 rounded-full px-4 py-2 text-[16px] font-medium text-foreground/75 transition-colors hover:text-foreground";
-const darkLinkCls = "mobile-r10 rounded-full px-4 py-2 text-[16px] font-medium text-white/80 transition-colors hover:text-white";
-const activeCls = { className: "!text-primary" };
-const darkActiveCls = { className: "!text-[#5BC9DF]" };
+const linkCls = "mobile-r10 site-header-nav-link rounded-full px-4 py-2 text-[16px] font-medium";
+const activeCls = { className: "is-header-link-active" };
+
+function parseRgbLuminance(color: string): number | null {
+  const match = color.match(/rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)/i);
+  if (!match) return null;
+  const alpha = match[4] !== undefined ? Number(match[4]) : 1;
+  if (Number.isNaN(alpha) || alpha < 0.15) return null;
+  const r = Number(match[1]);
+  const g = Number(match[2]);
+  const b = Number(match[3]);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+function detectBannerIsDark(headerEl: HTMLElement | null, pathname: string): boolean {
+  const routeDefault = pathname === "/" || pathname.startsWith("/services/");
+  if (typeof document === "undefined" || typeof window === "undefined") {
+    return routeDefault;
+  }
+
+  const mainEl = document.querySelector<HTMLElement>("main");
+  const probeY = headerEl ? Math.max(12, Math.round(headerEl.getBoundingClientRect().height / 2)) : 32;
+  const probeX = Math.round(window.innerWidth / 2);
+  const stack = document.elementsFromPoint?.(probeX, probeY) ?? [];
+
+  const inspectNode = (startNode: HTMLElement): boolean | null => {
+    let current: HTMLElement | null = startNode;
+    while (current && current !== document.documentElement) {
+      const explicit = current.getAttribute("data-header-theme");
+      if (explicit === "dark") return true;
+      if (explicit === "light") return false;
+
+      const style = window.getComputedStyle(current);
+      const lum = parseRgbLuminance(style.backgroundColor);
+      if (lum !== null) {
+        return lum < 0.5;
+      }
+
+      if (current.tagName === "VIDEO" || current.querySelector(":scope > video")) {
+        return true;
+      }
+
+      if (current === mainEl) break;
+      current = current.parentElement;
+    }
+    return null;
+  };
+
+  // Only inspect elements inside <main> so overlays like DigitalLoader never skew detection
+  for (const node of stack) {
+    if (!(node instanceof HTMLElement)) continue;
+    if (headerEl && headerEl.contains(node)) continue;
+    if (mainEl && !mainEl.contains(node)) continue;
+
+    const detected = inspectNode(node);
+    if (detected !== null) return detected;
+  }
+
+  // Fallback: inspect the first hero/section element inside <main>
+  const firstHero = mainEl?.querySelector<HTMLElement>("section, [data-header-theme]") ?? mainEl?.firstElementChild;
+  if (firstHero instanceof HTMLElement) {
+    const detected = inspectNode(firstHero);
+    if (detected !== null) return detected;
+  }
+
+  return routeDefault;
+}
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<"services" | "courses" | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [bannerDark, setBannerDark] = useState(
+    () => pathname === "/" || pathname.startsWith("/services/"),
+  );
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useIsomorphicLayoutEffect(() => {
+    const syncHeaderState = () => {
+      const isScrolled = window.scrollY > 24;
+      setScrolled(isScrolled);
+      if (!isScrolled) {
+        const headerEl = document.querySelector<HTMLElement>("header.site-header");
+        setBannerDark(detectBannerIsDark(headerEl, pathname));
+      }
+    };
+
+    syncHeaderState();
+    const rafId = window.requestAnimationFrame(syncHeaderState);
+    const mainEl = document.querySelector("main");
+    const observer =
+      mainEl && typeof MutationObserver !== "undefined"
+        ? new MutationObserver(() => {
+            if (window.scrollY <= 24) {
+              syncHeaderState();
+            }
+          })
+        : null;
+    observer?.observe(mainEl!, { childList: true, subtree: true });
+
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
+    window.addEventListener("resize", syncHeaderState, { passive: true });
+    window.addEventListener("load", syncHeaderState);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener("scroll", syncHeaderState);
+      window.removeEventListener("resize", syncHeaderState);
+      window.removeEventListener("load", syncHeaderState);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setMobile(false);
+    setActiveMenu(null);
   }, [pathname]);
 
-  // Close on Escape and lock body scroll while mobile drawer is open
+  // Close mobile drawer on Escape and lock body scroll while mobile drawer or desktop dropdown is open
   useEffect(() => {
-    if (!mobile) return;
+    if (!mobile && activeMenu === null) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    if (!mobile) {
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -47,18 +153,19 @@ export function Header() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobile]);
+  }, [mobile, activeMenu]);
 
   const closeMobile = () => setMobile(false);
-  const darkHeader = (pathname === "/" || pathname.startsWith("/services/")) && !scrolled;
-  const navLinkCls = darkHeader ? darkLinkCls : linkCls;
-  const navActiveCls = darkHeader ? darkActiveCls : activeCls;
+  const darkHeader = !scrolled && bannerDark;
+  const navLinkCls = linkCls;
+  const navActiveCls = activeCls;
 
   return (
     <>
       <header
+        data-header-theme={darkHeader ? "dark" : "light"}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 w-full transition-all duration-300",
+          "site-header fixed inset-x-0 top-0 z-50 w-full transition-all duration-300",
           scrolled
             ? "bg-white/90 py-3 backdrop-blur-md shadow-[0_1px_0_0_rgba(15,23,42,0.06)]"
             : "bg-transparent py-4",
@@ -78,12 +185,20 @@ export function Header() {
                 linkClass={navLinkCls}
                 activeClass={navActiveCls}
                 theme={darkHeader ? "dark" : "light"}
+                open={activeMenu === "services"}
+                onOpenChange={(next) =>
+                  setActiveMenu(next ? "services" : activeMenu === "services" ? null : activeMenu)
+                }
               />
               <Link to="/projects" className={navLinkCls} activeProps={navActiveCls}>Projects</Link>
               <DesktopCoursesMegaMenu
                 linkClass={navLinkCls}
                 activeClass={navActiveCls}
                 theme={darkHeader ? "dark" : "light"}
+                open={activeMenu === "courses"}
+                onOpenChange={(next) =>
+                  setActiveMenu(next ? "courses" : activeMenu === "courses" ? null : activeMenu)
+                }
               />
               <Link to="/about" className={navLinkCls} activeProps={navActiveCls}>About</Link>
               <Link to="/contact" className={navLinkCls} activeProps={navActiveCls}>Contact</Link>
@@ -115,6 +230,19 @@ export function Header() {
           </div>
         </div>
       </header>
+
+      {/* Dynamic full-page backdrop overlay when a desktop mega menu is open */}
+      <div
+        onClick={() => setActiveMenu(null)}
+        aria-hidden="true"
+        style={{
+          backgroundColor: darkHeader ? "rgba(0, 0, 0, 0.45)" : "rgba(255, 255, 255, 0.55)",
+        }}
+        className={cn(
+          "fixed inset-0 z-40 hidden backdrop-blur-[2px] transition-opacity duration-200 min-[992px]:block motion-reduce:transition-none",
+          activeMenu !== null ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+        )}
+      />
 
       {/* Mobile overlay (sibling outside <header> so backdrop-filter never traps fixed positioning) */}
       <div

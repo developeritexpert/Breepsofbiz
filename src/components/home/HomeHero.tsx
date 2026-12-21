@@ -15,6 +15,7 @@ export function HomeHero() {
   return (
     <section
       id="hero"
+      data-header-theme="dark"
       className="home-hero relative overflow-x-clip bg-[#070d16] pb-12 pt-24 text-white sm:pt-28 xl:pb-14 xl:pt-36"
     >
       {/* Ambient studio glow & subtle dotted technical grid */}

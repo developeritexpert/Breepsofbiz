@@ -9,6 +9,7 @@ import {
 import { ArrowRight, CheckCircle2, Layers, X } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { PROJECT_BLUEPRINTS } from "@/components/projects/project-workflows";
+import { VertiqoArchitectureStack } from "@/components/projects/VertiqoArchitectureStack";
 import { cn } from "@/lib/utils";
 
 interface ProjectWorkflowModalProps {
@@ -222,127 +223,133 @@ export function ProjectWorkflowModal({
           </button>
         </div>
 
-        {/* Architecture Layers Strip */}
-        <div className="relative z-10 mt-6 grid grid-cols-1 items-center gap-3 xl:mt-7 xl:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          {blueprint.architectureLayers.map((layer, idx) => (
-            <div key={layer} className="contents">
-              <div className="flex items-center gap-3 rounded-lg border border-white/12 bg-[#0d1729] px-4 py-3">
-                <Layers
-                  className={cn(
-                    "size-4 shrink-0",
-                    idx === 1 ? "text-[#F79C23]" : "text-[#5BC9DF]",
-                  )}
-                  aria-hidden="true"
-                />
-                <div className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
-                    Layer 0{idx + 1}
-                  </span>
-                  <span className="block truncate text-xs font-semibold text-white">{layer}</span>
-                </div>
-              </div>
-              {idx < blueprint.architectureLayers.length - 1 && (
-                <ArrowRight
-                  className="mx-auto hidden size-4 text-[#5BC9DF]/70 xl:block"
-                  aria-hidden="true"
-                />
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Connected 4-Stage Workflow with Measured Segmented SVG Paths */}
-        <div ref={stageGridRef} className="relative z-10 mt-8">
-          {/* Segmented SVG Connectors: strictly between card edges, zero lines behind cards */}
-          {gridSize.width > 0 && gridSize.height > 0 && (
-            <svg
-              width={gridSize.width}
-              height={gridSize.height}
-              viewBox={`0 0 ${gridSize.width} ${gridSize.height}`}
-              className="pointer-events-none absolute inset-0 z-0"
-              aria-hidden="true"
-            >
-              {segments.map((seg, idx) => {
-                const stroke = seg.isFinalSegment ? "#F79C23" : "#5BC9DF";
-                const style = {
-                  "--dx": seg.x2 - seg.x1,
-                  "--dy": seg.y2 - seg.y1,
-                  animationDelay: `${idx * 0.35}s`,
-                } as CSSProperties;
-
-                return (
-                  <g key={seg.id}>
-                    <line
-                      x1={seg.x1}
-                      y1={seg.y1}
-                      x2={seg.x2}
-                      y2={seg.y2}
-                      stroke={stroke}
-                      strokeOpacity="0.65"
-                      strokeWidth="1.75"
-                      strokeDasharray="4 4"
-                      className="wf-seg-dash"
-                    />
-                    <circle cx={seg.x1} cy={seg.y1} r="2" fill={stroke} opacity="0.7" />
-                    <circle cx={seg.x2} cy={seg.y2} r="2" fill={stroke} opacity="0.7" />
-                    <circle
-                      cx={seg.x1}
-                      cy={seg.y1}
-                      r="3"
-                      fill={stroke}
-                      style={style}
-                      className="wf-seg-dot"
-                    />
-                  </g>
-                );
-              })}
-            </svg>
-          )}
-
-          {/* Opaque Solid Dark Navy Stage Cards (vertical below 991px, 4-col horizontal at 991px+) */}
-          <div className="relative z-10 grid grid-cols-1 gap-6 xl:grid-cols-4 xl:gap-5">
-            {blueprint.steps.map((s, idx) => {
-              const isFinal = idx === blueprint.steps.length - 1;
-              return (
-                <div
-                  key={s.step}
-                  ref={(el) => {
-                    cardRefs.current[idx] = el;
-                  }}
-                  className={cn(
-                    "flex flex-col justify-between rounded-xl border p-5 transition-colors",
-                    isFinal
-                      ? "border-[#F79C23]/65 bg-[#121626]"
-                      : "border-[#389EC2]/40 bg-[#0d1729] hover:border-[#5BC9DF]/70",
-                  )}
-                >
-                  <div>
-                    <span
+        {project.id === "vertiqo-group" ? (
+          <VertiqoArchitectureStack />
+        ) : (
+          <>
+            {/* Architecture Layers Strip */}
+            <div className="relative z-10 mt-6 grid grid-cols-1 items-center gap-3 xl:mt-7 xl:grid-cols-[1fr_auto_1fr_auto_1fr]">
+              {blueprint.architectureLayers.map((layer, idx) => (
+                <div key={layer} className="contents">
+                  <div className="flex items-center gap-3 rounded-lg border border-white/12 bg-[#0d1729] px-4 py-3">
+                    <Layers
                       className={cn(
-                        "inline-block font-mono text-xs font-bold tracking-[0.14em]",
-                        isFinal ? "text-[#F79C23]" : "text-[#5BC9DF]",
+                        "size-4 shrink-0",
+                        idx === 1 ? "text-[#F79C23]" : "text-[#5BC9DF]",
+                      )}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                        Layer 0{idx + 1}
+                      </span>
+                      <span className="block truncate text-xs font-semibold text-white">{layer}</span>
+                    </div>
+                  </div>
+                  {idx < blueprint.architectureLayers.length - 1 && (
+                    <ArrowRight
+                      className="mx-auto hidden size-4 text-[#5BC9DF]/70 xl:block"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Connected 4-Stage Workflow with Measured Segmented SVG Paths */}
+            <div ref={stageGridRef} className="relative z-10 mt-8">
+              {/* Segmented SVG Connectors: strictly between card edges, zero lines behind cards */}
+              {gridSize.width > 0 && gridSize.height > 0 && (
+                <svg
+                  width={gridSize.width}
+                  height={gridSize.height}
+                  viewBox={`0 0 ${gridSize.width} ${gridSize.height}`}
+                  className="pointer-events-none absolute inset-0 z-0"
+                  aria-hidden="true"
+                >
+                  {segments.map((seg, idx) => {
+                    const stroke = seg.isFinalSegment ? "#F79C23" : "#5BC9DF";
+                    const style = {
+                      "--dx": seg.x2 - seg.x1,
+                      "--dy": seg.y2 - seg.y1,
+                      animationDelay: `${idx * 0.35}s`,
+                    } as CSSProperties;
+
+                    return (
+                      <g key={seg.id}>
+                        <line
+                          x1={seg.x1}
+                          y1={seg.y1}
+                          x2={seg.x2}
+                          y2={seg.y2}
+                          stroke={stroke}
+                          strokeOpacity="0.65"
+                          strokeWidth="1.75"
+                          strokeDasharray="4 4"
+                          className="wf-seg-dash"
+                        />
+                        <circle cx={seg.x1} cy={seg.y1} r="2" fill={stroke} opacity="0.7" />
+                        <circle cx={seg.x2} cy={seg.y2} r="2" fill={stroke} opacity="0.7" />
+                        <circle
+                          cx={seg.x1}
+                          cy={seg.y1}
+                          r="3"
+                          fill={stroke}
+                          style={style}
+                          className="wf-seg-dot"
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+              )}
+
+              {/* Opaque Solid Dark Navy Stage Cards (vertical below 991px, 4-col horizontal at 991px+) */}
+              <div className="relative z-10 grid grid-cols-1 gap-6 xl:grid-cols-4 xl:gap-5">
+                {blueprint.steps.map((s, idx) => {
+                  const isFinal = idx === blueprint.steps.length - 1;
+                  return (
+                    <div
+                      key={s.step}
+                      ref={(el) => {
+                        cardRefs.current[idx] = el;
+                      }}
+                      className={cn(
+                        "flex flex-col justify-between rounded-xl border p-5 transition-colors",
+                        isFinal
+                          ? "border-[#F79C23]/65 bg-[#121626]"
+                          : "border-[#389EC2]/40 bg-[#0d1729] hover:border-[#5BC9DF]/70",
                       )}
                     >
-                      STAGE {s.step}
-                    </span>
+                      <div>
+                        <span
+                          className={cn(
+                            "inline-block font-mono text-xs font-bold tracking-[0.14em]",
+                            isFinal ? "text-[#F79C23]" : "text-[#5BC9DF]",
+                          )}
+                        >
+                          STAGE {s.step}
+                        </span>
 
-                    <h3 className="mt-2.5 text-base font-bold text-white">{s.title}</h3>
-                    <p className="mt-2 text-xs leading-relaxed text-white/70">
-                      {s.detail}
-                    </p>
-                  </div>
+                        <h3 className="mt-2.5 text-base font-bold text-white">{s.title}</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-white/70">
+                          {s.detail}
+                        </p>
+                      </div>
 
-                  <div className="mt-5 border-t border-white/10 pt-3 font-mono text-[11px] text-white/80">
-                    Deliverable:{" "}
-                    <span className={isFinal ? "font-semibold text-[#F79C23]" : "font-semibold text-[#5BC9DF]"}>
-                      {s.artifact}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                      <div className="mt-5 border-t border-white/10 pt-3 font-mono text-[11px] text-white/80">
+                        Deliverable:{" "}
+                        <span className={isFinal ? "font-semibold text-[#F79C23]" : "font-semibold text-[#5BC9DF]"}>
+                          {s.artifact}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </>
+        )}
 
         {/* Distinct Final Output Bar */}
         <div className="relative z-10 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#F79C23]/45 bg-[#121626] px-5 py-4">
