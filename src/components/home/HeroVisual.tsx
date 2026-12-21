@@ -12,8 +12,7 @@ interface OrbitCapability {
   accent: string;
   pillPos: string;
   icon: typeof Code2;
-  to: "/services" | "/courses";
-  hash?: string;
+  serviceSlug?: string;
 }
 
 const CAPABILITIES: readonly OrbitCapability[] = [
@@ -26,8 +25,7 @@ const CAPABILITIES: readonly OrbitCapability[] = [
     accent: "#5BC9DF",
     pillPos: "left-2 top-3 sm:left-4 sm:top-4",
     icon: Code2,
-    to: "/services",
-    hash: "web-development",
+    serviceSlug: "custom-web-application-development",
   },
   {
     id: "ai",
@@ -38,8 +36,7 @@ const CAPABILITIES: readonly OrbitCapability[] = [
     accent: "#F79C23",
     pillPos: "right-2 top-3 sm:right-4 sm:top-4",
     icon: Sparkles,
-    to: "/services",
-    hash: "ai-integration",
+    serviceSlug: "ai-agent-development",
   },
   {
     id: "academy",
@@ -50,7 +47,6 @@ const CAPABILITIES: readonly OrbitCapability[] = [
     accent: "#389EC2",
     pillPos: "bottom-3 left-1/2 -translate-x-1/2 sm:bottom-4",
     icon: GraduationCap,
-    to: "/courses",
   },
 ] as const;
 
@@ -261,13 +257,22 @@ export function HeroVisual() {
             <Cpu className="size-3.5" />
             {active.tag}
           </span>
-          <Link
-            to={active.to}
-            {...(active.hash ? { hash: active.hash } : {})}
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white/85 transition-colors hover:text-[#5BC9DF]"
-          >
-            Explore <ArrowUpRight className="size-3.5 text-[#5BC9DF]" />
-          </Link>
+          {active.serviceSlug ? (
+            <Link
+              to="/services/$slug"
+              params={{ slug: active.serviceSlug }}
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white/85 transition-colors hover:text-[#5BC9DF]"
+            >
+              Explore <ArrowUpRight className="size-3.5 text-[#5BC9DF]" />
+            </Link>
+          ) : (
+            <Link
+              to="/courses"
+              className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-white/85 transition-colors hover:text-[#5BC9DF]"
+            >
+              Explore <ArrowUpRight className="size-3.5 text-[#5BC9DF]" />
+            </Link>
+          )}
         </div>
 
         <div

@@ -42,7 +42,7 @@ export const businessInfo = {
 
 export const websiteLinks = {
   home: "/",
-  services: "/services",
+  services: "/#services",
   projects: "/projects",
   courses: "/courses",
   about: "/about",
@@ -72,7 +72,7 @@ export const knowledgeServices = services.map((s) => ({
   description: s.description,
   features: s.features,
   tech: s.tech,
-  path: `/services#${s.id}`,
+  path: websiteLinks.services,
 }));
 
 export const knowledgeCourses = courses.map((c) => ({

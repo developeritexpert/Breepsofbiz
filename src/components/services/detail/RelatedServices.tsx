@@ -27,10 +27,11 @@ export function RelatedServices({ service }: { service: ServiceDetailData }) {
         </div>
 
         <Link
-          to="/services"
+          to="/"
+          hash="services"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#389EC2] hover:text-[#1D1E20]"
         >
-          View all 31 services
+          Explore all services
           <ArrowRight className="size-4" />
         </Link>
       </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft } from "lucide-react";
 
 import { serviceCategories, type ServiceCategoryEntry } from "@/data/services/servicesIndex";
 import type { ServiceCategoryId } from "@/data/services/types";
@@ -28,31 +28,22 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
 
   return (
     <div className="rounded-xl bg-muted/40">
-      <div className="flex items-center justify-between gap-1">
-        <Link
-          to="/services"
-          onClick={onNavigate}
-          className="flex min-h-[44px] flex-1 items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
-          activeProps={{ className: "!bg-primary/10 !text-primary" }}
-        >
-          <span>Services</span>
-        </Link>
-        <button
-          type="button"
-          onClick={() => setServicesOpen((prev) => !prev)}
-          aria-expanded={servicesOpen}
-          aria-controls="mobile-services-accordion"
-          aria-label={servicesOpen ? "Collapse services categories" : "Expand services categories"}
-          className="mr-1 grid min-h-[44px] min-w-[44px] place-items-center rounded-lg text-foreground/75 transition-colors hover:bg-muted"
-        >
-          <ChevronDown
-            className={cn(
-              "size-4 transition-transform duration-200 motion-reduce:transition-none",
-              servicesOpen && "rotate-180",
-            )}
-          />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => setServicesOpen((prev) => !prev)}
+        aria-expanded={servicesOpen}
+        aria-controls="mobile-services-accordion"
+        aria-label={servicesOpen ? "Collapse services categories" : "Expand services categories"}
+        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-[15px] font-semibold text-foreground/80 transition-colors hover:bg-muted/70 hover:text-foreground"
+      >
+        <span>Services</span>
+        <ChevronDown
+          className={cn(
+            "size-4 transition-transform duration-200 motion-reduce:transition-none",
+            servicesOpen && "rotate-180",
+          )}
+        />
+      </button>
 
       <div
         id="mobile-services-accordion"
@@ -63,6 +54,20 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
       >
         <div className="overflow-hidden">
           <div className="space-y-2 px-2 pb-3 pt-1">
+            {/* Back / overview header row */}
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-white px-2.5 py-2">
+              <button
+                type="button"
+                onClick={() => setServicesOpen(false)}
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-md px-2 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+              >
+                <ChevronLeft className="size-3.5" />
+                Back
+              </button>
+              <span className="px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#389EC2]">
+                4 Categories · 31 Services
+              </span>
+            </div>
 
             {/* Category Accordions */}
             <div className="space-y-1.5">
@@ -145,17 +150,11 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                               );
                             })}
                           </div>
-                          <Link
-                            to="/services"
-                            hash={category.anchorId}
-                            onClick={onNavigate}
-                            tabIndex={isOpen ? 0 : -1}
-                            className="mt-1.5 flex min-h-[38px] items-center justify-between rounded-lg bg-[#F8FAFB] px-2.5 py-1.5 text-xs font-semibold text-[#389EC2] hover:bg-[#389EC2]/10"
-                          >
-                            <span>Explore {category.shortTitle}</span>
-                            <ArrowUpRight className="size-3.5" />
-                          </Link>
-
+                          {isOpen && (
+                            <div className="mt-2.5">
+                              <CategoryWorkflowVisual categoryId={category.id} theme="light" compact />
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>

@@ -50,7 +50,7 @@ export function Header() {
   }, [mobile]);
 
   const closeMobile = () => setMobile(false);
-  const darkHeader = pathname === "/" && !scrolled;
+  const darkHeader = (pathname === "/" || pathname.startsWith("/services/")) && !scrolled;
   const navLinkCls = darkHeader ? darkLinkCls : linkCls;
   const navActiveCls = darkHeader ? darkActiveCls : activeCls;
 

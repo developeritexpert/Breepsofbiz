@@ -67,7 +67,8 @@ export type WorkflowStageNode = {
 
 export type WorkflowOutputCta = {
   label: string;
-  to: "/services" | "/courses" | "/contact" | "/projects";
+  to: "/" | "/courses" | "/contact" | "/projects";
+  hash?: string;
   variant: "primary" | "yellow";
 };
 
@@ -1187,8 +1188,9 @@ export function SystemWorkflowDiagram({
                 <div className="mt-4 flex w-full flex-col gap-2 border-t border-white/10 pt-3.5">
                   {config.output.ctas.map((cta) => (
                     <Link
-                      key={cta.to}
+                      key={cta.label}
                       to={cta.to}
+                      {...(cta.hash ? { hash: cta.hash } : {})}
                       className={`btn-cta inline-flex w-full items-center justify-between rounded-[100px] border px-3.5 py-2 text-xs font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-navy ${
                         cta.variant === "yellow"
                           ? "border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)]"

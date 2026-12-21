@@ -46,7 +46,7 @@ function loadSession(): StoredSession {
 }
 
 const TOKEN_REGEX =
-  /(info@breepsofbiz\.com|\+91\s?\d{5}\s?\d{5}|\/(?:services(?:#[a-z0-9-]+)?|courses(?:\/[a-z0-9-]+)?|projects|about|contact)\b)/gi;
+  /(info@breepsofbiz\.com|\+91\s?\d{5}\s?\d{5}|\/(?:#services|services\/[a-z0-9-]+|courses(?:\/[a-z0-9-]+)?|projects|about|contact)\b)/gi;
 
 function renderChatContent(content: string): ReactNode {
   const parts = content.split(TOKEN_REGEX);
@@ -71,10 +71,18 @@ function renderChatContent(content: string): ReactNode {
       );
     }
 
-    if (part.startsWith("/services#")) {
-      const hash = part.slice("/services#".length);
+    if (part === "/#services") {
       return (
-        <Link key={idx} to="/services" hash={hash} className={linkCls}>
+        <Link key={idx} to="/" hash="services" className={linkCls}>
+          {part}
+        </Link>
+      );
+    }
+
+    if (part.startsWith("/services/")) {
+      const slug = part.slice("/services/".length);
+      return (
+        <Link key={idx} to="/services/$slug" params={{ slug }} className={linkCls}>
           {part}
         </Link>
       );
@@ -90,7 +98,6 @@ function renderChatContent(content: string): ReactNode {
     }
 
     if (
-      part === "/services" ||
       part === "/courses" ||
       part === "/projects" ||
       part === "/about" ||

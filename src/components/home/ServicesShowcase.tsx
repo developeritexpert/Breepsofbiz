@@ -206,8 +206,8 @@ export function ServicesShowcase() {
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
                   <CtaLink
-                    to="/services"
-                    hash={activeCategory.anchorId}
+                    to="/services/$slug"
+                    params={{ slug: activeCategory.services[0]!.slug }}
                     className="w-full justify-between sm:w-auto"
                   >
                     Explore {activeCategory.shortTitle}
