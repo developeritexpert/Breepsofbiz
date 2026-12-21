@@ -3,6 +3,7 @@ import { ArrowUpRight, RotateCcw, Workflow } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { Project } from "@/data/projects";
 import { PROJECT_BLUEPRINTS } from "@/components/projects/project-workflows";
+import { ProjectScreenshotSlideshow } from "@/components/projects/ProjectScreenshotSlideshow";
 import { CtaLink } from "@/components/common/Button";
 
 const HUE_GRADIENT: Record<Project["hue"], string> = {
@@ -30,6 +31,7 @@ export function ProjectModal({
 
   const blueprint = project ? PROJECT_BLUEPRINTS[project.id] : undefined;
   const hasVideo = Boolean(blueprint?.videoSrc || blueprint?.videoWebmSrc);
+  const gallery = project?.gallery;
 
   function handleReplay() {
     if (!videoRef.current) return;
@@ -73,11 +75,16 @@ export function ProjectModal({
                     Replay
                   </button>
                 </>
+              ) : gallery && gallery.length > 0 ? (
+                <ProjectScreenshotSlideshow
+                  title={project.title}
+                  slides={gallery}
+                />
               ) : project.image && !imgFailed ? (
                 <img
                   src={project.image}
                   alt={`${project.title} preview`}
-                  className="block h-full w-full object-cover"
+                  className="block h-full w-full object-cover object-top"
                   onError={() => setImgFailed(true)}
                 />
               ) : (

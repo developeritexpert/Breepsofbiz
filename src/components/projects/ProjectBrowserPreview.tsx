@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Film, Maximize2, Pause, Play, RotateCcw } from "lucide-react";
 import type { Project } from "@/data/projects";
 import type { ProjectBlueprint } from "@/components/projects/project-workflows";
+import { ProjectScreenshotSlideshow } from "@/components/projects/ProjectScreenshotSlideshow";
 import { cn } from "@/lib/utils";
 
 const HUE_SURFACE: Record<Project["hue"], string> = {
@@ -131,6 +132,11 @@ export function ProjectBrowserPreview({
               <source src={blueprint.videoSrc} type="video/mp4" />
             )}
           </video>
+        ) : project.gallery && project.gallery.length > 0 ? (
+          <ProjectScreenshotSlideshow
+            title={project.title}
+            slides={project.gallery}
+          />
         ) : project.image ? (
           <>
             <img

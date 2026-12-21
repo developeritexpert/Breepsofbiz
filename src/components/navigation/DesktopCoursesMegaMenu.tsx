@@ -11,6 +11,8 @@ interface DesktopCoursesMegaMenuProps {
   linkClass: string;
   activeClass: { className: string };
   theme?: MegaMenuTheme;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 const DARK_COURSE_TONES: Record<Course["tone"], { activeIcon: string; accent: string }> = {
@@ -53,8 +55,18 @@ export function DesktopCoursesMegaMenu({
   linkClass,
   activeClass,
   theme = "dark",
+  open: controlledOpen,
+  onOpenChange,
 }: DesktopCoursesMegaMenuProps) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === "function" ? next(open) : next;
+    if (controlledOpen === undefined) {
+      setInternalOpen(resolved);
+    }
+    onOpenChange?.(resolved);
+  };
   const [activeCourseSlug, setActiveCourseSlug] = useState(courses[0]!.slug);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -156,10 +168,8 @@ export function DesktopCoursesMegaMenu({
           className={cn(
             "inline-flex size-6 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
             isCoursesRoute
-              ? activeClass.className
-              : !isLight
-                ? "text-white/80 hover:text-white"
-                : "text-foreground/75 hover:text-foreground",
+              ? "text-[var(--header-link-active,#389ec2)]"
+              : "text-[var(--header-link-color,#1d1e20)] hover:text-[var(--header-link-hover,#0d141a)]",
           )}
         >
           <ChevronDown

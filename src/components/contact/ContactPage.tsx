@@ -201,7 +201,10 @@ export function ContactPage() {
   return (
     <div className="contact-page">
       {/* 1. Hero Section – Start Your Learning Journey */}
-      <section className="contact-page-hero pb-14 pt-28 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36">
+      <section
+        data-header-theme="light"
+        className="contact-page-hero pb-14 pt-28 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36"
+      >
         {/* <div aria-hidden="true" className="contact-page-grid-bg pointer-events-none absolute inset-0" /> */}
         <div className="container-x relative z-10">
           <div className="contact-page-fade-up max-w-3xl">

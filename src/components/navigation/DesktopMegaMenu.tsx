@@ -10,6 +10,8 @@ interface DesktopMegaMenuProps {
   linkClass: string;
   activeClass: { className: string };
   theme?: MegaMenuTheme;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 const DARK_TONE_STYLES: Record<
@@ -60,8 +62,22 @@ const LIGHT_TONE_STYLES: Record<
  * - Synchronizes dynamically with Header scroll/theme state ("dark" vs "light")
  * - Preserves selected category & workflow state smoothly across theme transitions
  */
-export function DesktopMegaMenu({ linkClass, activeClass, theme = "dark" }: DesktopMegaMenuProps) {
-  const [open, setOpen] = useState(false);
+export function DesktopMegaMenu({
+  linkClass,
+  activeClass,
+  theme = "dark",
+  open: controlledOpen,
+  onOpenChange,
+}: DesktopMegaMenuProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === "function" ? next(open) : next;
+    if (controlledOpen === undefined) {
+      setInternalOpen(resolved);
+    }
+    onOpenChange?.(resolved);
+  };
   const [activeCategoryId, setActiveCategoryId] = useState(serviceCategories[0]!.id);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 

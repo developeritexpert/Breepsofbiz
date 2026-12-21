@@ -45,7 +45,8 @@ export function ServiceHero({ service }: { service: ServiceDetailData }) {
   return (
     <section
       id="service-hero"
-      className="service-detail-hero relative overflow-hidden border-b border-white/10 bg-[#070d16] pb-32 pt-28 text-white max-[767px]:pb-40 max-[767px]:pt-24 sm:pt-32 md:pb-28 lg:pb-32 xl:pb-36 xl:pt-36"
+      data-header-theme="dark"
+      className="service-detail-hero relative overflow-x-clip border-b border-white/10 bg-[#070d16] pb-12 pt-28 text-white max-[767px]:pb-10 max-[767px]:pt-24 sm:pt-32 xl:pb-16 xl:pt-36"
     >
       {/* Ambient cyan & warm amber studio glow */}
       <div

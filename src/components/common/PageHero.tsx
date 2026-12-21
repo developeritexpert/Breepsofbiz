@@ -12,7 +12,11 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section id="page-hero" className="container-x bg-white pb-14 pt-36 md:pt-44">
+    <section
+      id="page-hero"
+      data-header-theme="light"
+      className="container-x bg-white pb-14 pt-36 md:pt-44"
+    >
       <div className="border-b border-border pb-12">
         {breadcrumb && <div className="mb-5">{breadcrumb}</div>}
         {/* <span className="hero-badge"><span className="dot" />{badge}</span> */}
