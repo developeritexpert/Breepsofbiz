@@ -81,7 +81,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                     key={category.id}
                     className={cn(
                       "rounded-xl border transition-colors",
-                      isOpen ? "border-[#389EC2]/30 bg-white shadow-xs" : "border-border/60 bg-white/80",
+                      isOpen ? "border-[#389EC2]/30" : "border-border/60 bg-white/80",
                     )}
                   >
                     <button
@@ -100,11 +100,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                         <Icon className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                          <span>{category.num}</span>
-                          <span>·</span>
-                          <span>{category.services.length} Services</span>
-                        </span>
+
                         <span className="block truncate text-[13px] font-semibold text-[#1D1E20]">
                           {category.name}
                         </span>
@@ -126,9 +122,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                     >
                       <div className="overflow-hidden">
                         <div className="border-t border-border/60 px-2 pb-2.5 pt-2">
-                          <p className="px-2 pb-2 text-xs leading-relaxed text-[#56585E]">
-                            {category.shortDescription}
-                          </p>
+
                           <div className="flex flex-col gap-0.5">
                             {category.services.map((service) => {
                               const ServiceIcon = getServiceIcon(service.slug, Icon);
