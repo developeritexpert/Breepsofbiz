@@ -49,7 +49,7 @@ function ServiceDetailPage() {
   const revealRef = useGsapReveal<HTMLDivElement>(service.slug);
 
   return (
-    <div ref={revealRef} className="bg-white">
+    <div ref={revealRef} className="service-detail-page bg-white">
       <ServiceHero service={service} />
       <ServiceIntro service={service} />
       <ServiceCapabilities service={service} />
