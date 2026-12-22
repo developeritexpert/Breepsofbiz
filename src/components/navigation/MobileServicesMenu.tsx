@@ -27,7 +27,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
   };
 
   return (
-    <div className="rounded-xl bg-muted/40">
+    <div className="rounded-xl ">
       <button
         type="button"
         onClick={() => setServicesOpen((prev) => !prev)}
@@ -55,7 +55,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
         <div className="overflow-hidden">
           <div className="space-y-2 px-2 pb-3 pt-1">
             {/* Back / overview header row */}
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-white px-2.5 py-2">
+            {/* <div className="flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-white px-2.5 py-2">
               <button
                 type="button"
                 onClick={() => setServicesOpen(false)}
@@ -67,7 +67,7 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
               <span className="px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#389EC2]">
                 4 Categories · 31 Services
               </span>
-            </div>
+            </div> */}
 
             {/* Category Accordions */}
             <div className="space-y-1.5">
@@ -150,11 +150,11 @@ export function MobileServicesMenu({ onNavigate }: MobileServicesMenuProps) {
                               );
                             })}
                           </div>
-                          {isOpen && (
+                          {/* {isOpen && (
                             <div className="mt-2.5">
                               <CategoryWorkflowVisual categoryId={category.id} theme="light" compact />
                             </div>
-                          )}
+                          )} */}
                         </div>
                       </div>
                     </div>

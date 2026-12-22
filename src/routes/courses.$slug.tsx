@@ -1,10 +1,15 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { FinalCTA } from "@/components/common/FinalCTA";
+import { CourseCareersSection } from "@/components/courses/CourseCareersSection";
 import { CourseCertificate } from "@/components/courses/CourseCertificate";
+import { CourseCurriculumSection } from "@/components/courses/CourseCurriculumSection";
+import { CourseFaqSection } from "@/components/courses/CourseFaqSection";
 import { CourseHero } from "@/components/courses/CourseHero";
-import { CurriculumWorkflow } from "@/components/courses/CurriculumWorkflow";
-import { courses } from "@/data/courses";
+import { CourseLearningWorkflow } from "@/components/courses/CourseLearningWorkflow";
+import { CourseOverviewSection } from "@/components/courses/CourseOverviewSection";
+import { CourseProjectsSection } from "@/components/courses/CourseProjectsSection";
+import { courses, getCourseDetail } from "@/data/courses";
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: ({ params }) => {
@@ -34,30 +39,20 @@ export const Route = createFileRoute("/courses/$slug")({
 function CoursePage() {
   const { slug } = Route.useLoaderData();
   const c = courses.find((x) => x.slug === slug)!;
+  const details = getCourseDetail(c);
 
   return (
     <div className="overflow-x-hidden bg-white">
       <CourseHero course={c} />
-      <section
-        id="course-details"
-        className="container-x grid gap-8 py-10 sm:gap-10 sm:py-12 lg:grid-cols-2 lg:gap-12 lg:py-16"
-      >
-        <div className="min-w-0">
-          <h2 className="text-2xl font-semibold sm:text-3xl">Overview</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground sm:mt-4">
-            {c.overview}
-          </p>
-        </div>
-        <div className="min-w-0">
-          <h3 className="text-xl font-semibold sm:text-2xl">What you&apos;ll learn</h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm sm:mt-4 sm:text-base">
-            {c.learn.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ul>
-        </div>
-        <CurriculumWorkflow modules={c.modules} />
-      </section>
+      <CourseOverviewSection course={c} details={details} />
+      <CourseCurriculumSection modules={details.detailedModules} />
+      <CourseLearningWorkflow
+        courseTitle={c.title}
+        stages={details.learningWorkflow}
+      />
+      <CourseProjectsSection projects={details.projects} />
+      <CourseCareersSection courseTitle={c.title} careers={details.careers} />
+      <CourseFaqSection courseTitle={c.title} faqs={details.faqs} />
       <CourseCertificate course={c} />
       <FinalCTA
         title={`Interested in ${c.title}?`}

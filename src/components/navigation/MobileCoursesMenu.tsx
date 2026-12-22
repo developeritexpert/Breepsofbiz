@@ -25,7 +25,7 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
   };
 
   return (
-    <div className="rounded-xl bg-muted/40">
+    <div className="rounded-xl">
       <div className="flex items-center justify-between gap-1">
         <Link
           to="/courses"
@@ -60,7 +60,7 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
         )}
       >
         <div className="overflow-hidden">
-          <div className="space-y-2 px-2 pb-3 pt-1">
+          <div className="space-y-2 px-2 pb-3 pt-1 ">
 
             <div className="space-y-1.5">
               {courses.map((course) => {
@@ -72,25 +72,25 @@ export function MobileCoursesMenu({ onNavigate }: MobileCoursesMenuProps) {
                   <div
                     key={course.slug}
                     className={cn(
-                      "rounded-xl  transition-colors",
+                      "rounded-xl border transition-colors",
                       isOpen ? "border-[#389EC2]/30 " : "border-border/60 bg-white/80",
                     )}
                   >
-                    <div className="flex min-h-[46px] items-center justify-between gap-1 px-2 py-1.5">
+                    <div className="flex min-h-[46px] items-center justify-between gap-1 px-2 py-1.5 ">
                       <Link
                         to="/courses/$slug"
                         params={{ slug: course.slug }}
                         onClick={onNavigate}
                         className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1 text-left"
                       >
-                        {/* <span
+                        <span
                           className={cn(
                             "grid size-8 shrink-0 place-items-center rounded-lg",
                             COURSE_TONE_BADGE[course.tone],
                           )}
                         >
                           <Icon className="size-4" aria-hidden="true" />
-                        </span> */}
+                        </span>
                         <span className="min-w-0 flex-1">
                           {/* <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             {course.category}

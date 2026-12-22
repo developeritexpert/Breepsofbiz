@@ -26,7 +26,7 @@ function Page() {
   const ref = useReveal<HTMLDivElement>();
   const [workflowOpen, setWorkflowOpen] = useState(false);
   const [workflowProjectId, setWorkflowProjectId] = useState<Project["id"]>(
-    projects[0]?.id ?? "nova-commerce",
+    projects[0]?.id ?? "",
   );
 
   function handleInspectWorkflow(id: Project["id"]) {

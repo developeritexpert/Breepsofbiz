@@ -37,7 +37,7 @@ const ENGAGEMENT_FORMATS: readonly EngagementFormat[] = [
     disciplines: "Web Designing · Web Development",
     deliverables: "Figma UI prototype, responsive frontend, technical SEO & launch setup",
     stack: ["Figma", "React", "TypeScript", "WordPress", "Technical SEO"],
-    projectIds: ["terra-studio", "nova-commerce"],
+    projectIds: ["localio", "vertiqo-group"],
     milestones: [
       { step: "Step 01", title: "Discovery Call & Scope", detail: "Align on audience, page structure, content goals, and target launch window." },
       { step: "Step 02", title: "Figma Screens & Review", detail: "Inspect clean responsive wireframes, typography hierarchy, and UI components." },
@@ -56,7 +56,7 @@ const ENGAGEMENT_FORMATS: readonly EngagementFormat[] = [
     disciplines: "AI Integration & Automation · Web Development",
     deliverables: "Custom architecture, APIs, AI workflow integration & QA verification",
     stack: ["React", "Node.js", "Python", "OpenAI", "PHP / Laravel", "Shopify"],
-    projectIds: ["pulse-assist", "metric-board"],
+    projectIds: ["nicerx", "beckn"],
     milestones: [
       { step: "Step 01", title: "Technical Brief & Architecture", detail: "Map workflows, data models, API integrations, and milestone schedule." },
       { step: "Step 02", title: "UI System & Prototype", detail: "Approve interface flows, dashboard states, and assistant touchpoints." },
@@ -75,7 +75,7 @@ const ENGAGEMENT_FORMATS: readonly EngagementFormat[] = [
     disciplines: "Digital Marketing · Web Maintenance",
     deliverables: "Monthly updates, SEO optimization, Meta/Google Ads & analytics reporting",
     stack: ["Google Analytics", "Technical SEO", "Meta Ads", "Google Ads", "React / WP"],
-    projectIds: ["bloom-growth", "urban-eats"],
+    projectIds: ["2adaddy", "mythology-tile"],
     milestones: [
       { step: "Step 01", title: "Audit & Baseline Setup", detail: "Review analytics tracking, technical SEO health, and conversion bottlenecks." },
       { step: "Step 02", title: "Growth & Care Plan", detail: "Prioritize site enhancements, landing pages, and channel campaign roadmap." },
@@ -288,7 +288,7 @@ export function EngagementMatrix() {
                         {proj.title}
                       </span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
-                        {proj.category} · {proj.tags.slice(0, 2).join(", ")}
+                        {proj.category} · {proj.technologies.slice(0, 2).join(", ")}
                       </span>
                     </div>
                   </Link>

@@ -91,7 +91,7 @@ export const knowledgeProjects = projects.map((p) => ({
   title: p.title,
   category: p.category,
   description: p.description,
-  tags: p.tags,
+  tags: p.technologies,
   path: websiteLinks.projects,
 }));
 

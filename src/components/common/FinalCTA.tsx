@@ -15,7 +15,7 @@ export function FinalCTA({
     <section id="final-cta" className="container-x bg-white py-14 lg:py-20">
       <div className="grid items-center gap-6 lg:gap-8 rounded-2xl border border-border bg-white p-4 lg:p-8 md:p-12 lg:grid-cols-[1.2fr_0.8fr] max-[767px]:rounded-[12px]">
         <div>
-          <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <span className="mb-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
             <span className="h-px w-8 bg-current" /> Start building
           </span>
           <h2>{title}</h2>

@@ -462,9 +462,8 @@ export function generateBotResponse(
   if (courseMatch?.course) {
     const isAlsoServiceTitle =
       courseMatch.course.slug === "web-development" ||
-      courseMatch.course.slug === "web-designing" ||
-      courseMatch.course.slug === "graphic-designing" ||
-      courseMatch.course.slug === "digital-marketing";
+      courseMatch.course.category === "Design" ||
+      courseMatch.course.category === "Marketing";
 
     if (!isAlsoServiceTitle || hasCourseCue || context.lastIntent === "courses_overview" || context.lastIntent === "course_specific") {
       const c = courseMatch.course;
