@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, RotateCcw, Workflow } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import type { Project } from "@/data/projects";
-import { PROJECT_BLUEPRINTS } from "@/components/projects/project-workflows";
+import { getProjectBlueprint, type Project } from "@/data/projects";
 import { ProjectScreenshotSlideshow } from "@/components/projects/ProjectScreenshotSlideshow";
 import { CtaLink } from "@/components/common/Button";
 
@@ -29,9 +28,9 @@ export function ProjectModal({
     setImgFailed(false);
   }, [project?.id]);
 
-  const blueprint = project ? PROJECT_BLUEPRINTS[project.id] : undefined;
+  const blueprint = project ? getProjectBlueprint(project) : undefined;
   const hasVideo = Boolean(blueprint?.videoSrc || blueprint?.videoWebmSrc);
-  const gallery = project?.gallery;
+  const gallery = project?.images;
 
   function handleReplay() {
     if (!videoRef.current) return;
@@ -49,7 +48,7 @@ export function ProjectModal({
                 <>
                   <video
                     ref={videoRef}
-                    poster={project.image}
+                    poster={project.thumbnail}
                     preload="metadata"
                     controls
                     autoPlay
@@ -80,9 +79,9 @@ export function ProjectModal({
                   title={project.title}
                   slides={gallery}
                 />
-              ) : project.image && !imgFailed ? (
+              ) : project.thumbnail && !imgFailed ? (
                 <img
-                  src={project.image}
+                  src={project.thumbnail}
                   alt={`${project.title} preview`}
                   className="block h-full w-full object-cover object-top"
                   onError={() => setImgFailed(true)}
@@ -97,7 +96,7 @@ export function ProjectModal({
                   <div>
                     <span className="block text-xl font-bold text-[#171717]">{project.title}</span>
                     <span className="mt-1 block text-xs text-[#667085]">
-                      {project.tags.join(" · ")}
+                      {project.technologies.join(" · ")}
                     </span>
                   </div>
                 </div>
@@ -112,7 +111,7 @@ export function ProjectModal({
               {project.description} This is an illustrative concept used to show our approach — real case studies will be added here.
             </DialogDescription>
             <div className="flex flex-wrap gap-2">
-              {project.tags.map((t) => (
+              {project.technologies.map((t) => (
                 <span key={t} className="mobile-r10 rounded-full border border-border px-3 py-1 text-xs font-medium">
                   {t}
                 </span>
@@ -125,7 +124,7 @@ export function ProjectModal({
                   href={blueprint.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto"
                 >
                   Visit Live Site
                   <ArrowUpRight className="size-3.5" />
@@ -139,7 +138,7 @@ export function ProjectModal({
                     onClose();
                     onExploreWorkflow(id);
                   }}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto sm:py-2.5"
+                  className="hidden w-full items-center justify-center gap-2 rounded-full border border-border bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] md:inline-flex md:w-auto md:py-2.5"
                 >
                   <Workflow className="size-3.5 text-[#389EC2]" />
                   Explore Project Workflow

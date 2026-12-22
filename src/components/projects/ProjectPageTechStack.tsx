@@ -73,7 +73,7 @@ export function ProjectPageTechStack() {
         {/* Editorial Heading */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <span className="mb-3 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-primary">
               <span className="h-px w-8 bg-current" />
               Project Stack
             </span>

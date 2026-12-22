@@ -18,14 +18,14 @@ export function ProjectHeroBanner({
       text="Explore interactive website previews, inspect the technologies behind each build, and open our system architecture popup to trace how every project moves from concept to launch."
     >
       <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <button
+        {/* <button
           type="button"
           onClick={onOpenWorkflow}
           className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#070d16] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#389EC2] sm:w-auto"
         >
           <Workflow className="size-4 text-[#5BC9DF]" />
           Explore Project Workflow
-        </button>
+        </button> */}
 
         <a
           href="#projects-explorer"

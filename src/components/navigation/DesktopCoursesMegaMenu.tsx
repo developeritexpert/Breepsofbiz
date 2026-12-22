@@ -238,7 +238,7 @@ export function DesktopCoursesMegaMenu({
                   </Link>
                 </div>
 
-                <div className="space-y-0.5" aria-label="Course catalog">
+                <div className="max-h-[420px] space-y-0.5 overflow-y-auto pr-1" aria-label="Course catalog">
                   {courses.map((course) => {
                     const Icon = getCourseIcon(course.slug, course.icon);
                     const isActive = course.slug === activeCourse.slug;

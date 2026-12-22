@@ -22,12 +22,12 @@ export function ProjectCard({
         className="flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-white text-left hover:border-primary/50"
       >
         <div>
-          {project.image && (
+          {project.thumbnail && (
             <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-white">
               <img
-                src={project.image}
+                src={project.thumbnail}
                 alt={`${project.title} preview`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
                 loading="lazy"
               />
             </div>
@@ -50,7 +50,7 @@ export function ProjectCard({
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-3.5">
           <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((t) => (
+            {project.technologies.map((t) => (
               <span
                 key={t}
                 className="mobile-r10 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-foreground/80"

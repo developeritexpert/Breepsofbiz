@@ -105,10 +105,10 @@ export function Header() {
     const observer =
       mainEl && typeof MutationObserver !== "undefined"
         ? new MutationObserver(() => {
-            if (window.scrollY <= 24) {
-              syncHeaderState();
-            }
-          })
+          if (window.scrollY <= 24) {
+            syncHeaderState();
+          }
+        })
         : null;
     observer?.observe(mainEl!, { childList: true, subtree: true });
 
@@ -296,7 +296,7 @@ export function Header() {
             to="/projects"
             onClick={closeMobile}
             className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
-            activeProps={{ className: "!bg-primary/10 !text-primary" }}
+            activeProps={{ className: " !text-primary" }}
           >
             <span>Projects</span>
           </Link>
@@ -312,7 +312,7 @@ export function Header() {
               to={to}
               onClick={closeMobile}
               className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold text-foreground/80 hover:bg-muted/70 hover:text-foreground"
-              activeProps={{ className: "!bg-primary/10 !text-primary" }}
+              activeProps={{ className: " !text-primary" }}
             >
               <span>{label}</span>
             </Link>

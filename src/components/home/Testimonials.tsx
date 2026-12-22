@@ -109,7 +109,7 @@ export function Testimonials() {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <Quote className="size-5 shrink-0 text-accent" aria-hidden="true" />
+                          {/* <Quote className="size-5 shrink-0 text-accent" aria-hidden="true" /> */}
                           <div className="flex items-center gap-0.5 text-[var(--color-accent-orange)]" aria-label="5 out of 5 stars">
                             {Array.from({ length: 5 }, (_, sIdx) => (
                               <Star key={sIdx} className="size-3.5 fill-current" aria-hidden="true" />

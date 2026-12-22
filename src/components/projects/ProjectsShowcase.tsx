@@ -1,10 +1,14 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, Workflow } from "lucide-react";
-import { projects, projectCategories, type Project } from "@/data/projects";
+import {
+  getProjectBlueprint,
+  projects,
+  projectCategories,
+  type Project,
+} from "@/data/projects";
 import { ProjectModal } from "@/components/projects/ProjectModal";
 import { ProjectBrowserPreview } from "@/components/projects/ProjectBrowserPreview";
-import { PROJECT_BLUEPRINTS } from "@/components/projects/project-workflows";
 import { TypingGradient } from "@/components/common/TypingGradient";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +31,7 @@ export function ProjectsShowcase({
         {/* Open editorial header + category filter */}
         <div className="flex flex-col gap-5 border-b border-slate-200/80 pb-7 sm:pb-8 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <span className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <span className="mb-3 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-primary">
               <span className="h-px w-8 bg-current" />
               Website Showcase
             </span>
@@ -64,8 +68,7 @@ export function ProjectsShowcase({
         <div className="divide-y divide-slate-200/80">
           {filtered.map((project, index) => {
             const num = String(index + 1).padStart(2, "0");
-            const blueprint =
-              PROJECT_BLUEPRINTS[project.id] ?? PROJECT_BLUEPRINTS["nova-commerce"]!;
+            const blueprint = getProjectBlueprint(project);
 
             return (
               <article
@@ -84,7 +87,7 @@ export function ProjectsShowcase({
 
                 {/* Open Editorial Presentation */}
                 <div className={cn("min-w-0", index % 2 === 1 && "xl:order-1")}>
-                  <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
+                  <div className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.14em]">
                     <span className="font-bold text-[#389EC2]">{num}</span>
                     <span className="text-muted-foreground">{project.category}</span>
                   </div>
@@ -112,8 +115,8 @@ export function ProjectsShowcase({
                   </ul>
 
                   {/* Technologies Used (inline labels, no boxed cards) */}
-                  <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted-foreground">
-                    {project.tags.map((tag) => (
+                  <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[13px] text-muted-foreground">
+                    {project.technologies.map((tag) => (
                       <span key={tag} className="inline-flex items-center gap-1.5">
                         <span className="size-1.5 rounded-full bg-[#389EC2]" />
                         {tag}
@@ -126,7 +129,7 @@ export function ProjectsShowcase({
                     <button
                       type="button"
                       onClick={() => onInspectWorkflow(project.id)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#070d16] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#389EC2] sm:w-auto sm:py-2.5"
+                      className="hidden w-full items-center justify-center gap-2 rounded-full bg-[#070d16] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#389EC2] md:inline-flex md:w-auto md:py-2.5"
                     >
                       <Workflow className="size-3.5 text-[#5BC9DF]" />
                       Explore Project Workflow
@@ -136,7 +139,7 @@ export function ProjectsShowcase({
                         href={blueprint.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-xs font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto sm:py-2.5"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-navy transition-colors hover:border-[#389EC2] hover:text-[#389EC2] sm:w-auto sm:py-2.5"
                       >
                         Visit Live Site
                         <ArrowUpRight className="size-3.5" />

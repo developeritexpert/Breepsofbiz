@@ -539,17 +539,39 @@ export function CourseLearningJourneyVisual({
       </div>
 
       <div className="my-2 overflow-hidden">
-        {course.slug === "web-development" && <WebDevJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
-        {course.slug === "artificial-intelligence" && <AiCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
-        {course.slug === "digital-marketing" && <MarketingCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
-        {course.slug === "web-designing" && <WebDesignJourney step={step} theme={theme} />}
-        {course.slug === "machine-learning" && <MlCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
-        {course.slug === "data-analytics" && <DataAnalyticsJourney step={step} theme={theme} />}
-        {course.slug === "mobile-app-development" && <MobileAppJourney step={step} theme={theme} />}
-        {course.slug === "php-development" && <PhpBackendJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
-        {course.slug === "graphic-designing" && <GraphicDesignJourney step={step} theme={theme} />}
-        {course.slug === "cloud-computing" && <CloudCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
-        {course.slug === "devops" && <DevOpsCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />}
+        {course.slug === "web-development" ? (
+          <WebDevJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.slug === "artificial-intelligence" ? (
+          <AiCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.slug === "digital-marketing" ? (
+          <MarketingCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.slug === "web-designing" ? (
+          <WebDesignJourney step={step} theme={theme} />
+        ) : course.slug === "machine-learning" ? (
+          <MlCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.slug === "data-analytics" ? (
+          <DataAnalyticsJourney step={step} theme={theme} />
+        ) : course.slug === "mobile-app-development" ? (
+          <MobileAppJourney step={step} theme={theme} />
+        ) : course.slug === "php-development" ? (
+          <PhpBackendJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.slug === "graphic-designing" ? (
+          <GraphicDesignJourney step={step} theme={theme} />
+        ) : course.slug === "cloud-computing" ? (
+          <CloudCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.slug === "devops" ? (
+          <DevOpsCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.category === "AI & Data" ? (
+          <AiCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.category === "Design" ? (
+          <WebDesignJourney step={step} theme={theme} />
+        ) : course.category === "Marketing" ? (
+          <MarketingCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : course.category === "Cloud & DevOps" ? (
+          <CloudCourseJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        ) : (
+          <WebDevJourney step={step} reducedMotion={reducedMotion} theme={theme} />
+        )}
       </div>
 
       <div

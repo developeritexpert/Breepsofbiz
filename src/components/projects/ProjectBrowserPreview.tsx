@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { Film, Maximize2, Pause, Play, RotateCcw } from "lucide-react";
-import type { Project } from "@/data/projects";
-import type { ProjectBlueprint } from "@/components/projects/project-workflows";
+import type { Project, ProjectBlueprint } from "@/data/projects";
 import { ProjectScreenshotSlideshow } from "@/components/projects/ProjectScreenshotSlideshow";
 import { cn } from "@/lib/utils";
 
@@ -115,7 +114,7 @@ export function ProjectBrowserPreview({
         {hasVideo ? (
           <video
             ref={videoRef}
-            poster={project.image}
+            poster={project.thumbnail}
             preload="metadata"
             muted
             autoPlay
@@ -132,23 +131,19 @@ export function ProjectBrowserPreview({
               <source src={blueprint.videoSrc} type="video/mp4" />
             )}
           </video>
-        ) : project.gallery && project.gallery.length > 0 ? (
+        ) : project.images.length > 0 ? (
           <ProjectScreenshotSlideshow
             title={project.title}
-            slides={project.gallery}
+            slides={project.images}
           />
-        ) : project.image ? (
+        ) : project.thumbnail ? (
           <>
             <img
-              src={project.image}
-              alt={`${project.title} static concept preview`}
-              className="block h-full w-full object-cover"
+              src={project.thumbnail}
+              alt={`${project.title} preview`}
+              className="block h-full w-full object-cover object-top"
               loading="lazy"
             />
-            {/* <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-1 font-mono text-[10px] font-medium text-navy shadow-xs">
-              <Film className="size-3 text-[#389EC2]" aria-hidden="true" />
-              Walkthrough recording pending
-            </span> */}
           </>
         ) : (
           <div

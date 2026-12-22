@@ -7,9 +7,13 @@ import {
   type CSSProperties,
 } from "react";
 import { ArrowRight, CheckCircle2, Layers, X } from "lucide-react";
-import { projects, type Project } from "@/data/projects";
-import { PROJECT_BLUEPRINTS } from "@/components/projects/project-workflows";
-import { VertiqoArchitectureStack } from "@/components/projects/VertiqoArchitectureStack";
+import {
+  getProjectArchitectureConfig,
+  getProjectBlueprint,
+  projects,
+  type Project,
+} from "@/data/projects";
+import { ProjectArchitectureStack } from "@/components/projects/ProjectArchitectureStack";
 import { cn } from "@/lib/utils";
 
 interface ProjectWorkflowModalProps {
@@ -137,9 +141,10 @@ export function ProjectWorkflowModal({
 
   if (!open) return null;
 
-  const project = projects.find((p) => p.id === projectId) ?? projects[0]!;
-  const blueprint =
-    PROJECT_BLUEPRINTS[project.id] ?? PROJECT_BLUEPRINTS["nova-commerce"]!;
+  const project = projects.find((p) => p.id === projectId) ?? projects[0];
+  if (!project) return null;
+  const blueprint = getProjectBlueprint(project);
+  const architectureConfig = getProjectArchitectureConfig(project);
 
   return (
     <div
@@ -199,7 +204,7 @@ export function ProjectWorkflowModal({
         />
 
         {/* Modal Header */}
-        <div className="relative z-10 flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="relative z-10 flex items-start justify-between gap-4 lg:border-b lg:border-white/10 pb-5">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5BC9DF]">
               <span className="size-1.5 rounded-full bg-[#5BC9DF]" />
@@ -223,8 +228,8 @@ export function ProjectWorkflowModal({
           </button>
         </div>
 
-        {project.id === "vertiqo-group" ? (
-          <VertiqoArchitectureStack />
+        {architectureConfig ? (
+          <ProjectArchitectureStack config={architectureConfig} />
         ) : (
           <>
             {/* Architecture Layers Strip */}
@@ -351,24 +356,24 @@ export function ProjectWorkflowModal({
           </>
         )}
 
-        {/* Distinct Final Output Bar */}
-        <div className="relative z-10 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#F79C23]/45 bg-[#121626] px-5 py-4">
-          <div className="flex items-start gap-3">
+        {/* Distinct Final Output Bar (minimal top-bordered section on mobile, boxed bar on desktop) */}
+        <div className="relative z-10 mt-6 flex flex-col items-start justify-between gap-2.5 border-t border-[#F79C23]/35 pt-4 lg:mt-8 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4 lg:rounded-xl lg:border lg:border-[#F79C23]/45 lg:bg-[#121626] lg:px-5 lg:py-4">
+          <div className="flex min-w-0 items-start gap-2.5 lg:gap-3">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#F79C23]" aria-hidden="true" />
-            <div>
+            <div className="min-w-0">
               <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F79C23]">
                 Final Outcome
               </span>
-              <span className="mt-0.5 block text-sm font-medium text-white">
+              <span className="mt-0.5 block break-words text-[13px] font-medium leading-relaxed text-white lg:text-sm">
                 {blueprint.outcome}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 font-mono text-[11px] text-white/70">
-            {project.tags.map((tag) => (
+          <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-white/65 lg:text-white/70">
+            {project.technologies.map((tag) => (
               <span key={tag} className="inline-flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-[#5BC9DF]" />
+                <span className="size-1.5 shrink-0 rounded-full bg-[#5BC9DF]" />
                 {tag}
               </span>
             ))}

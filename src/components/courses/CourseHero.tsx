@@ -76,10 +76,10 @@ export function CourseHero({ course }: { course: Course }) {
           <span aria-hidden="true" className="text-white/35">
             /
           </span>
-          <span className="text-white/75">{course.category}</span>
+          {/* <span className="text-white/75">{course.category}</span>
           <span aria-hidden="true" className="text-white/35">
             /
-          </span>
+          </span> */}
           <span className="font-semibold text-white" aria-current="page">
             {course.title}
           </span>

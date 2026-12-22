@@ -12,6 +12,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
+import { EXTENDED_COURSE_ICON_MAP } from "@/data/courses-extended";
 
 export const COURSE_ICON_MAP: Record<string, LucideIcon> = {
   "web-development": Code2,
@@ -25,6 +26,7 @@ export const COURSE_ICON_MAP: Record<string, LucideIcon> = {
   "graphic-designing": PenTool,
   "cloud-computing": Cloud,
   devops: Workflow,
+  ...EXTENDED_COURSE_ICON_MAP,
 };
 
 export function getCourseIcon(slug: string, fallback: LucideIcon = Code2): LucideIcon {
