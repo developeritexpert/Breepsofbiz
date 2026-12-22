@@ -89,12 +89,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Breep Sofbiz" },
       { name: "description", content: "Digital agency and technology company" },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Breep Sofbiz" },
       { property: "og:title", content: "Breep Sofbiz" },
       { property: "og:description", content: "Digital agency and technology company" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
