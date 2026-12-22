@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DesktopMegaMenu } from "@/components/navigation/DesktopMegaMenu";
 import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
 import { ChatWidget } from "@/components/common/ChatWidget";
+import { Footer } from "@/components/common/Footer";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
 import { ServiceAiRelation } from "@/components/services/detail/ServiceAiRelation";
 import { ServiceCapabilities } from "@/components/services/detail/ServiceCapabilities";
@@ -336,5 +337,23 @@ describe("ServiceHero & detail sections", () => {
       name: new RegExp(sample.cta.buttonLabel, "i"),
     });
     expect(contactCta.getAttribute("href")).toBe("/contact");
+  });
+});
+
+describe("Footer layout", () => {
+  it("divides 10 trending courses into 2 parts, includes View Courses button, and renders contact row below without Get in touch heading", () => {
+    render(<Footer />);
+
+    const part1 = screen.getByTestId("footer-courses-part-1");
+    const part2 = screen.getByTestId("footer-courses-part-2");
+    expect(part1.querySelectorAll("a")).toHaveLength(5);
+    expect(part2.querySelectorAll("a")).toHaveLength(5);
+
+    const viewCoursesBtn = screen.getByRole("link", { name: /View Courses/i });
+    expect(viewCoursesBtn.getAttribute("href")).toBe("/courses");
+
+    const contactRow = screen.getByTestId("footer-get-in-touch");
+    expect(contactRow.textContent).not.toContain("Get in touch");
+    expect(contactRow.textContent).toContain("info@breepsofbiz.com");
   });
 });

@@ -1,8 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { serviceCategories } from "@/data/services/servicesIndex";
-import { courses } from "@/data/courses";
+import { courses, type Course } from "@/data/courses";
+
+const FOOTER_TRENDING_COURSE_SLUGS = [
+  "artificial-intelligence",
+  "generative-ai-llm-development",
+  "ai-agent-development",
+  "web-development",
+  "full-stack-nextjs",
+  "machine-learning",
+  "data-analytics",
+  "cloud-computing",
+  "devops",
+  "ai-powered-digital-marketing",
+] as const;
+
+const footerCourses: Course[] = FOOTER_TRENDING_COURSE_SLUGS.map((slug) =>
+  courses.find((c) => c.slug === slug),
+).filter((c): c is Course => Boolean(c));
+
+const midpoint = Math.ceil(footerCourses.length / 2);
+const coursesPartOne = footerCourses.slice(0, midpoint);
+const coursesPartTwo = footerCourses.slice(midpoint);
 
 export function Footer() {
   return (
@@ -16,9 +37,10 @@ export function Footer() {
         }}
       />
 
-      <div className="container-x relative z-10 pb-14 lg:pb-8 pt-16 lg:pt-20">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.45fr_0.85fr_1.15fr_1.1fr_1.35fr] xl:gap-8">
-          <div className="md:col-span-2 lg:col-span-3 xl:col-span-1">
+      <div className="container-x relative z-10 pb-14 pt-16 lg:pb-8 lg:pt-20">
+        {/* Top Footer Row: Brand, Company, Services, and Courses split into 2 balanced columns */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[0.75fr_1.05fr_1.7fr] 2xl:grid-cols-[1.25fr_0.7fr_1.05fr_1.7fr] 2xl:gap-8">
+          <div className="md:col-span-2 lg:col-span-3 2xl:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs text-base leading-relaxed text-white/65">
               A digital agency and technology company building websites, applications, AI automation and marketing — and training the next generation of digital talent.
@@ -75,47 +97,79 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Courses">
-            {courses.map((c) => (
-              <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }}>
-                {c.title}
-              </Link>
-            ))}
-          </FooterCol>
-
-          <div>
-            <h5 className="mb-5 font-semibold text-white">Get in touch</h5>
-            <div className="flex flex-col gap-4 text-sm text-white/65">
-              <a
-                href="mailto:info@breepsofbiz.com"
-                className="flex items-start gap-2.5 hover:text-white"
+          <div className="md:col-span-2 lg:col-span-1">
+            <h5 className="mb-5 font-semibold text-white">Courses</h5>
+            <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+              <div
+                data-testid="footer-courses-part-1"
+                className="flex flex-col gap-3 text-sm text-white/65 [&_a]:w-fit [&_a:hover]:text-white"
               >
-                <Mail className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
-                <span>info@breepsofbiz.com</span>
-              </a>
-              <div className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
-                <div className="flex flex-col gap-1">
-                  <a href="tel:+917658877402" className="hover:text-white">
-                    +91 76588 77402
-                  </a>
-                  <a href="tel:+919915941692" className="hover:text-white">
-                    +91 99159 41692
-                  </a>
-                </div>
+                {coursesPartOne.map((c) => (
+                  <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }}>
+                    {c.title}
+                  </Link>
+                ))}
               </div>
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
-                <span className="leading-relaxed">
-                  Second floor, D-186, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055
-                </span>
+              <div
+                data-testid="footer-courses-part-2"
+                className="flex flex-col gap-3 text-sm text-white/65 [&_a]:w-fit [&_a:hover]:text-white"
+              >
+                {coursesPartTwo.map((c) => (
+                  <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }}>
+                    {c.title}
+                  </Link>
+                ))}
               </div>
+            </div>
+            <div className="mt-6">
+              <Link
+                to="/courses"
+                className="btn-cta inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#5BC9DF] hover:bg-[#5BC9DF] hover:text-[#0D141A]"
+              >
+                View Courses
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Contact Row directly below the navigation & course columns */}
+        <div
+          data-testid="footer-get-in-touch"
+          className="mt-10 border-t border-white/10 pt-8"
+        >
+          <div className="grid grid-cols-1 gap-6 text-sm text-white/65 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.45fr]">
+            <a
+              href="mailto:info@breepsofbiz.com"
+              className="flex items-start gap-2.5 hover:text-white"
+            >
+              <Mail className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
+              <span>info@breepsofbiz.com</span>
+            </a>
+
+            <div className="flex items-start gap-2.5">
+              <Phone className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                <a href="tel:+917658877402" className="hover:text-white">
+                  +91 76588 77402
+                </a>
+                <a href="tel:+919915941692" className="hover:text-white">
+                  +91 99159 41692
+                </a>
+              </div>
+            </div>
+
+            <div className="flex min-w-0 items-start gap-2.5 md:col-span-2 lg:col-span-1">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
+              <span className="max-w-xs leading-relaxed sm:max-w-sm lg:max-w-[380px]">
+                Second floor, D-186, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055
+              </span>
             </div>
           </div>
         </div>
 
         <div
-          className="pointer-events-none relative z-10 select-none overflow-hidden text-center font-bold leading-none tracking-[-0.06em] text-white/[0.06] mt-10 mb-5 sm:mt-12 sm:mb-6"
+          className="pointer-events-none relative z-10 mt-10 mb-5 select-none overflow-hidden text-center font-bold leading-none tracking-[-0.06em] text-white/[0.06] sm:mt-12 sm:mb-6"
           style={{ fontSize: "clamp(2.15rem, 11vw, 9.5rem)" }}
           aria-hidden="true"
         >
@@ -123,7 +177,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col-reverse items-center justify-between gap-4 border-t border-white/10 pt-6 text-white/55 sm:flex-row">
-          <div className="flex flex-wrap items-center justify-between w-full gap-x-5 gap-y-2 text-center text-sm sm:justify-between sm:text-left sm:text-base">
+          <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-2 text-center text-sm sm:text-left sm:text-base">
             <p className="text-sm">© {new Date().getFullYear()} Breep Sofbiz Private Limited. All rights reserved.</p>
             <div className="flex items-center gap-3 text-sm">
               <Link to="/privacy-policy" className="transition-colors hover:text-white">
@@ -133,18 +187,10 @@ export function Footer() {
                 •
               </span>
               <Link to="/terms-and-conditions" className="transition-colors hover:text-white">
-                Terms & Conditions
+                Terms &amp; Conditions
               </Link>
             </div>
           </div>
-          {/* <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0 })}
-            aria-label="Back to top"
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--color-accent-yellow)] text-[#0D141A] hover:brightness-110"
-          >
-            <ArrowUp className="size-4" />
-          </button> */}
         </div>
       </div>
     </footer>
