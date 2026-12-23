@@ -13,6 +13,7 @@ export function ServiceIntro({ service }: { service: ServiceDetailData }) {
   const workflowConfig: SystemWorkflowConfig = {
     idPrefix: `svc-${service.slug}`,
     sectionId: "service-overview",
+    desktopBreakpoint: "3xl",
     eyebrow: "01 · Service Introduction & Architecture",
     heading: `Understanding ${service.title}.`,
     description: service.shortDescription,

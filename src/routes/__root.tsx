@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -126,11 +127,43 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function RouteScrollManager() {
+  const { pathname, hash } = useRouterState({
+    select: (s) => ({ pathname: s.location.pathname, hash: s.location.hash }),
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if (hash) {
+      const targetId = hash.replace(/^#/, "");
+      const raf = window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const scrollTopNow = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    };
+
+    scrollTopNow();
+    const raf = window.requestAnimationFrame(scrollTopNow);
+    return () => window.cancelAnimationFrame(raf);
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <RouteScrollManager />
       <DigitalLoader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Header />

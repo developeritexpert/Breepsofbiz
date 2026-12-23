@@ -118,10 +118,10 @@ export function ServiceWorkflowSection({ service }: { service: ServiceDetailData
 
         {/* Connected multi-stage pipeline */}
         <div className="relative mt-7">
-          {/* Desktop animated SVG flow rail */}
+          {/* Desktop animated SVG flow rail (>= 1600px where all 5 cards fit on 1 row) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[10%] right-[10%] top-[28px] hidden h-6 overflow-hidden xl:block"
+            className="pointer-events-none absolute left-[10%] right-[10%] top-[28px] hidden h-6 overflow-hidden min-[1600px]:block"
           >
             <svg viewBox="0 0 1000 24" preserveAspectRatio="none" className="h-full w-full">
               <line
@@ -141,8 +141,8 @@ export function ServiceWorkflowSection({ service }: { service: ServiceDetailData
 
           <div
             className={cn(
-              "relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2",
-              stages.length >= 5 ? "xl:grid-cols-5" : "xl:grid-cols-4",
+              "relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3",
+              stages.length >= 5 ? "min-[1600px]:grid-cols-5" : "min-[1600px]:grid-cols-4",
             )}
           >
             {stages.map((stage, idx) => {

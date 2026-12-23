@@ -37,7 +37,7 @@ export function ServiceTechnologies({ service }: { service: ServiceDetailData })
 
           <div
             data-gsap-stagger
-            className="grid grid-cols-1 gap-3.5 min-[480px]:grid-cols-2 xl:grid-cols-3"
+            className="grid grid-cols-1 gap-3.5 min-[480px]:grid-cols-2 min-[1600px]:grid-cols-3"
           >
             {service.technologies.map((techName) => {
               const info = getTechBadgeInfo(techName);
