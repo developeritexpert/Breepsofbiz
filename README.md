@@ -1,24 +1,19 @@
-# Premium Background Refresh
+# Breep Sofbiz Web Platform
 
-do not use grid bg anywhere replace that with some other  high quality bg matching witrh thw current prompt
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7627076f-f481-4bd1-b080-4f615b78eab4).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Official web application for **Breep Sofbiz** — digital agency, AI automation studio, and practitioner-led technology academy.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm installed locally:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Scripts
+
+- `npm run dev` — Start local development server
+- `npm run build` — Build production client & SSR bundle
+- `npm test` — Run Vitest test suite
+- `npm run lint` — Run ESLint checks

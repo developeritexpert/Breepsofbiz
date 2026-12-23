@@ -1,14 +1,27 @@
-import { Aurora, Waves } from "./Backdrop";
-
-export function PageHero({ badge, title, text, children }: { badge: string; title: React.ReactNode; text: string; children?: React.ReactNode }) {
+export function PageHero({
+  badge,
+  title,
+  text,
+  breadcrumb,
+  children,
+}: {
+  badge: string;
+  title: React.ReactNode;
+  text: string;
+  breadcrumb?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
   return (
-    <section className="grain relative overflow-hidden pb-20 pt-40 md:pb-28 md:pt-48">
-      <Aurora />
-      <Waves light />
-      <div className="container-x relative z-10">
-        <span className="hero-badge" data-reveal><span className="dot" />{badge}</span>
-        <h1 data-reveal="1" className="mt-6 max-w-5xl text-5xl font-semibold leading-[1] md:text-7xl lg:text-8xl">{title}</h1>
-        <p data-reveal="2" className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{text}</p>
+    <section
+      id="page-hero"
+      data-header-theme="light"
+      className="container-x bg-white pb-14 pt-36 md:pt-44"
+    >
+      <div className="border-b border-border pb-12">
+        {breadcrumb && <div className="mb-5">{breadcrumb}</div>}
+        {/* <span className="hero-badge"><span className="dot" />{badge}</span> */}
+        <h1 className="mt-6 max-w-5xl">{title}</h1>
+        <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{text}</p>
         {children}
       </div>
     </section>

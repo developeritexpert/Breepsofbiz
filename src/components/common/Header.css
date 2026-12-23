@@ -1,0 +1,33 @@
+/* Scoped dynamic navigation link color tokens for Header */
+
+.site-header {
+  --header-link-color: #1d1e20;
+  --header-link-hover: #0d141a;
+  --header-link-active: var(--color-primary-blue, #389ec2);
+}
+
+.site-header[data-header-theme="dark"] {
+  --header-link-color: #ffffffcc;
+  --header-link-hover: #ffffff;
+  --header-link-active: #5bc9df;
+}
+
+.site-header-nav-link {
+  color: var(--header-link-color);
+  transition: color 250ms ease;
+}
+
+.site-header-nav-link:hover,
+.site-header-nav-link:focus-visible {
+  color: var(--header-link-hover);
+}
+
+.site-header-nav-link.is-header-link-active {
+  color: var(--header-link-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header-nav-link {
+    transition: none;
+  }
+}

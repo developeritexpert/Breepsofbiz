@@ -1,49 +1,97 @@
-import { Sparkles, Zap, TrendingUp } from "lucide-react";
 import { CtaLink } from "@/components/common/Button";
-import { Aurora, Waves } from "@/components/common/Backdrop";
 import { Counter } from "@/components/common/Counter";
+import { TypingGradient } from "@/components/common/TypingGradient";
+import { HeroVisual } from "@/components/home/HeroVisual";
+
+const heroStats = [
+  { to: 497, suffix: "+", label: "Projects Delivered" },
+  { to: 34, suffix: "K", label: "Worldwide Clients" },
+  { to: 35, suffix: "+", label: "Engineers & Designers" },
+  { to: 10, suffix: "+", label: "Years Experience" },
+  { to: 100, suffix: "%", label: "Quality Commitment" },
+] as const;
 
 export function HomeHero() {
   return (
-    <section className="grain relative overflow-hidden pb-20 pt-36 md:pt-44">
-      <Aurora />
-      <Waves light />
-      <div className="container-x relative z-10 grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
-        <div>
-          <span className="hero-badge" data-reveal><span className="dot" /> Digital agency & technology studio</span>
-          <h1 data-reveal="1" className="mt-7 text-6xl font-semibold leading-[0.95] md:text-8xl xl:text-[7.5rem]">
-            Build Your <span className="text-gradient">Digital</span> Future.
-          </h1>
-          <p data-reveal="2" className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            We transform ideas into powerful digital experiences through web development, creative design, and intelligent technology.
-          </p>
-          <div data-reveal="3" className="mt-10 flex flex-wrap gap-3">
-            <CtaLink to="/services">Explore Our Services</CtaLink>
-            <CtaLink to="/contact" variant="outline">Let's Talk</CtaLink>
-          </div>
-          <div data-reveal="4" className="mt-14 flex gap-12">
-            <div><p className="text-4xl font-semibold md:text-5xl"><Counter to={497} suffix="+" /></p><p className="mt-1 text-sm text-muted-foreground">Projects Completed</p></div>
-            <div className="h-auto w-px bg-border" />
-            <div><p className="text-4xl font-semibold md:text-5xl"><Counter to={34} suffix="K" /></p><p className="mt-1 text-sm text-muted-foreground">Worldwide Clients</p></div>
-          </div>
+    <section
+      id="hero"
+      data-header-theme="dark"
+      className="home-hero relative overflow-x-clip bg-[#070d16] pb-12 pt-24 text-white sm:pt-28 xl:pb-14 xl:pt-36"
+    >
+      {/* Ambient studio glow & subtle dotted technical grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(50% 60% at 12% 18%, rgba(56,158,194,0.18), transparent 70%), radial-gradient(45% 55% at 88% 72%, rgba(247,156,35,0.12), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
+
+      <div className="container-x relative z-10">
+        <div className="home-hero-meta flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 text-[12px] font-medium text-white/65 sm:gap-4">
+          <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em]">
+            <span className="size-2 rounded-full bg-[var(--color-bright-orange)]" />
+            Digital Agency · AI Studio · Tech Academy
+          </span>
+          <span className="font-mono text-[10px]">
+            Mohali, India · Global Delivery
+          </span>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[560px]" aria-hidden>
-          <div className="ring-3d spin-slow absolute inset-[4%] opacity-80" />
-          <div className="orb float-y absolute inset-[18%]" />
-          <div className="orb-orange orb float-y d2 absolute right-[6%] top-[8%] size-[18%]" />
-          <div className="orb float-y d3 absolute bottom-[10%] left-[4%] size-[11%]" />
-          <div className="glass float-y d2 absolute -left-2 top-[22%] flex items-center gap-3 rounded-2xl p-3 pr-5 shadow-soft md:-left-8">
-            <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground"><Zap className="size-5" /></span>
-            <span><span className="block text-sm font-semibold">AI Automation</span><span className="text-xs text-muted-foreground">Smarter workflows</span></span>
+        {/* Two-column banner: copy & CTAs on left, compact animated studio visual on right */}
+        <div className="home-hero-grid mt-8 grid min-w-0 items-center gap-10 xl:mt-10 xl:grid-cols-[1.08fr_0.92fr] xl:gap-12">
+          <div className="min-w-0">
+            <h1 className="!text-white">
+              <span className="block">
+                <TypingGradient text="Digital Tech," />
+              </span>{" "}
+              <span className="block">Elevated by AI.</span>
+            </h1>
+            <p className="home-hero-copy mt-6 max-w-xl leading-relaxed text-white/75">
+              We transform ideas into powerful digital experiences through web
+              development, creative design, and intelligent technology — and
+              train teams with real-world skills.
+            </p>
+            <div className="home-hero-actions mt-8 flex flex-wrap gap-3">
+              <CtaLink to="/" hash="services">Explore Services</CtaLink>
+              <CtaLink
+                to="/courses"
+                variant="outline"
+                className="border-white/20 bg-white/[0.06] text-white hover:border-[#5BC9DF] hover:bg-white/10 hover:text-white"
+              >
+                Explore Courses
+              </CtaLink>
+            </div>
           </div>
-          <div className="glass float-y absolute -right-2 bottom-[24%] flex items-center gap-3 rounded-2xl p-3 pr-5 shadow-soft md:-right-6">
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground"><TrendingUp className="size-5" /></span>
-            <span><span className="block text-sm font-semibold">Growth-focused</span><span className="text-xs text-muted-foreground">Design + marketing</span></span>
-          </div>
-          <div className="glass float-y d3 absolute bottom-[2%] left-[30%] flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-soft">
-            <Sparkles className="size-4 text-accent" /> Crafted with care
-          </div>
+
+          <HeroVisual />
+        </div>
+
+        {/* 5-column KPI counter strip inside banner */}
+        <div className="home-hero-stats mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/12 bg-white/10 max-[767px]:rounded-[12px] md:grid-cols-3 xl:mt-10 xl:grid-cols-5">
+          {heroStats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`bg-[#0B1420]/90 px-4 py-4 sm:px-6 sm:py-5 ${i === heroStats.length - 1 ? "col-span-2 md:col-span-1" : ""}`}
+            >
+              <p className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                <Counter to={stat.to} suffix={stat.suffix} />
+              </p>
+              <span className="mt-1 block text-xs font-medium text-white/65">
+                {stat.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

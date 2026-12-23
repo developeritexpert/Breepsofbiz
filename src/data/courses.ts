@@ -1,4 +1,9 @@
 import { Code2, Brain, Megaphone, PenTool, Cpu, BarChart3, Smartphone, FileCode, Brush, Cloud, Workflow, type LucideIcon } from "lucide-react";
+import {
+  ADVANCED_COURSES,
+  buildCourseExtendedDetails,
+  type CourseExtendedDetails,
+} from "@/data/courses-extended";
 
 export type Course = {
   slug: string;
@@ -203,6 +208,13 @@ export const courses: Course[] = [
     audience: ["Developers wanting to deploy better", "System administrators", "Cloud learners"],
     outcomes: ["An automated deployment pipeline", "A containerised application", "Practical infrastructure-as-code skills"],
   },
+  ...ADVANCED_COURSES,
 ];
 
 export const courseCategories = ["All", "Development", "AI & Data", "Design", "Marketing", "Cloud & DevOps"] as const;
+
+export function getCourseDetail(course: Course): CourseExtendedDetails {
+  return buildCourseExtendedDetails(course);
+}
+
+export type { CourseExtendedDetails };

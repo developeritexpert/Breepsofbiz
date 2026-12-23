@@ -8,15 +8,40 @@ export const toneIcon: Record<Course["tone"], string> = {
   cyan: "bg-cyan/18 text-primary",
 };
 
+/** Pure typographic bento course card without hover animations. */
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <Link to="/courses/$slug" params={{ slug: course.slug }} data-reveal className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-soft">
-      <span className="pointer-events-none absolute -right-16 -top-16 size-44 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-60" style={{ background: course.tone === "orange" ? "var(--brand-orange)" : "var(--brand-cyan)" }} />
-      <span className={`relative grid size-14 place-items-center rounded-2xl ${toneIcon[course.tone]}`}><course.icon className="size-6" /></span>
-      <p className="relative mt-8 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{course.category}</p>
-      <h3 className="relative mt-2 text-2xl font-semibold">{course.title}</h3>
-      <p className="relative mt-3 flex-1 leading-relaxed text-muted-foreground">{course.tagline}</p>
-      <span className="relative mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">View Course <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+    <Link
+      to="/courses/$slug"
+      params={{ slug: course.slug }}
+      className="mobile-r10 flex flex-col rounded-[1.5rem] border border-border bg-card p-5 lg:p-8 hover:border-primary/50"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <span className={`grid size-12 place-items-center rounded-xl ${toneIcon[course.tone]}`}>
+          <course.icon className="size-5" />
+        </span>
+        <span className="mobile-r10 rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          {course.category}
+        </span>
+      </div>
+
+      <h3 className="mt-4 lg:mt-7 text-[20px] min-[576px]:text-2xl font-semibold text-navy">{course.title}</h3>
+      <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{course.tagline}</p>
+
+      <div className="mt-4 lg:mt-6 flex flex-wrap gap-1.5 border-t border-border pt-3 lg:pt-5">
+        {course.skills.slice(0, 3).map((skill) => (
+          <span
+            key={skill}
+            className="mobile-r10 rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 text-xs font-medium text-foreground/80"
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+
+      <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+        View Course <ArrowRight className="size-4" />
+      </span>
     </Link>
   );
 }

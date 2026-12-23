@@ -4,10 +4,14 @@ import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "outline" | "light" | "accent";
 const styles: Record<Variant, string> = {
-  primary: "bg-navy text-navy-foreground hover:bg-primary shadow-soft",
-  accent: "bg-accent text-accent-foreground hover:brightness-105 shadow-soft",
-  outline: "border border-foreground/15 bg-card/60 text-foreground hover:border-primary hover:text-primary backdrop-blur",
-  light: "bg-card text-foreground hover:bg-accent",
+  primary:
+    "border-[var(--color-accent-yellow)] bg-[var(--color-accent-yellow)] text-white hover:border-[var(--dark)] hover:bg-[var(--dark)] hover:text-white shadow-soft",
+  accent:
+    "border-transparent bg-warm-gradient text-white shadow-soft",
+  outline:
+    "border-[var(--color-light-gray)] bg-white text-[var(--color-dark-navy)] hover:border-[var(--color-primary-blue)] hover:text-[var(--color-primary-blue)]",
+  light:
+    "border-white bg-white text-[var(--color-dark-navy)] hover:border-[var(--color-accent-yellow)] hover:bg-[var(--color-accent-yellow)] hover:text-white",
 };
 
 export function CtaLink({ variant = "primary", className, children, ...props }: LinkProps & { variant?: Variant; className?: string; children: React.ReactNode }) {
@@ -15,13 +19,13 @@ export function CtaLink({ variant = "primary", className, children, ...props }: 
     <Link
       {...props}
       className={cn(
-        "group inline-flex items-center gap-2 rounded-full py-3 pl-6 pr-3 text-sm font-medium transition-all duration-300",
+        "btn-cta inline-flex items-center gap-2.5 rounded-[100px] border px-4 py-2 text-sm font-bold",
         styles[variant],
         className,
       )}
     >
       {children}
-      <span className="grid size-8 place-items-center rounded-full bg-current/10 transition-transform duration-300 group-hover:rotate-45">
+      <span className="grid size-4 place-items-center">
         <ArrowUpRight className="size-4" />
       </span>
     </Link>
