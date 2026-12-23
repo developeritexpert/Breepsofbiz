@@ -3,10 +3,12 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { DesktopCoursesMegaMenu } from "@/components/navigation/DesktopCoursesMegaMenu";
 import { DesktopMegaMenu } from "@/components/navigation/DesktopMegaMenu";
 import { MobileServicesMenu } from "@/components/navigation/MobileServicesMenu";
 import { ChatWidget } from "@/components/common/ChatWidget";
 import { Footer } from "@/components/common/Footer";
+import { CoursesShowcase } from "@/components/courses/CoursesShowcase";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
 import { ServiceAiRelation } from "@/components/services/detail/ServiceAiRelation";
 import { ServiceCapabilities } from "@/components/services/detail/ServiceCapabilities";
@@ -356,5 +358,62 @@ describe("Footer layout", () => {
     const contactCol = screen.getByTestId("footer-get-in-touch");
     expect(contactCol.textContent).toContain("Get in touch");
     expect(contactCol.textContent).toContain("info@breepsofbiz.com");
+  });
+});
+
+describe("DesktopCoursesMegaMenu categorized layout", () => {
+  it("fits within 100vh and divides courses into categories like Services", () => {
+    render(
+      <DesktopCoursesMegaMenu
+        linkClass="nav-link"
+        activeClass={{ className: "is-active" }}
+        open={true}
+      />,
+    );
+
+    const region = screen.getByRole("region", { name: /Courses menu/i });
+    expect(region.innerHTML).toContain("max-h-[calc(100vh-88px)]");
+
+    const aiTab = screen.getByRole("tab", { name: /AI & Data/i });
+    expect(aiTab.getAttribute("aria-selected")).toBe("true");
+    expect(aiTab.textContent).not.toMatch(/\d/);
+    const grid = screen.getByTestId("desktop-courses-grid");
+    expect(grid.className).toContain("sm:grid-cols-2");
+    expect(grid.querySelectorAll("a")).toHaveLength(11);
+
+    const devTab = screen.getByRole("tab", { name: /Development/i });
+    fireEvent.click(devTab);
+    expect(devTab.getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByTestId("desktop-courses-grid").querySelectorAll("a")).toHaveLength(7);
+    expect(screen.getByText(/Backend Development with Python & FastAPI/i)).toBeTruthy();
+  });
+});
+
+describe("CoursesShowcase 28-course track explorer", () => {
+  it("renders live spotlight, student tracker bar, and groups all 28 courses cleanly by category", () => {
+    window.localStorage.clear();
+    render(<CoursesShowcase />);
+
+    expect(screen.getByTestId("student-course-tracker-bar")).toBeTruthy();
+    expect(screen.getByTestId("course-live-spotlight")).toBeTruthy();
+    const matrix = screen.getByTestId("courses-grouped-matrix");
+    expect(matrix.querySelectorAll("a[data-course-slug]")).toHaveLength(28);
+
+    const modCheckbox = screen.getByRole("checkbox", { name: /Mark Web foundations complete/i });
+    fireEvent.click(modCheckbox);
+    expect(screen.getByTestId("student-course-tracker-bar").textContent).toContain(
+      "1 of 28 tracks started",
+    );
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: /Search courses or skills/i,
+    });
+    fireEvent.change(searchInput, { target: { value: "FastAPI" } });
+
+    const filteredGrid = screen.getByTestId("courses-filtered-grid");
+    expect(filteredGrid.querySelectorAll("a[data-course-slug]")).toHaveLength(3);
+    expect(
+      screen.getByRole("link", { name: /Backend Development with Python & FastAPI/i }),
+    ).toBeTruthy();
   });
 });

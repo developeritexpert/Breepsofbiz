@@ -4,6 +4,7 @@ import { courses, getCourseDetail } from "@/data/courses";
 import { CourseCurriculumSection } from "@/components/courses/CourseCurriculumSection";
 import { CourseFaqSection } from "@/components/courses/CourseFaqSection";
 import { CourseLearningWorkflow } from "@/components/courses/CourseLearningWorkflow";
+import { CourseStudentTracker } from "@/components/courses/CourseStudentTracker";
 
 describe("Expanded Course Catalog & Course Detail Sections", () => {
   it("contains all 28 courses (11 original + 17 advanced) with unique slugs", () => {
@@ -70,4 +71,30 @@ describe("Expanded Course Catalog & Course Detail Sections", () => {
     fireEvent.click(faqBtn);
     expect(faqBtn).toHaveAttribute("aria-expanded", "true");
   }, 15000);
+
+  it("tracks student module & project completion interactively with CourseStudentTracker", () => {
+    window.localStorage.clear();
+    const course = courses.find((c) => c.slug === "web-development")!;
+    const detail = getCourseDetail(course);
+
+    render(<CourseStudentTracker course={course} details={detail} />);
+
+    const tracker = screen.getByTestId("course-student-tracker");
+    expect(tracker.textContent).toContain("Not Started");
+    expect(tracker.textContent).toContain("0%");
+
+    const firstModuleBox = screen.getByRole("checkbox", { name: /MODULE 01/i });
+    fireEvent.click(firstModuleBox);
+    expect(firstModuleBox).toHaveAttribute("aria-checked", "true");
+    expect(tracker.textContent).toContain("In Progress");
+
+    const markAllBtn = screen.getByRole("button", { name: /Mark All Complete/i });
+    fireEvent.click(markAllBtn);
+    expect(tracker.textContent).toContain("100%");
+    expect(tracker.textContent).toContain("Certificate Ready");
+
+    const resetBtn = screen.getByRole("button", { name: /Reset/i });
+    fireEvent.click(resetBtn);
+    expect(tracker.textContent).toContain("0%");
+  });
 });

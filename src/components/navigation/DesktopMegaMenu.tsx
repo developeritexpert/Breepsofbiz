@@ -205,7 +205,7 @@ export function DesktopMegaMenu({
             onMouseEnter={handleOpen}
             onMouseLeave={handleScheduleClose}
             className={cn(
-              "overflow-hidden rounded-2xl border p-5 transition-colors duration-300 lg:p-6",
+              "max-h-[calc(100vh-88px)] overflow-y-auto overscroll-contain rounded-2xl border p-4 transition-colors duration-300 lg:p-5",
               open ? "pointer-events-auto" : "pointer-events-none",
               isLight
                 ? "border-border bg-white text-foreground shadow-[0_24px_64px_-20px_rgba(13,20,26,0.18)]"
