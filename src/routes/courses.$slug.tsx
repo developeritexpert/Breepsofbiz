@@ -9,6 +9,7 @@ import { CourseHero } from "@/components/courses/CourseHero";
 import { CourseLearningWorkflow } from "@/components/courses/CourseLearningWorkflow";
 import { CourseOverviewSection } from "@/components/courses/CourseOverviewSection";
 import { CourseProjectsSection } from "@/components/courses/CourseProjectsSection";
+import { CourseStudentTracker } from "@/components/courses/CourseStudentTracker";
 import { courses, getCourseDetail } from "@/data/courses";
 
 export const Route = createFileRoute("/courses/$slug")({
@@ -53,6 +54,7 @@ function CoursePage() {
       <CourseProjectsSection projects={details.projects} />
       <CourseCareersSection courseTitle={c.title} careers={details.careers} />
       <CourseFaqSection courseTitle={c.title} faqs={details.faqs} />
+      <CourseStudentTracker course={c} details={details} />
       <CourseCertificate course={c} />
       <FinalCTA
         title={`Interested in ${c.title}?`}

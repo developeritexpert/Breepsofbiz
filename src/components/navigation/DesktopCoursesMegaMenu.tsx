@@ -1,6 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, GraduationCap } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Brain,
+  ChevronDown,
+  Cloud,
+  Code2,
+  GraduationCap,
+  Megaphone,
+  PenTool,
+  type LucideIcon,
+} from "lucide-react";
 import { courses, type Course } from "@/data/courses";
 import { cn } from "@/lib/utils";
 import { getCourseIcon } from "./courseIcons";
@@ -15,41 +26,106 @@ interface DesktopCoursesMegaMenuProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-const DARK_COURSE_TONES: Record<Course["tone"], { activeIcon: string; accent: string }> = {
+interface CourseCategoryEntry {
+  id: string;
+  num: string;
+  name: Course["category"];
+  shortDescription: string;
+  icon: LucideIcon;
+  tone: Course["tone"];
+}
+
+const COURSE_CATEGORIES: CourseCategoryEntry[] = [
+  {
+    id: "ai-data",
+    num: "01",
+    name: "AI & Data",
+    shortDescription: "AI engineering, LLMs, ML pipelines & analytics.",
+    icon: Brain,
+    tone: "cyan",
+  },
+  {
+    id: "development",
+    num: "02",
+    name: "Development",
+    shortDescription: "Full-stack web apps, mobile apps & APIs.",
+    icon: Code2,
+    tone: "blue",
+  },
+  {
+    id: "cloud-devops",
+    num: "03",
+    name: "Cloud & DevOps",
+    shortDescription: "Cloud architecture, Kubernetes & CI/CD systems.",
+    icon: Cloud,
+    tone: "cyan",
+  },
+  {
+    id: "design",
+    num: "04",
+    name: "Design",
+    shortDescription: "UI/UX systems in Figma, branding & graphics.",
+    icon: PenTool,
+    tone: "orange",
+  },
+  {
+    id: "marketing",
+    num: "05",
+    name: "Marketing",
+    shortDescription: "Performance campaigns, SEO & growth funnels.",
+    icon: Megaphone,
+    tone: "orange",
+  },
+];
+
+const DARK_TONE_STYLES: Record<
+  Course["tone"],
+  { activeIcon: string; num: string; hoverIcon: string }
+> = {
   cyan: {
     activeIcon: "border-[#5BC9DF]/40 bg-[#5BC9DF]/15 text-[#5BC9DF]",
-    accent: "text-[#5BC9DF]",
+    num: "text-[#5BC9DF]",
+    hoverIcon: "group-hover:text-[#389EC2]",
   },
   blue: {
     activeIcon: "border-[#389EC2]/40 bg-[#389EC2]/18 text-[#389EC2]",
-    accent: "text-[#389EC2]",
+    num: "text-[#389EC2]",
+    hoverIcon: "group-hover:text-[#389EC2]",
   },
   orange: {
     activeIcon: "border-[#F79C23]/40 bg-[#F79C23]/15 text-[#F79C23]",
-    accent: "text-[#F79C23]",
+    num: "text-[#F79C23]",
+    hoverIcon: "group-hover:text-[#D9820F]",
   },
 };
 
-const LIGHT_COURSE_TONES: Record<Course["tone"], { activeIcon: string; accent: string }> = {
+const LIGHT_TONE_STYLES: Record<
+  Course["tone"],
+  { activeIcon: string; num: string; hoverIcon: string }
+> = {
   cyan: {
     activeIcon: "border-primary/30 bg-primary text-white",
-    accent: "text-primary",
+    num: "text-primary",
+    hoverIcon: "group-hover:text-primary",
   },
   blue: {
     activeIcon: "border-primary/30 bg-primary text-white",
-    accent: "text-primary",
+    num: "text-primary",
+    hoverIcon: "group-hover:text-primary",
   },
   orange: {
     activeIcon: "border-[var(--color-accent-orange)]/40 bg-[var(--color-accent-orange)] text-white",
-    accent: "text-[var(--color-amber)]",
+    num: "text-[var(--color-amber)]",
+    hoverIcon: "group-hover:text-[var(--color-amber)]",
   },
 };
 
 /**
- * Container-aligned three-column interactive mega menu for Courses:
- * - Column 1 (30%): Interactive 11-course catalog with Lucide icons
- * - Column 2 (34%): Selected course overview, verified modules, skills, and Explore Course CTA
- * - Column 3 (36%): Course-specific animated learning journey visualization
+ * Container-aligned three-column interactive mega menu for Courses (matching Services UX):
+ * - Fits cleanly within 100vh (`max-h-[calc(100vh-88px)]`)
+ * - Column 1: 5 Course Categories (`AI & Data`, `Development`, `Cloud & DevOps`, `Design`, `Marketing`)
+ * - Column 2: All courses in the selected category arranged in clean columns without scrollbars
+ * - Column 3: Animated CourseLearningJourneyVisual for the active/hovered course
  */
 export function DesktopCoursesMegaMenu({
   linkClass,
@@ -60,14 +136,27 @@ export function DesktopCoursesMegaMenu({
 }: DesktopCoursesMegaMenuProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
-  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
-    const resolved = typeof next === "function" ? next(open) : next;
-    if (controlledOpen === undefined) {
-      setInternalOpen(resolved);
-    }
-    onOpenChange?.(resolved);
-  };
-  const [activeCourseSlug, setActiveCourseSlug] = useState(courses[0]!.slug);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+
+  const setOpen = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const resolved = typeof next === "function" ? next(openRef.current) : next;
+      if (controlledOpen === undefined) {
+        setInternalOpen(resolved);
+      }
+      onOpenChangeRef.current?.(resolved);
+    },
+    [controlledOpen],
+  );
+
+  const [activeCategoryId, setActiveCategoryId] = useState<string>(COURSE_CATEGORIES[0]!.id);
+  const [activeCourseSlug, setActiveCourseSlug] = useState<string>(() => {
+    return courses.find((c) => c.category === COURSE_CATEGORIES[0]!.name)?.slug ?? courses[0]!.slug;
+  });
+
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -78,10 +167,28 @@ export function DesktopCoursesMegaMenu({
 
   const isLight = theme === "light";
   const isCoursesRoute = pathname === "/courses" || pathname.startsWith("/courses/");
-  const activeCourse = courses.find((c) => c.slug === activeCourseSlug) ?? courses[0]!;
-  const ActiveIcon = getCourseIcon(activeCourse.slug, activeCourse.icon);
-  const toneMap = isLight ? LIGHT_COURSE_TONES : DARK_COURSE_TONES;
-  const activeTone = toneMap[activeCourse.tone];
+  const activeCategory =
+    COURSE_CATEGORIES.find((c) => c.id === activeCategoryId) ?? COURSE_CATEGORIES[0]!;
+
+  const categoryCourses = useMemo(
+    () => courses.filter((c) => c.category === activeCategory.name),
+    [activeCategory.name],
+  );
+
+  const activeCourse =
+    categoryCourses.find((c) => c.slug === activeCourseSlug) ?? categoryCourses[0] ?? courses[0]!;
+
+  const toneMap = isLight ? LIGHT_TONE_STYLES : DARK_TONE_STYLES;
+  const activeCatTone = toneMap[activeCategory.tone];
+  const activeCourseTone = toneMap[activeCourse.tone];
+
+  const handleSelectCategory = (category: CourseCategoryEntry) => {
+    setActiveCategoryId(category.id);
+    const firstInCat = courses.find((c) => c.category === category.name);
+    if (firstInCat) {
+      setActiveCourseSlug(firstInCat.slug);
+    }
+  };
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -102,9 +209,13 @@ export function DesktopCoursesMegaMenu({
     }, 150);
   };
 
+  const prevPathnameRef = useRef(pathname);
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      setOpen(false);
+    }
+  }, [pathname, setOpen]);
 
   useEffect(() => {
     if (!open) return;
@@ -134,7 +245,7 @@ export function DesktopCoursesMegaMenu({
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("touchstart", onPointerDown);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   useEffect(() => () => clearCloseTimer(), []);
 
@@ -178,7 +289,7 @@ export function DesktopCoursesMegaMenu({
         </button>
       </div>
 
-      {/* Container-Aligned Three-Column Courses Mega Menu Panel */}
+      {/* Container-Aligned Mega Menu Panel */}
       <div
         id="desktop-courses-mega-menu"
         role="region"
@@ -188,10 +299,11 @@ export function DesktopCoursesMegaMenu({
           open ? "translate-y-0 opacity-100" : "-translate-y-1.5 opacity-0",
         )}
       >
+        {/* Hover bridge */}
         <div
           onMouseEnter={handleOpen}
           onMouseLeave={handleScheduleClose}
-          className={cn("container-x h-3", open ? "pointer-events-auto" : "pointer-events-none")}
+          className={cn("container-x h-2.5", open ? "pointer-events-auto" : "pointer-events-none")}
           aria-hidden="true"
         />
 
@@ -201,7 +313,7 @@ export function DesktopCoursesMegaMenu({
             onMouseEnter={handleOpen}
             onMouseLeave={handleScheduleClose}
             className={cn(
-              "overflow-hidden rounded-2xl border p-5 transition-colors duration-300 lg:p-6",
+              "max-h-[calc(100vh-88px)] overflow-y-auto overscroll-contain rounded-2xl border p-4 transition-colors duration-300 lg:p-5",
               open ? "pointer-events-auto" : "pointer-events-none",
               isLight
                 ? "border-border bg-white text-foreground shadow-[0_24px_64px_-20px_rgba(13,20,26,0.18)]"
@@ -210,254 +322,297 @@ export function DesktopCoursesMegaMenu({
           >
             <div
               className={cn(
-                "grid grid-cols-1 gap-6 md:grid-cols-[0.44fr_0.56fr] min-[992px]:grid-cols-[0.30fr_0.50fr_0.36fr] min-[992px]:gap-0 min-[992px]:divide-x",
+                "grid grid-cols-1 gap-5 md:grid-cols-[0.42fr_0.58fr] min-[992px]:grid-cols-[0.34fr_0.62fr_0.38fr] min-[992px]:gap-0 min-[992px]:divide-x",
                 isLight ? "min-[992px]:divide-border" : "min-[992px]:divide-white/10",
               )}
             >
-              {/* COLUMN 1 (30%): 11 Courses Catalog */}
+              {/* COLUMN 1: Course Categories */}
               <div className="min-w-0 min-[992px]:pr-4">
-                <div className="mb-2.5 flex items-center justify-between px-2">
+                <div className="mb-2.5 px-2">
                   <span
                     className={cn(
                       "font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300",
                       isLight ? "text-muted-foreground" : "text-white/50",
                     )}
                   >
-                    Course Catalog · {courses.length}
+                    Course Categories
                   </span>
-                  <Link
-                    to="/courses"
-                    onClick={() => setOpen(false)}
-                    tabIndex={open ? 0 : -1}
-                    className={cn(
-                      "font-mono text-[10.5px] font-semibold transition-colors",
-                      isLight ? "text-primary hover:text-navy" : "text-[#5BC9DF] hover:text-white",
-                    )}
-                  >
-                    View All
-                  </Link>
                 </div>
 
-                <div className="max-h-[420px] space-y-0.5 overflow-y-auto pr-1" aria-label="Course catalog">
-                  {courses.map((course) => {
-                    const Icon = getCourseIcon(course.slug, course.icon);
-                    const isActive = course.slug === activeCourse.slug;
-                    const tone = toneMap[course.tone];
+                <div className="space-y-1" role="tablist" aria-label="Course categories">
+                  {COURSE_CATEGORIES.map((cat) => {
+                    const CatIcon = cat.icon;
+                    const isActive = cat.id === activeCategory.id;
+                    const tone = toneMap[cat.tone];
 
                     return (
-                      <Link
-                        key={course.slug}
-                        to="/courses/$slug"
-                        params={{ slug: course.slug }}
+                      <button
+                        key={cat.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
                         tabIndex={open ? 0 : -1}
-                        onMouseEnter={() => setActiveCourseSlug(course.slug)}
-                        onFocus={() => setActiveCourseSlug(course.slug)}
-                        onClick={() => setOpen(false)}
+                        onMouseEnter={() => handleSelectCategory(cat)}
+                        onFocus={() => handleSelectCategory(cat)}
+                        onClick={() => handleSelectCategory(cat)}
                         className={cn(
-                          "group flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ",
+                          "group flex w-full cursor-pointer items-start gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5BC9DF]",
                           isLight
                             ? isActive
-                              ? "border-primary/25 bg-[#F4F8FB]"
-                              : "border-transparent bg-transparent hover:bg-[#F8FAFC]"
+                              ? "border-primary/30 bg-[#F4F8FB]"
+                              : "border-transparent bg-transparent hover:border-border/80 hover:bg-[#F8FAFC]"
                             : isActive
                               ? "border-white/15 bg-white/[0.08]"
-                              : "border-transparent bg-transparent hover:bg-white/[0.05]",
+                              : "border-transparent bg-transparent hover:border-white/10 hover:bg-white/[0.05]",
                         )}
                       >
-                        <span className="flex min-w-0 items-center gap-2.5 ">
-                          <span
-                            className={cn(
-                              "grid size-7 shrink-0 place-items-center rounded-md border transition-colors ",
-                              isActive
-                                ? tone.activeIcon
-                                : isLight
-                                  ? "border-border bg-white text-muted-foreground group-hover:text-primary"
-                                  : "border-white/10 bg-white/[0.04] text-white/55 group-hover:text-white",
-                            )}
-                          >
-                            <Icon className="size-3.5" aria-hidden="true" />
-                          </span>
-                          <span
-                            className={cn(
-                              "truncate text-[13px] font-medium transition-colors min-[1600px]:text-[16px]",
-                              isLight
-                                ? isActive
-                                  ? "font-semibold text-navy"
-                                  : "text-foreground/85 group-hover:text-navy"
-                                : isActive
-                                  ? "font-semibold text-white"
-                                  : "text-white/80 group-hover:text-white",
-                            )}
-                          >
-                            {course.title}
-                          </span>
+                        <span
+                          className={cn(
+                            "mt-0.5 grid size-7.5 shrink-0 place-items-center rounded-lg border transition-colors duration-200",
+                            isActive
+                              ? tone.activeIcon
+                              : isLight
+                                ? "border-border bg-white text-primary"
+                                : "border-white/10 bg-white/[0.04] text-white/60 group-hover:text-white",
+                          )}
+                        >
+                          <CatIcon className="size-3.5" aria-hidden="true" />
                         </span>
 
-                        <ArrowRight
-                          aria-hidden="true"
-                          className={cn(
-                            "size-3.5 shrink-0 transition-all duration-150",
-                            isActive
-                              ? cn("translate-x-0.5", tone.accent)
-                              : isLight
-                                ? "text-muted-foreground/50 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100"
-                                : "text-white/40 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100",
-                          )}
-                        />
-                      </Link>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center justify-between gap-2">
+                            <span
+                              className={cn(
+                                "truncate text-[13px] font-semibold leading-snug transition-colors duration-200 min-[1600px]:text-[14.5px]",
+                                isLight
+                                  ? isActive
+                                    ? "text-navy"
+                                    : "text-foreground/85 group-hover:text-navy"
+                                  : isActive
+                                    ? "text-white"
+                                    : "text-white/80 group-hover:text-white",
+                              )}
+                            >
+                              {cat.name}
+                            </span>
+                            <ArrowRight
+                              aria-hidden="true"
+                              className={cn(
+                                "size-3 shrink-0 transition-all duration-150",
+                                isActive
+                                  ? cn("translate-x-0.5", tone.num)
+                                  : isLight
+                                    ? "text-muted-foreground/60 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100"
+                                    : "text-white/40 opacity-0 group-hover:translate-x-0.5 group-hover:opacity-100",
+                              )}
+                            />
+                          </span>
+                          <span
+                            className={cn(
+                              "mt-0.5 line-clamp-1 block text-[11px] leading-relaxed transition-colors duration-300",
+                              isLight ? "text-muted-foreground" : "text-white/55",
+                            )}
+                          >
+                            {cat.shortDescription}
+                          </span>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* COLUMN 2 (34%): Selected Course Overview */}
-              <div className="flex min-w-0 flex-col justify-between min-[992px]:px-6 ">
-                <div key={activeCourse.slug} className="mega-wf-stage-enter">
+              {/* COLUMN 2: Courses in Selected Category */}
+              <div className="flex min-w-0 flex-col justify-between min-[992px]:px-5">
+                <div>
                   <div
                     className={cn(
-                      "flex items-start gap-3 border-b pb-3.5 transition-colors duration-300",
+                      "flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 transition-colors duration-300",
                       isLight ? "border-border" : "border-white/10",
                     )}
                   >
-                    <span
-                      className={cn(
-                        "grid size-10 shrink-0 place-items-center rounded-xl border",
-                        activeTone.activeIcon,
-                      )}
-                    >
-                      <ActiveIcon className="size-5" aria-hidden="true" />
-                    </span>
                     <div className="min-w-0">
                       <span
                         className={cn(
                           "font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]",
-                          activeTone.accent,
+                          activeCatTone.num,
                         )}
                       >
-                        {activeCourse.category}
+                        {categoryCourses.length} Courses
                       </span>
                       <h3
                         className={cn(
-                          "mt-0.5 truncate text-lg font-bold transition-colors duration-300",
+                          "mt-0.5 truncate text-[15px] font-bold transition-colors duration-300",
                           isLight ? "!text-navy" : "!text-white",
                         )}
                       >
-                        {activeCourse.title}
+                        {activeCategory.name}
                       </h3>
                     </div>
-                  </div>
 
-                  <p
-                    className={cn(
-                      "mt-3 text-[13px] leading-relaxed transition-colors duration-300 min-[1600px]:text-[14px]",
-                      isLight ? "text-muted-foreground" : "text-white/70",
-                    )}
-                  >
-                    {activeCourse.overview}
-                  </p>
-
-                  {/* Real Curriculum Modules from courses.ts */}
-                  <div className="mt-4">
-                    <span
+                    <Link
+                      to="/courses"
+                      onClick={() => setOpen(false)}
+                      tabIndex={open ? 0 : -1}
                       className={cn(
-                        "flex items-center gap-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.14em]",
-                        isLight ? "text-navy/75" : "text-white/55",
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
+                        isLight
+                          ? "border-border bg-[#F8FAFC] text-navy hover:border-primary hover:text-primary"
+                          : "border-white/15 bg-white/[0.04] text-white/85 hover:border-[#5BC9DF]/60 hover:bg-white/[0.08] hover:text-[#5BC9DF]",
                       )}
                     >
-                      <BookOpen className="size-3" aria-hidden="true" />
-                      Key Curriculum Modules
-                    </span>
-                    <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                      {activeCourse.modules.slice(0, 4).map((mod, idx) => (
-                        <li
-                          key={mod.title}
-                          className={cn(
-                            "rounded-lg border px-2.5 py-1.5 transition-colors duration-300",
-                            isLight
-                              ? "border-border/80 bg-[#F8FAFC]"
-                              : "border-white/10 bg-white/[0.03]",
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "block font-mono text-[11px] font-bold uppercase",
-                              activeTone.accent,
-                            )}
-                          >
-                            0{idx + 1} · {mod.title}
-                          </span>
-                          <span
-                            className={cn(
-                              "mt-0.5 block truncate text-[12px]",
-                              isLight ? "text-muted-foreground" : "text-white/60",
-                            )}
-                          >
-                            {mod.topics}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                      <GraduationCap
+                        className={cn("size-3.5", isLight ? "text-primary" : "text-[#5BC9DF]")}
+                      />
+                      All {courses.length} Courses
+                    </Link>
                   </div>
 
-                  {/* Verified Skills */}
-                  <div className="mt-3.5 flex flex-wrap gap-1.5">
-                    {activeCourse.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className={cn(
-                          "rounded-full border px-2.5 py-0.5 font-mono text-[12px] font-medium transition-colors duration-300",
-                          isLight
-                            ? "border-border bg-white text-foreground/80"
-                            : "border-white/12 bg-white/[0.04] text-white/75",
-                        )}
-                      >
-                        {skill}
-                      </span>
-                    ))}
+                  <div
+                    key={activeCategory.id}
+                    data-testid="desktop-courses-grid"
+                    className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2"
+                    aria-label={`${activeCategory.name} courses`}
+                  >
+                    {categoryCourses.map((course) => {
+                      const CourseIcon = getCourseIcon(course.slug, course.icon);
+                      const isCourseActive = course.slug === activeCourse.slug;
+
+                      return (
+                        <Link
+                          key={course.slug}
+                          to="/courses/$slug"
+                          params={{ slug: course.slug }}
+                          onMouseEnter={() => setActiveCourseSlug(course.slug)}
+                          onFocus={() => setActiveCourseSlug(course.slug)}
+                          onClick={() => setOpen(false)}
+                          tabIndex={open ? 0 : -1}
+                          className={cn(
+                            "group flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-[12.5px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            isLight
+                              ? isCourseActive
+                                ? "border-primary/25 bg-[#F1F6F9] text-navy"
+                                : "border-transparent text-foreground/80 hover:bg-[#F1F6F9] hover:text-navy"
+                              : isCourseActive
+                                ? "border-white/15 bg-white/10 text-white"
+                                : "border-transparent text-white/75 hover:bg-white/95 hover:text-[#0D141A]",
+                          )}
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <CourseIcon
+                              aria-hidden="true"
+                              className={cn(
+                                "size-3.5 shrink-0 transition-all duration-150 group-hover:translate-x-0.5",
+                                isLight
+                                  ? isCourseActive
+                                    ? activeCatTone.num
+                                    : "text-muted-foreground"
+                                  : isCourseActive
+                                    ? activeCatTone.num
+                                    : "text-white/45",
+                                activeCatTone.hoverIcon,
+                              )}
+                            />
+                            <span className="truncate font-medium leading-snug min-[1600px]:text-[13.5px]">
+                              {course.title}
+                            </span>
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className={cn(
+                              "size-3 shrink-0 transition-all duration-150",
+                              isCourseActive
+                                ? "translate-x-0 opacity-100"
+                                : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
+                              isLight ? activeCatTone.num : "group-hover:text-[#0D141A]",
+                            )}
+                          />
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
 
+                {/* Compact Bottom CTA Strip */}
                 <div
                   className={cn(
-                    "mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 transition-colors duration-300",
+                    "mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-2.5 transition-colors duration-300",
                     isLight ? "border-border" : "border-white/10",
                   )}
                 >
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-300",
+                      isLight ? "text-muted-foreground" : "text-white/60",
+                    )}
+                  >
+                    <GraduationCap className="size-3.5 text-primary" aria-hidden="true" />
+                    Certificate upon completion
+                  </span>
                   <Link
                     to="/courses"
+                    hash="course-enquiry"
                     onClick={() => setOpen(false)}
                     tabIndex={open ? 0 : -1}
                     className={cn(
-                      "inline-flex items-center gap-1.5 text-xs font-semibold transition-colors",
+                      "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition-colors",
                       isLight
-                        ? "text-muted-foreground hover:text-navy"
-                        : "text-white/65 hover:text-white",
+                        ? "bg-primary text-white hover:bg-navy"
+                        : "bg-[#389EC2] text-white hover:bg-[#5BC9DF] hover:text-[#080E14]",
                     )}
                   >
-                    <GraduationCap className="size-3.5" aria-hidden="true" />
-                    All 11 Courses
+                    Enquire Batch Dates <ArrowRight className="size-3" />
                   </Link>
+                </div>
+              </div>
+
+              {/* COLUMN 3: Course Learning Journey Preview */}
+              <div className="flex min-w-0 flex-col justify-between md:col-span-2 min-[992px]:col-span-1 min-[992px]:pl-5">
+                <CourseLearningJourneyVisual course={activeCourse} theme={theme} compact />
+
+                <div
+                  className={cn(
+                    "mt-2.5 flex items-center justify-between gap-2 rounded-xl border px-3 py-2 transition-colors",
+                    isLight
+                      ? "border-border bg-[#F8FAFC]"
+                      : "border-white/10 bg-white/[0.03]",
+                  )}
+                >
+                  <div className="min-w-0">
+                    <span
+                      className={cn(
+                        "block font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em]",
+                        activeCourseTone.num,
+                      )}
+                    >
+                      {activeCourse.category}
+                    </span>
+                    <span
+                      className={cn(
+                        "block truncate text-xs font-semibold",
+                        isLight ? "text-navy" : "text-white",
+                      )}
+                    >
+                      {activeCourse.title}
+                    </span>
+                  </div>
+
                   <Link
                     to="/courses/$slug"
                     params={{ slug: activeCourse.slug }}
                     onClick={() => setOpen(false)}
                     tabIndex={open ? 0 : -1}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors",
+                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
                       isLight
-                        ? "bg-primary text-white hover:bg-navy"
-                        : "bg-[#389EC2] text-white hover:bg-[#5BC9DF] hover:text-[#080E14]",
+                        ? "bg-navy text-white hover:bg-primary"
+                        : "bg-white/10 text-white hover:bg-[#5BC9DF] hover:text-[#080E14]",
                     )}
                   >
-                    Explore Course
-                    <ArrowUpRight className="size-3.5" />
+                    Explore
+                    <ArrowUpRight className="size-3" />
                   </Link>
                 </div>
-              </div>
-
-              {/* COLUMN 3 (36%): Animated Learning Journey */}
-              <div className="min-w-0 md:col-span-2 min-[992px]:col-span-1 min-[992px]:pl-6 ">
-                <CourseLearningJourneyVisual course={activeCourse} theme={theme} />
               </div>
             </div>
           </div>
