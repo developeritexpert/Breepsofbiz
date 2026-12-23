@@ -76,6 +76,7 @@ export type SystemWorkflowConfig = {
   idPrefix: string;
   sectionId: string;
   variant?: "checkerboard" | "diamond";
+  desktopBreakpoint?: "xl" | "3xl";
   sharpCorners?: boolean;
   eyebrow: string;
   heading: string;
@@ -183,6 +184,7 @@ export function SystemWorkflowDiagram({
   const [selectedStage, setSelectedStage] = useState<number>(0);
 
   const variant = config.variant ?? "checkerboard";
+  const wideDesk = config.desktopBreakpoint === "3xl";
   const sharp = Boolean(config.sharpCorners);
   const canvasRadius = sharp ? "rounded-none" : "rounded-2xl";
   const boxRadius = sharp ? "rounded-none" : "rounded-xl";
@@ -821,7 +823,12 @@ export function SystemWorkflowDiagram({
           </div>
 
           {/* Layer Index Header Strip */}
-          <div className="mt-4 hidden items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40 xl:flex">
+          <div
+            className={cn(
+              "mt-4 hidden items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40",
+              wideDesk ? "min-[1600px]:flex" : "xl:flex",
+            )}
+          >
             <span>{config.layerLabels[0]}</span>
             <span>{config.layerLabels[1]}</span>
             <span>{config.layerLabels[2]}</span>
@@ -1015,9 +1022,21 @@ export function SystemWorkflowDiagram({
             )}
 
             {/* Main Architecture Grid */}
-            <div className="relative z-10 grid grid-cols-1 gap-y-11 xl:grid-cols-[165px_1fr_195px] xl:items-center xl:gap-x-8 xl:gap-y-0">
+            <div
+              className={cn(
+                "relative z-10 grid grid-cols-1 gap-y-11",
+                wideDesk
+                  ? "min-[1600px]:grid-cols-[165px_1fr_195px] min-[1600px]:items-center min-[1600px]:gap-x-8 min-[1600px]:gap-y-0"
+                  : "xl:grid-cols-[165px_1fr_195px] xl:items-center xl:gap-x-8 xl:gap-y-0",
+              )}
+            >
               {/* LAYER 1: INPUT PILL NODES */}
-              <div className="flex flex-col gap-3.5 pr-8 md:grid md:grid-cols-3 md:gap-4 md:pr-0 xl:flex xl:flex-col xl:gap-7">
+              <div
+                className={cn(
+                  "flex flex-col gap-3.5 pr-8 md:grid md:grid-cols-3 md:gap-4 md:pr-0",
+                  wideDesk ? "min-[1600px]:flex min-[1600px]:flex-col min-[1600px]:gap-7" : "xl:flex xl:flex-col xl:gap-7",
+                )}
+              >
                 {config.inputs.map((item, idx) => {
                   const Icon = item.icon;
                   return (
@@ -1045,23 +1064,45 @@ export function SystemWorkflowDiagram({
               <div
                 className={
                   variant === "diamond"
-                    ? "grid grid-cols-1 gap-11 md:grid-cols-2 md:gap-x-10 md:gap-y-12 xl:grid-cols-3 xl:items-center xl:gap-x-10 xl:gap-y-0 xl:pt-8 xl:pb-12"
-                    : "grid grid-cols-1 gap-11 md:grid-cols-2 md:gap-x-10 md:gap-y-12 xl:grid-cols-4 xl:items-start xl:gap-x-5 xl:gap-y-0"
+                    ? cn(
+                        "grid grid-cols-1 gap-11 md:grid-cols-2 md:gap-x-10 md:gap-y-12",
+                        wideDesk
+                          ? "min-[1600px]:grid-cols-3 min-[1600px]:items-center min-[1600px]:gap-x-10 min-[1600px]:gap-y-0 min-[1600px]:pt-8 min-[1600px]:pb-12"
+                          : "xl:grid-cols-3 xl:items-center xl:gap-x-10 xl:gap-y-0 xl:pt-8 xl:pb-12",
+                      )
+                    : cn(
+                        "grid grid-cols-1 gap-11 md:grid-cols-2 md:gap-x-10 md:gap-y-12",
+                        wideDesk
+                          ? "min-[1600px]:grid-cols-4 min-[1600px]:items-start min-[1600px]:gap-x-5 min-[1600px]:gap-y-0"
+                          : "xl:grid-cols-4 xl:items-start xl:gap-x-5 xl:gap-y-0",
+                      )
                 }
               >
                 {config.stages.map((stage, idx) => {
                   const placementClass =
                     variant === "diamond"
                       ? idx === 0
-                        ? "xl:col-start-1 xl:row-span-2 xl:self-center"
+                        ? wideDesk
+                          ? "min-[1600px]:col-start-1 min-[1600px]:row-span-2 min-[1600px]:self-center"
+                          : "xl:col-start-1 xl:row-span-2 xl:self-center"
                         : idx === 1
-                          ? "xl:col-start-2 xl:row-start-1 xl:mb-9"
+                          ? wideDesk
+                            ? "min-[1600px]:col-start-2 min-[1600px]:row-start-1 min-[1600px]:mb-9"
+                            : "xl:col-start-2 xl:row-start-1 xl:mb-9"
                           : idx === 2
-                            ? "xl:col-start-2 xl:row-start-2 xl:mt-9"
-                            : "xl:col-start-3 xl:row-span-2 xl:self-center"
+                            ? wideDesk
+                              ? "min-[1600px]:col-start-2 min-[1600px]:row-start-2 min-[1600px]:mt-9"
+                              : "xl:col-start-2 xl:row-start-2 xl:mt-9"
+                            : wideDesk
+                              ? "min-[1600px]:col-start-3 min-[1600px]:row-span-2 min-[1600px]:self-center"
+                              : "xl:col-start-3 xl:row-span-2 xl:self-center"
                       : idx % 2 === 1
-                        ? "xl:mt-36"
-                        : "xl:mb-36";
+                        ? wideDesk
+                          ? "min-[1600px]:mt-36"
+                          : "xl:mt-36"
+                        : wideDesk
+                          ? "min-[1600px]:mb-36"
+                          : "xl:mb-36";
                   const stagePhase = idx + 1;
                   const isActive = phase >= stagePhase;
                   const isFocused = selectedStage === idx;
@@ -1162,11 +1203,13 @@ export function SystemWorkflowDiagram({
               {/* LAYER 3: FINAL OUTPUT CORE MODULE */}
               <div
                 ref={outputRef}
-                className={`flex flex-col items-center ${boxRadius} border p-5 text-center transition-colors duration-500 ${
+                className={cn(
+                  `flex flex-col items-center ${boxRadius} border p-5 text-center transition-colors duration-500`,
+                  wideDesk && "md:mx-auto md:w-full md:max-w-md min-[1600px]:mx-0 min-[1600px]:max-w-none",
                   phase >= 5
                     ? "border-[var(--color-accent-orange)] bg-[#141A20]"
-                    : "border-white/20 bg-[#0E1720]"
-                }`}
+                    : "border-white/20 bg-[#0E1720]",
+                )}
               >
                 <span
                   className={`grid size-10 place-items-center ${sharp ? "rounded-none" : "rounded-lg"} font-mono text-xs font-bold ${

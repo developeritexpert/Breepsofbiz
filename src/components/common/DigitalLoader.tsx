@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import logoImg from "@/assets/imgs/breep-sofbiz-logo-final-YNqyGGNOK8hQ0D3M.avif";
 
-const MIN_DISPLAY_MS = 1100;
-const MAX_RESOURCE_WAIT_MS = 750;
-const LIFT_DURATION_MS = 780;
-const SAFETY_TIMEOUT_MS = 3500;
+const MIN_DISPLAY_MS = 450;
+const MAX_RESOURCE_WAIT_MS = 450;
+const LIFT_DURATION_MS = 480;
+const SAFETY_TIMEOUT_MS = 1800;
 
 let hasPlayedThisLoad = false;
 

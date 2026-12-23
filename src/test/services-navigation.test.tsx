@@ -332,6 +332,9 @@ describe("ServiceHero & detail sections", () => {
     expect(container.querySelector("#what-we-offer")?.className).not.toContain("bg-[#F8FAFB]");
     expect(container.querySelector("#industries-served")?.className).not.toContain("bg-[#F8FAFB]");
     expect(container.querySelector("#service-faq")?.className).not.toContain("bg-[#F8FAFB]");
+    expect(container.querySelector("#service-overview .min-\\[1600px\\]\\:grid-cols-4")).toBeTruthy();
+    expect(container.querySelector("#animated-workflow .lg\\:grid-cols-3")).toBeTruthy();
+    expect(container.querySelector("#animated-workflow .min-\\[1600px\\]\\:grid-cols-5")).toBeTruthy();
 
     const contactCta = screen.getByRole("link", {
       name: new RegExp(sample.cta.buttonLabel, "i"),
@@ -341,19 +344,17 @@ describe("ServiceHero & detail sections", () => {
 });
 
 describe("Footer layout", () => {
-  it("divides 10 trending courses into 2 parts, includes View Courses button, and renders contact row below without Get in touch heading", () => {
+  it("renders 10 trending courses in one column with View Courses button and Get in touch last column", () => {
     render(<Footer />);
 
-    const part1 = screen.getByTestId("footer-courses-part-1");
-    const part2 = screen.getByTestId("footer-courses-part-2");
-    expect(part1.querySelectorAll("a")).toHaveLength(5);
-    expect(part2.querySelectorAll("a")).toHaveLength(5);
+    const coursesCol = screen.getByTestId("footer-courses-list");
+    expect(coursesCol.querySelectorAll("a")).toHaveLength(10);
 
     const viewCoursesBtn = screen.getByRole("link", { name: /View Courses/i });
     expect(viewCoursesBtn.getAttribute("href")).toBe("/courses");
 
-    const contactRow = screen.getByTestId("footer-get-in-touch");
-    expect(contactRow.textContent).not.toContain("Get in touch");
-    expect(contactRow.textContent).toContain("info@breepsofbiz.com");
+    const contactCol = screen.getByTestId("footer-get-in-touch");
+    expect(contactCol.textContent).toContain("Get in touch");
+    expect(contactCol.textContent).toContain("info@breepsofbiz.com");
   });
 });

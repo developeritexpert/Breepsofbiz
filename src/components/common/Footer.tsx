@@ -21,10 +21,6 @@ const footerCourses: Course[] = FOOTER_TRENDING_COURSE_SLUGS.map((slug) =>
   courses.find((c) => c.slug === slug),
 ).filter((c): c is Course => Boolean(c));
 
-const midpoint = Math.ceil(footerCourses.length / 2);
-const coursesPartOne = footerCourses.slice(0, midpoint);
-const coursesPartTwo = footerCourses.slice(midpoint);
-
 export function Footer() {
   return (
     <footer className="relative w-full overflow-hidden bg-[#0D141A] text-white">
@@ -38,9 +34,8 @@ export function Footer() {
       />
 
       <div className="container-x relative z-10 pb-14 pt-16 lg:pb-8 lg:pt-20">
-        {/* Top Footer Row: Brand, Company, Services, and Courses split into 2 balanced columns */}
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[0.75fr_1.05fr_1.7fr] 2xl:grid-cols-[1.25fr_0.7fr_1.05fr_1.7fr] 2xl:gap-8">
-          <div className="md:col-span-2 lg:col-span-3 2xl:col-span-1">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-[1.35fr_0.75fr_1.15fr_1.15fr_1.35fr] 2xl:gap-8">
+          <div className="md:col-span-2 xl:col-span-4 2xl:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs text-base leading-relaxed text-white/65">
               A digital agency and technology company building websites, applications, AI automation and marketing — and training the next generation of digital talent.
@@ -97,29 +92,17 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <div className="md:col-span-2 lg:col-span-1">
+          <div>
             <h5 className="mb-5 font-semibold text-white">Courses</h5>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-              <div
-                data-testid="footer-courses-part-1"
-                className="flex flex-col gap-3 text-sm text-white/65 [&_a]:w-fit [&_a:hover]:text-white"
-              >
-                {coursesPartOne.map((c) => (
-                  <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }}>
-                    {c.title}
-                  </Link>
-                ))}
-              </div>
-              <div
-                data-testid="footer-courses-part-2"
-                className="flex flex-col gap-3 text-sm text-white/65 [&_a]:w-fit [&_a:hover]:text-white"
-              >
-                {coursesPartTwo.map((c) => (
-                  <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }}>
-                    {c.title}
-                  </Link>
-                ))}
-              </div>
+            <div
+              data-testid="footer-courses-list"
+              className="flex flex-col gap-3 text-sm text-white/65 [&_a]:w-fit [&_a:hover]:text-white"
+            >
+              {footerCourses.map((c) => (
+                <Link key={c.slug} to="/courses/$slug" params={{ slug: c.slug }}>
+                  {c.title}
+                </Link>
+              ))}
             </div>
             <div className="mt-6">
               <Link
@@ -131,39 +114,36 @@ export function Footer() {
               </Link>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Contact Row directly below the navigation & course columns */}
-        <div
-          data-testid="footer-get-in-touch"
-          className="mt-10 border-t border-white/10 pt-8"
-        >
-          <div className="grid grid-cols-1 gap-6 text-sm text-white/65 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.45fr]">
-            <a
-              href="mailto:info@breepsofbiz.com"
-              className="flex items-start gap-2.5 hover:text-white"
-            >
-              <Mail className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
-              <span>info@breepsofbiz.com</span>
-            </a>
+          <div data-testid="footer-get-in-touch">
+            <h5 className="mb-5 font-semibold text-white">Get in touch</h5>
+            <div className="flex flex-col gap-4 text-sm text-white/65">
+              <a
+                href="mailto:info@breepsofbiz.com"
+                className="flex items-start gap-2.5 hover:text-white"
+              >
+                <Mail className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
+                <span>info@breepsofbiz.com</span>
+              </a>
 
-            <div className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                <a href="tel:+917658877402" className="hover:text-white">
-                  +91 76588 77402
-                </a>
-                <a href="tel:+919915941692" className="hover:text-white">
-                  +91 99159 41692
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+917658877402" className="hover:text-white">
+                    +91 76588 77402
+                  </a>
+                  <a href="tel:+919915941692" className="hover:text-white">
+                    +91 99159 41692
+                  </a>
+                </div>
               </div>
-            </div>
 
-            <div className="flex min-w-0 items-start gap-2.5 md:col-span-2 lg:col-span-1">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
-              <span className="max-w-xs leading-relaxed sm:max-w-sm lg:max-w-[380px]">
-                Second floor, D-186, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055
-              </span>
+              <div className="flex min-w-0 items-start gap-2.5">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-[var(--color-light-cyan)]" />
+                <span className="max-w-xs leading-relaxed sm:max-w-sm">
+                  Second floor, D-186, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055
+                </span>
+              </div>
             </div>
           </div>
         </div>

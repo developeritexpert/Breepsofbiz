@@ -28,17 +28,17 @@ describe("DigitalLoader", () => {
     expect(overlay).toHaveAttribute("data-loader-phase", "loading");
     expect(overlay.style.transform).toBe("translate3d(0, 0, 0)");
 
-    // Advance past MIN_DISPLAY_MS (1100ms) -> transitions into lifting phase
+    // Advance past MIN_DISPLAY_MS (450ms) -> transitions into lifting phase
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1150);
+      await vi.advanceTimersByTimeAsync(500);
     });
 
     expect(overlay).toHaveAttribute("data-loader-phase", "lifting");
     expect(overlay.style.transform).toBe("translate3d(0, -104%, 0)");
 
-    // Advance past LIFT_DURATION_MS + buffer (820ms) -> unmounts and restores scroll
+    // Advance past LIFT_DURATION_MS + buffer (520ms) -> unmounts and restores scroll
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(850);
+      await vi.advanceTimersByTimeAsync(550);
     });
 
     expect(container.firstChild).toBeNull();

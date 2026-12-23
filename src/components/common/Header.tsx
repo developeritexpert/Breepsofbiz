@@ -27,7 +27,10 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function detectBannerIsDark(headerEl: HTMLElement | null, pathname: string): boolean {
-  const routeDefault = pathname === "/" || pathname.startsWith("/services/");
+  const routeDefault =
+    pathname === "/" ||
+    pathname.startsWith("/services/") ||
+    pathname.startsWith("/courses/");
   if (typeof document === "undefined" || typeof window === "undefined") {
     return routeDefault;
   }
@@ -86,7 +89,10 @@ export function Header() {
   const [activeMenu, setActiveMenu] = useState<"services" | "courses" | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [bannerDark, setBannerDark] = useState(
-    () => pathname === "/" || pathname.startsWith("/services/"),
+    () =>
+      pathname === "/" ||
+      pathname.startsWith("/services/") ||
+      pathname.startsWith("/courses/"),
   );
 
   useIsomorphicLayoutEffect(() => {
@@ -129,18 +135,12 @@ export function Header() {
     setActiveMenu(null);
   }, [pathname]);
 
-  // Close mobile drawer on Escape and lock body scroll while mobile drawer or desktop dropdown is open
+  // Close mobile drawer on Escape and lock body scroll only when mobile drawer is open
   useEffect(() => {
-    if (!mobile && activeMenu === null) return;
+    if (!mobile) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    if (!mobile) {
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
-    }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -153,7 +153,7 @@ export function Header() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobile, activeMenu]);
+  }, [mobile]);
 
   const closeMobile = () => setMobile(false);
   const darkHeader = !scrolled && bannerDark;

@@ -38,7 +38,7 @@ export function RelatedServices({ service }: { service: ServiceDetailData }) {
 
       <div
         data-gsap-stagger
-        className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 min-[1200px]:grid-cols-4"
       >
         {related.map((item) => (
           <Link

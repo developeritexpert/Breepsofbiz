@@ -753,16 +753,16 @@
 }
 
 .dl-logo-in {
-  animation: dlLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dlLogoIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .dl-bar-fill {
   transform-origin: left center;
-  animation: dlBarFill 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dlBarFill 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .dl-sweep {
-  animation: dlSweep 1.15s ease-in-out infinite;
+  animation: dlSweep 0.75s ease-in-out infinite;
 }
 
 /* Chatbot Orb Continuous Motion + Eye Blink */
